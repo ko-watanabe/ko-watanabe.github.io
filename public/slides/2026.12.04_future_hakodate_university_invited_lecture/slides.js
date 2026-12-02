@@ -668,14 +668,25 @@ export const slides = [
           </div>
         </div>
         <div class="skin-gen">
-          ${figure('r-skin-synthetic.jpg', '生成AIで作った皮膚病変（メラノーマ）の合成画像。行は年齢、列は肌タイプと性別', '生成AIで作った合成画像：年齢（縦）× 肌タイプ・性別（横）（論文より）', 1500, 1085, 'chart skin')}
+          <div class="prompt-flow reveal">
+            <div class="pf-prompt">
+              <p class="pf-label">プロンプト（属性を指定）</p>
+              <p class="pf-text"><span class="k">性別</span>女性 <span class="k">年齢</span>40代 <span class="k">肌タイプ</span>V <span class="k">疾患</span>メラノーマ<span class="caret"></span></p>
+            </div>
+            <i class="pf-arrow">→</i>
+            <div class="pf-model">画像生成AI<small>拡散モデル</small></div>
+            <i class="pf-arrow">→</i>
+            <img class="pf-out" src="${asset('r-skin-example.jpg')}" alt="プロンプトから生成された皮膚病変画像の例" width="210" height="210">
+          </div>
+          <p class="pf-note reveal">属性の組み合わせを変えて <b>96通り × 850枚</b> を生成 ↓（すべてAIが作った画像）</p>
+          ${figure('r-skin-synthetic-hl.jpg', '生成AIで作った皮膚病変（メラノーマ）の合成画像。行は年齢、列は肌タイプと性別。上の例の画像を枠で表示', '縦：年齢 10〜80歳 ／ 横：肌タイプ I〜VI × 性別（論文 Figure 3）', 1428, 1034, 'chart skin')}
         </div>
       </div>
       ${keyline('「精度が高い」だけでは足りない。誰にとって、どれだけ信頼できるか。')}`,
     notes: [
       '博士取得後は、テーマが「人を理解する」から「AIを信頼できるものにする（Trustworthy AI）」へ広がりました。',
       'MISSION KIはドイツの国家的なAIイニシアティブで、AIの品質基準づくりを進めています。私は医療AI製品の評価ツールの開発をリードしています。',
-      '皮膚病変（メラノーマ）の分類AIの公平性研究：実データでは偏りがちな属性の組み合わせを、生成AIで性別2×年齢8×肌タイプ6＝96条件、計81,600枚つくって検証。「このAIは誰を見逃しやすいか」を体系的に調べられます。ただし合成データは臨床検証の代わりにはならない点も強調。',
+      '皮膚病変（メラノーマ）の分類AIの公平性研究：右上のように「性別・年齢・肌タイプ・疾患」をプロンプトで指定すると、拡散モデルがその条件の皮膚画像を生成します（プロンプトの文面は説明用の例）。実データでは偏りがちな属性の組み合わせを、性別2×年齢8×肌タイプ6＝96条件、各850枚・計81,600枚つくって検証。右下の一覧はすべてAIが作った画像で、枠で囲んだのが上の例です。「このAIは誰を見逃しやすいか」を体系的に調べられます。ただし合成データは臨床検証の代わりにはならない点も強調。',
       'ほかにも、LLMで頭部CTの読影レポートを構造化する日本の多施設研究、同じ医療倫理の事例でもLLMごとに推奨が異なることを示した監査研究など。',
       '医療では「平均精度が高い」だけでなく、どの集団で間違えるのか、人がどう監督するのかが重要です。',
       '【要確認】MISSION KIでの具体的な役割・成果物の公開範囲。'
@@ -709,36 +720,40 @@ export const slides = [
             <div class="stats">
               <div><b>9×2</b><span>世界の地域 × 性別<br>（多民族ベンチマーク）</span></div>
               <div><b>7</b><span>動画の生成手法<br>（Veo 3.1・Sora 2 など）</span></div>
-              <div><b>4</b><span>検出器を<br>比較</span></div>
+              <div class="detectors"><b>4</b><span>検出器を比較<br>DINOv2・Xception<br>EfficientNetB4・F3Net</span></div>
               <div><b>35,424</b><span>ラベル付き<br>動画フレーム</span></div>
             </div>
           </div>
-        </div>
-        <div class="photo-col">
-          <div class="findings reveal">
-            <p class="label">わかったこと</p>
-            <div class="finding"><b>1</b><p>最新の動画生成AI（Veo 3.1・Sora 2）は、<strong>試した検出器すべてをすり抜けた</strong></p></div>
-            <div class="finding"><b>2</b><div><p>どの検出器にも偏りがあり、<strong>最も不利なグループでは AUC 52% 未満</strong> ＝ ほぼコイン投げ</p>
-              <svg class="auc-meter" viewBox="0 0 420 74" role="img" aria-label="AUCの目盛り。最も不利なグループは52%未満で、コイン投げの50%とほぼ同じ。追加学習で25〜42ポイント改善。">
-                <defs><marker id="am-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f8a78"/></marker></defs>
-                <line x1="20" y1="30" x2="380" y2="30" class="am-axis"/>
-                <g class="am-ticks"><text x="20" y="70">0.4</text><text x="140" y="70">0.6</text><text x="260" y="70">0.8</text><text x="380" y="70">1.0</text></g>
-                <rect x="20" y="20" width="72" height="20" rx="4" class="am-worst"/>
-                <line x1="80" y1="10" x2="80" y2="46" class="am-coin"/><text x="85" y="13" class="am-coin-t">コイン投げ（50%）</text>
-                <path d="M96 30 H 268" class="am-arrow" marker-end="url(#am-ah)"/>
-                <text x="182" y="54" text-anchor="middle" class="am-up">追加学習で +25〜42pt</text>
-                <text x="56" y="54" text-anchor="middle" class="am-worst-t">&lt;52%</text>
-              </svg></div></div>
-            <div class="finding"><b>3</b><p>多様なデータで学び直すと公平性は大きく改善。<strong>ただし旧データ（FF++）では −7〜24pt</strong> のトレードオフ</p></div>
-          </div>
-          <div class="partner reveal">
+          <div class="partner compact reveal">
             <div class="bka"><b>BKA</b><span>ドイツ連邦刑事庁<br>関連プロジェクト</span></div>
-            <div class="nii"><b>NII</b><span>国立情報学研究所との共同研究</span>
+            <div class="nii"><b>NII</b><span>国立情報学研究所<br>との共同研究</span>
               <div class="collab">
                 <figure><img src="${asset('prof-echizen.jpg')}" alt="越前 功 先生" width="225" height="225"><figcaption>越前 功 先生</figcaption></figure>
                 <figure><img src="${asset('prof-yamagishi.jpg')}" alt="山岸 順一 先生" width="225" height="225"><figcaption>山岸 順一 先生</figcaption></figure>
               </div>
             </div>
+          </div>
+        </div>
+        <div class="photo-col">
+          <div class="findings reveal">
+            <p class="label">わかったこと · バイアス</p>
+            <div class="finding"><b>1</b><p>2種類の間違いは、<strong>被害を受ける人が違う</strong></p></div>
+            <div class="bias-panels">
+              <section class="bp teal">
+                <p class="bp-head">本物の人が<br><b>「偽物」と疑われやすい</b></p>
+                <p class="bp-flow"><span>本物の顔</span><i>→</i><span class="bad">AI：偽物 ✗</span></p>
+                <div class="bp-faces"><figure><img src="${asset('r-df-falsealarm-0.jpg')}" alt="東・東南アジアの女性のグループの例" width="134" height="134"></figure><figure><img src="${asset('r-df-falsealarm-1.jpg')}" alt="東・東南アジアの女性のグループの例" width="134" height="134"></figure><figure><img src="${asset('r-df-falsealarm-2.jpg')}" alt="中東・北アフリカの女性のグループの例" width="134" height="134"></figure><figure><img src="${asset('r-df-falsealarm-3.jpg')}" alt="中東・北アフリカの女性のグループの例" width="134" height="134"></figure></div>
+                <p class="bp-target">東・東南アジア／中東・北アフリカの<b>女性</b></p>
+              </section>
+              <section class="bp amber">
+                <p class="bp-head">偽動画が<br><b>「本物」と見逃されやすい</b></p>
+                <p class="bp-flow"><span>偽の動画</span><i>→</i><span class="bad">AI：本物 ✗</span></p>
+                <div class="bp-faces"><figure><img src="${asset('r-df-miss-0.jpg')}" alt="南・東ヨーロッパの男性のグループの例" width="134" height="134"></figure><figure><img src="${asset('r-df-miss-1.jpg')}" alt="南・東ヨーロッパの男性のグループの例" width="134" height="134"></figure><figure><img src="${asset('r-df-miss-2.jpg')}" alt="西・北ヨーロッパの男性のグループの例" width="134" height="134"></figure><figure><img src="${asset('r-df-miss-3.jpg')}" alt="西・北ヨーロッパの男性のグループの例" width="134" height="134"></figure></div>
+                <p class="bp-target">南・東／西・北ヨーロッパの<b>男性</b></p>
+              </section>
+            </div>
+            <p class="bias-note">※ 顔はグループの例（論文 Figure 1 の生成サンプル）。個々の判定結果ではありません</p>
+            <div class="finding"><b>2</b><p>原因はモデルの構造ではなく<strong>学習データの偏り</strong>。多様なデータで学び直すと、グループ間の差は<strong>半分</strong>に</p></div>
           </div>
         </div>
       </div>
@@ -747,11 +762,11 @@ export const slides = [
       'もう一つの柱がサイバーセキュリティ、特にディープフェイク。生成AIで作られた偽の顔や声によるなりすましは、本人確認（eKYC）や捜査の現場で現実の問題になっています。',
       'ドイツ連邦刑事庁（BKA）に関連するプロジェクトにも参画しています（詳細は非公開）。【要確認】公開してよい範囲で一言。',
       '日本の国立情報学研究所（NII）の越前先生・山岸先生との共同研究「Fake Faces, Real Bias」（IJCB 2026）では、9地域×2性別の多民族ベンチマークを作り、7つの生成手法×4つの検出器を評価しました。',
-      'わかったことは3つ。①最新の動画生成AI（Veo 3.1・Sora 2）は試した4つの検出器すべてをすり抜けた。②どの検出器にも偏りがあり、最も不利なグループでは AUC が52%未満、つまりほぼコイン投げ。③多様なデータで学び直すと最も不利なグループで25〜42ポイント改善するが、古いベンチマーク（FF++）では7〜24ポイント下がるトレードオフがある。',
+      'バイアスについてわかったことは2つ。①左の2種類の間違いは、被害を受ける人が違う。本物の顔を偽物と疑われやすいのは中東・北アフリカ（MENA）や東・東南アジアの女性、逆に偽物が見逃されやすいのはヨーロッパ系男性の偽動画でした。②原因はモデルの構造ではなく学習データの偏り。多様なデータで学び直すと、グループ間の差は半分になり、最も不利なグループの性能も25〜42ポイント改善しました（ただし古いベンチマーク FF++ では7〜24ポイント下がるトレードオフもある）。',
       '間違いには2種類ある：偽物を見逃す（セキュリティの問題）と、本物の人を偽物と疑う（不当な排除）。平均精度だけでは、誰がどちらの被害を受けるかが見えません。',
       '日本とドイツの研究機関をつなぐ共同研究は、ドイツにいる日本人研究者だからこそできる仕事でもあります。'
     ],
-    cue: '「あなたが本人なのに、AIに偽物だと判定されたら？」と問いかける。',
+    cue: '「あなたが本人なのに、AIに偽物だと判定されたら？」と問いかける。右の顔一覧は「グループ」を示すもので、写っている個人の判定結果ではないと一言添える。',
     sources: [
       source('Fake Faces, Real Bias · DFKI', 'https://www.dfki.de/en/web/about-us/employee/person/kowa01'),
       source('NII', 'https://www.nii.ac.jp/'),
@@ -769,27 +784,30 @@ export const slides = [
       <h2 class="title reveal">研究の外で、デュッセルドルフで起業</h2>
       <div class="grid-2 even">
         <div>
-          <div class="callout teal reveal"><span class="label">LOGOT UG · CTO</span><p>2024年5月〜。ドイツ・デュッセルドルフで起業</p></div>
+          <div class="callout teal reveal"><span class="label">LOGOT UG · CTO · 2024年5月〜</span><p>デュッセルドルフで起業。ヨーロッパ市場に挑戦する企業の<b>Web制作・マーケティング・ブランディング</b>を支援</p></div>
           <ul class="dots">
             <li class="reveal"><b>街</b><span>デュッセルドルフは、ドイツ最大級の日本人コミュニティがある街</span></li>
             <li class="reveal"><b>会社</b><span>UG は資本金1ユーロから作れる、小さく始められる会社形態</span></li>
             <li class="reveal"><b>複業</b><span>日本企業の技術顧問・エンジニアとしても並走</span></li>
           </ul>
+          <div class="roles reveal"><span class="r1">研究者</span><span class="r2">エンジニア</span><span class="r3">起業家</span><em>人を理解するテクノロジーを、いろいろな形で社会へ</em></div>
         </div>
-        <div class="venn reveal" aria-label="研究者・エンジニア・起業家の3つの顔">
-          <span class="c c1">研究者</span>
-          <span class="c c2">エンジニア</span>
-          <span class="c c3">起業家</span>
-          <span class="core">人を理解する<br>テクノロジー</span>
+        <div class="site-demo reveal">
+          <div class="browser">
+            <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><a class="url" href="https://logot.de/" target="_blank" rel="noopener noreferrer">logot.de</a></div>
+            <div class="site-shot"><img src="${asset('logot-site.jpg')}" alt="LOGOTのホームページ（トップ、制作実績、事業内容、選ばれる理由、会社紹介）" width="960" height="4507"></div>
+          </div>
+          <p class="site-cap">LOGOT のホームページ · <a href="https://logot.de/" target="_blank" rel="noopener noreferrer">logot.de</a></p>
         </div>
       </div>
       ${keyline('道は一本じゃない。寄り道が、道を広げる。')}`,
     notes: [
-      '研究とは少し違う歩みとして、2024年にデュッセルドルフでLOGOT UGを起業し、CTOをしています。',
-      '【要確認】LOGOTの事業内容・起業のきっかけ・共同創業者について、話せる範囲で。スライドには事業内容を書いていません。',
-      'デュッセルドルフはドイツでも日本人・日系企業が特に多い街で、日本とドイツをつなぐビジネスには良い場所です。',
+      '研究とは少し違う歩みとして、2024年にデュッセルドルフで LOGOT を起業し、CTO をしています。',
+      'LOGOT は、ヨーロッパ市場に挑戦する企業のために、Webサイト制作・マーケティング・ブランディングを支援する会社です。右がそのホームページ（logot.de）。日本企業の製品のバナーや動画、ECサイトなどを手がけています。',
+      'デュッセルドルフはドイツでも日本人・日系企業が特に多い街で、日本とヨーロッパをつなぐビジネスには良い場所です。',
       'ドイツのUG（有限責任事業会社）は資本金1ユーロから設立でき、小さく始めるのに向いています。',
-      'ほかにも、日本企業の技術顧問やエンジニアの業務委託など、複業も続けています。研究で得た知見を社会に届ける、もう一つの経路です。',
+      'ほかにも、日本企業の技術顧問やエンジニアの業務委託など、複業も続けています。研究者・エンジニア・起業家、いろいろな形で技術を社会に届けています。',
+      '【要確認】起業のきっかけ・共同創業者・CTO としての役割を、話せる範囲で。',
       '下のフッターでも、ここだけ道が「寄り道」に分岐しています。キャリアにも本線と寄り道があっていい。'
     ],
     cue: 'フッターの分岐した道を指して「寄り道」を見せる。',
