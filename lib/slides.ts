@@ -23,11 +23,17 @@ export const slidesJa: SlideItem[] = [
     url: "/slides/2026.11.26_career_talk_tsukuba/index.html",
   },
   {
-    title: "公立はこだて未来大学 招待講義",
+    title: "AIで人を理解する、研究で世界を広げる",
     event: "公立はこだて未来大学 招待講義",
     date: "2026-12-04",
     location: "公立はこだて未来大学",
-    // url: "/slides/2026.12.04_future_hakodate_university_invited_lecture/",
+    url: "/slides/2026.12.04_future_hakodate_university_invited_lecture/index.html",
+  },
+  {
+    title: "WIFS 2026",
+    event: "IEEE International Workshop on Information Forensics and Security（Thursday Morning）",
+    date: "2026-12-10",
+    location: "東北大学片平キャンパス さくらホール（仙台）",
   },
 ]
 
@@ -51,6 +57,13 @@ export const slidesEn: SlideItem[] = [
     event: "Future University Hakodate Invited Lecture",
     date: "2026-12-04",
     location: "Future University Hakodate, Hokkaido, Japan",
+    url: "/slides/2026.12.04_future_hakodate_university_invited_lecture/index.html",
+  },
+  {
+    title: "WIFS 2026",
+    event: "IEEE International Workshop on Information Forensics and Security (Thursday Morning)",
+    date: "2026-12-10",
+    location: "Sakura Hall, Katahira Campus, Tohoku University, Sendai, Japan",
   },
 ]
 
