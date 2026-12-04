@@ -130,13 +130,74 @@ export const slides = [
     ]
   },
 
+  // 2a ────────────────────────────────────────────
+  {
+    title: 'DFKI：社会で使われるAIをつくる研究所',
+    stop: 'start',
+    minutes: 1,
+    html: `
+      ${kicker('02', 'はじめに', 'DFKI')}
+      <h2 class="title reveal">DFKI：社会で使われるAIをつくる研究所</h2>
+      <div class="grid-2 dfki">
+        <div>
+          <p class="dfki-name reveal">ドイツ人工知能研究センター<span>German Research Center for Artificial Intelligence</span></p>
+          <p class="lead reveal">応用を見据えた基礎研究から、技術移転、<br>実際に動くAIシステムの開発まで</p>
+          <div class="dfki-stats">
+            <div class="reveal"><b>1988</b><span>年にドイツで設立</span></div>
+            <div class="reveal"><b>6</b><span>拠点 ＋ 2つのラボ ＋ 1つの支所</span></div>
+          </div>
+          <p class="site-list reveal"><span class="label">拠点</span>ベルリン・ブレーメン・カイザースラウテルン・オルデンブルク・オスナブリュック・ザールブリュッケン<br><span class="label">ラボ</span>ダルムシュタット・リューベック　<span class="label">支所</span>トリーア</p>
+        </div>
+        <div class="photo-col">
+          ${figure('dfki-kaiserslautern.webp', 'カイザースラウテルンのDFKIの建物', 'DFKI カイザースラウテルン（登記上の本拠地）· 私の職場', 1600, 900, 'dfki-photo')}
+        </div>
+      </div>
+      ${keyline('研究を「論文」で終わらせず、社会で使われる形まで届ける。')}`,
+    notes: [
+      'DFKI はドイツ人工知能研究センター。1988年に設立された、ドイツを代表するAIの研究所です。',
+      '特徴は、応用を見据えた基礎研究から、企業への技術移転、実際に動くAIシステムの開発まで一貫して行うこと。研究成果をもとにしたスピンオフ企業も生まれています。',
+      '拠点はベルリン・ブレーメン・カイザースラウテルン・オルデンブルク・オスナブリュック・ザールブリュッケンの6か所に、ダルムシュタットとリューベックのラボ、トリーアの支所。写真のカイザースラウテルンが登記上の本拠地で、私が働いている場所です。',
+      '次の動画で、DFKI がどんな研究をしているかを100秒で見てもらいます。'
+    ],
+    cue: '写真を指して「ここが私の職場です」。手短に1分で次の動画へ。',
+    sources: [
+      source('DFKI', 'https://www.dfki.de/'),
+      source('DFKI_Facts.pptx（組織・拠点）')
+    ]
+  },
+
+  // 2a-video ──────────────────────────────────────
+  {
+    title: '100秒でわかるDFKI',
+    stop: 'start',
+    minutes: 2,
+    html: `
+      ${kicker('03', 'はじめに', 'DFKI')}
+      <h2 class="title reveal">100秒でわかるDFKI</h2>
+      <figure class="local-video reveal">
+        <div class="lv-frame">
+          <video preload="none" playsinline controls poster="../2026.10.28_korea_uni_invited_talk/assets/dfki-100-seconds-poster.webp" src="../2026.10.28_korea_uni_invited_talk/assets/dfki-100-seconds.mp4"></video>
+        </div>
+        <figcaption><span><b>見どころ：</b>研究が、街や工場、病院など人のいる現場とどうつながっているか</span><span>DFKI 公式映像 · 1:43 · <a href="../2026.10.28_korea_uni_invited_talk/assets/dfki-100-seconds.mp4" target="_blank" rel="noopener">別ウィンドウで開く ↗</a></span></figcaption>
+      </figure>`,
+    notes: [
+      'DFKI 公式の紹介映像（約1分43秒、英語）を流します。▶ を押すと再生、スライドを移ると自動で止まります。',
+      '見てほしいのは、研究の幅広さと、AI の周りに人や現場（工場・病院・街）があること。AI は研究室の中だけでなく、人の暮らしの中で使われてはじめて意味がある、という今日の話につながります。',
+      '映像のあと一言：「こういう研究所で、私は人を理解する AI の研究をしています」。'
+    ],
+    cue: '動画は英語。再生前に「英語ですが、雰囲気を見てください」と一言。全編再生で約2分。',
+    sources: [
+      source('DFKI_Facts.pptx · 公式映像', '../2026.10.28_korea_uni_invited_talk/assets/dfki-100-seconds.mp4')
+    ]
+  },
+
   // 2b ────────────────────────────────────────────
   {
     title: 'ドイツといえば・・・？',
     stop: 'start',
     minutes: 2,
     html: `
-      ${kicker('02', 'はじめに')}
+      ${kicker('04', 'はじめに')}
       <h2 class="title reveal">ドイツといえば・・・？</h2>
       <div class="de-grid">
           <figure class="de-tile reveal"><img src="${asset('de-oktoberfest.jpg')}" alt="オクトーバーフェスト" loading="eager" style="object-position:50% 28%"><figcaption><b>オクトーバーフェスト</b><span>ミュンヘン · 1リットルのジョッキで乾杯</span></figcaption></figure>
@@ -166,7 +227,7 @@ export const slides = [
     door: { kicker: 'CAREER PATH', title: 'ここから、キャリアパスの話', sub: '小学校から、いまの研究者生活まで' },
     minutes: 4,
     html: `
-      ${kicker('03', '小学校 → 中学校 → 高校', '2002 – 2012')}
+      ${kicker('05', '小学校 → 中学校 → 高校', '2002 – 2012')}
       <h2 class="title reveal">3つの国で過ごした学校生活</h2>
       <div class="country-row">
         <article class="country reveal">
@@ -215,7 +276,7 @@ export const slides = [
     stop: 'bachelor',
     minutes: 2,
     html: `
-      ${kicker('04', '学部生', '2013 – 2017')}
+      ${kicker('06', '学部生', '2013 – 2017')}
       <h2 class="title reveal">機械工学に進学</h2>
       <div class="grid-2 even me">
         <div>
@@ -257,7 +318,7 @@ export const slides = [
     stop: 'bachelor',
     minutes: 2,
     html: `
-      ${kicker('05', '学部生 → 大学院へ', '2016 – 2017')}
+      ${kicker('07', '学部生 → 大学院へ', '2016 – 2017')}
       <h2 class="title reveal">機械工学から、情報とAIの世界へ</h2>
       <div class="grid-2 even">
         <div>
@@ -296,7 +357,7 @@ export const slides = [
     stop: 'master',
     minutes: 4,
     html: `
-      ${kicker('06', '修士生', '2017 – 2019')}
+      ${kicker('08', '修士生', '2017 – 2019')}
       <h2 class="title reveal">大学院で、研究と世界が一気に広がった</h2>
       <div class="grid-2">
         <div>
@@ -333,7 +394,7 @@ export const slides = [
     stop: 'master',
     minutes: 4,
     html: `
-      ${kicker('07', '修士の研究', 'NAIST × DFKI')}
+      ${kicker('09', '修士の研究', 'NAIST × DFKI')}
       <h2 class="title reveal">視線で変わる教科書を、誰でも作れるように</h2>
       <div class="grid-2 hm">
         <div>
@@ -370,7 +431,7 @@ export const slides = [
     stop: 'work',
     minutes: 5,
     html: `
-      ${kicker('08', '社会人', '2019 – 2021')}
+      ${kicker('10', '社会人', '2019 – 2021')}
       <h2 class="title reveal">企業エンジニアとして働いて見えたこと</h2>
       <div class="grid-3-photos">
         <div>
@@ -411,7 +472,7 @@ export const slides = [
     stop: 'phd',
     minutes: 3,
     html: `
-      ${kicker('09', '博士生', '2021 – 2024')}
+      ${kicker('11', '博士生', '2021 – 2024')}
       <h2 class="title reveal">ドイツで、研究員として博士をとる</h2>
       <div class="grid-2 phd">
         <div>
@@ -458,7 +519,7 @@ export const slides = [
     stop: 'phd',
     minutes: 5,
     html: `
-      ${kicker('10', '博士の研究 ①', '2023 – 2024')}
+      ${kicker('12', '博士の研究 ①', '2023 – 2024')}
       <h2 class="title reveal">表情から「集中度」を測り、会議に返す</h2>
       <div class="evo">
         <section class="evo-step reveal">
@@ -502,7 +563,7 @@ export const slides = [
     stop: 'phd',
     minutes: 5,
     html: `
-      ${kicker('11', '博士の研究 ②', '2024 –')}
+      ${kicker('13', '博士の研究 ②', '2024 –')}
       <h2 class="title reveal">高価な機器なしで、Webカメラで瞳孔を測る</h2>
       <p class="lead reveal">瞳孔の大きさは、認知負荷や感情の手がかり。でも測るには Tobii などの<b>専用のアイトラッカー</b>が必要だった。</p>
       <div class="chain3">
@@ -526,7 +587,7 @@ export const slides = [
         <article class="reveal next">
           <p class="step-no">STEP 3 · 精度を上げる</p>
           <h3>超解像で、目を鮮明に</h3>
-          <p class="venue">国際会議論文 · 2025</p>
+          <p class="venue">ICAART 2025</p>
           <p>Webカメラの小さな目の画像を、超解像AIで拡大してから推定すると精度が向上</p>
           <p class="small">GFPGAN・HAT など複数の手法を比較。手法と倍率の選び方が重要</p>
         </article>
@@ -577,14 +638,14 @@ export const slides = [
             <text x="469" y="89" text-anchor="middle" class="t-sync">時刻で同期</text>
           </svg></div><figcaption>EyeDentify：Tobii で瞳孔径（正解値）、Webカメラで顔画像を同時に記録</figcaption></figure>
         ${figure('pupilsense.jpg', 'PupilSenseのアプリケーション画面', 'PupilSense：推定結果をグラフで確認', 1172, 756, 'top')}
-        ${figure('r-upscale-eyes.jpg', '超解像なしの目の画像と、GFPGAN・HATで4倍に拡大した目の画像の比較', '超解像なし（左）と、GFPGAN・HAT で4倍に拡大した目', 1200, 307, 'chart eyes')}
+        ${figure('r-pupil-sam2-demo.jpg', '瞳孔セグメンテーションのデモ画面。超解像なし（Raw）では瞳孔をうまく切り出せず、CodeFormerで2倍・4倍にすると瞳孔がきれいに切り出される', '超解像なし（左）は瞳孔を切り出せず、超解像後はきれいに切り出せる（SAM2）', 1342, 486, 'chart eyes')}
       </div>
       ${keyline('データ → アプリ → 精度向上へ。一つの問いを、何年もかけて育てる。')}`,
     notes: [
       '瞳孔の大きさは、認知負荷や感情などを知る手がかりになります。でも普通は Tobii のような専用のアイトラッカーが必要で、高価で、使える場所が限られます。',
       'STEP 1 は EyeDentify というデータセット。Webカメラの目の画像と、アイトラッカーで測った瞳孔径をペアで集めました。51名、約21万フレーム。画面の色（白・黒・赤・青など）を変えて瞳孔の大きさを変化させる ChameleonView というWebアプリを自作して収録しました。下の図のように、Tobii（90 Hz）で瞳孔径の正解値を、Webカメラ（30 fps）で顔画像を同時に記録し、時刻で同期してペアにしています。',
       'STEP 2 は PupilSense。画像や動画をアップロードするだけで、左右の瞳孔径を推定し、モデルがどこを見ているかの可視化やまばたき検出まで行うWebアプリです。ETRA 2025 で Best Short Paper をいただきました。同僚の Brian との雑談から始まった研究です。',
-      'STEP 3 は精度向上。Webカメラの目の画像は小さく粗いので、超解像AIで拡大してから推定すると精度が上がることを示しました。GFPGAN や HAT など複数の手法を比べると、手法によって目の見え方がかなり違い（右下の画像）、手法と倍率の選び方が結果を大きく左右します。',
+      'STEP 3 は精度向上（ICAART 2025）。Webカメラの目の画像は小さく粗いので、超解像AIで拡大してから推定すると精度が上がることを示しました。GFPGAN や HAT など複数の手法を比べると、手法と倍率の選び方が結果を大きく左右します。右下はデモ画面で、超解像なし（Raw）では SAM2 が瞳孔をうまく切り出せず、超解像後はきれいに切り出せる様子です（px の値は拡大倍率に比例して大きくなるので、数値そのものより切り出しの形を見てもらう）。',
       'ポイント：データセット → アプリ → 次世代と、一つの問いを数年かけて育てている。研究は一本の論文で終わりではありません。'
     ],
     cue: '左から右へ、STEP 1〜3 を指しながら。Best Short Paper は誇らしく。右下の目の画像で「AIで拡大するとこう変わる」を見せる。',
@@ -597,13 +658,80 @@ export const slides = [
     ]
   },
 
+  // 7b-app ────────────────────────────────────────
+  {
+    title: '応用事例 · 瞳孔で「心地よい距離」を測る',
+    stop: 'phd',
+    minutes: 2,
+    html: `
+      ${kicker('14', '応用事例 · 瞳孔', '2025')}
+      <h2 class="title reveal">瞳孔で「心地よい距離」を測る</h2>
+      <div class="grid-2 even prox">
+        <div>
+          <p class="lead reveal">人とロボットが「近すぎず、遠すぎない」距離は？<br>本人に聞かなくても、<b>瞳孔</b>から推定できるか。</p>
+          <figure class="prox-fig reveal">
+            <svg viewBox="0 0 640 250" role="img" aria-label="参加者がアイトラッカーを付けて、ヒューマノイドロボットAmecaから0.5mから2.0mの4つの距離に立つ実験の図">
+              <defs><marker id="px-ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6c6a64"/></marker></defs>
+              <line x1="40" y1="196" x2="600" y2="196" stroke="#e8e0d2" stroke-width="4" stroke-linecap="round"/>
+              <!-- robot -->
+              <g transform="translate(70 70)">
+                <rect x="-22" y="0" width="44" height="46" rx="16" fill="#5d6b78"/>
+                <rect x="-14" y="14" width="28" height="12" rx="6" fill="#dcefea"/>
+                <circle cx="-6" cy="20" r="3" fill="#2f8a78"/><circle cx="6" cy="20" r="3" fill="#2f8a78"/>
+                <rect x="-6" y="46" width="12" height="10" fill="#5d6b78"/>
+                <rect x="-28" y="56" width="56" height="66" rx="12" fill="#8a96a2"/>
+                <text x="0" y="148" text-anchor="middle" class="px-b">ロボット Ameca</text>
+              </g>
+              <!-- distance marks -->
+              <g class="px-marks">
+                <line x1="200" y1="186" x2="200" y2="206"/><text x="200" y="226">0.5 m</text>
+                <line x1="320" y1="186" x2="320" y2="206"/><text x="320" y="226">1.0 m</text>
+                <line x1="440" y1="186" x2="440" y2="206"/><text x="440" y="226">1.5 m</text>
+                <line x1="560" y1="186" x2="560" y2="206"/><text x="560" y="226">2.0 m</text>
+              </g>
+              <!-- person (walks between marks) -->
+              <g class="px-person">
+                <circle cx="0" cy="96" r="15" fill="#141413"/>
+                <rect x="-16" y="91" width="20" height="8" rx="3" fill="#cc785c"/>
+                <path d="M-17 190 L-11 118 Q0 110 11 118 L17 190 Z" fill="#141413"/>
+                <text x="0" y="70" text-anchor="middle" class="px-o">アイトラッカー</text>
+              </g>
+              <text x="380" y="30" text-anchor="middle" class="px-s">4つの距離で、どのくらい心地よいかを回答</text>
+              <path d="M200 44 H 560" stroke="#6c6a64" stroke-width="1.6" marker-start="url(#px-ah)" marker-end="url(#px-ah)"/>
+            </svg>
+          </figure>
+          <p class="small reveal">参加者 19名 · モバイル型アイトラッカーで視線・瞳孔を計測</p>
+        </div>
+        <div>
+          <div class="prox-results">
+            <article class="reveal hot"><span>わかったこと 1</span><h3>いちばん効いた手がかりは<br><b>「瞳孔の最小径」</b></h3><p>瞳孔が、心地よさのサインになる</p></article>
+            <article class="reveal"><span>わかったこと 2</span><h3>シンプルな <b>決定木</b> で <b class="num">F1 0.73</b></h3><p>「なぜそう判断したか」が読めるルールで推定できる</p></article>
+            <article class="reveal"><span>わかったこと 3</span><h3>人どうしとロボットでは<b>違う</b></h3><p>人と人の距離（SensPS）では Transformer が最良。ロボット相手の「心地よさ」は別の基準がありそう</p></article>
+          </div>
+        </div>
+      </div>
+      ${keyline('Webカメラで瞳孔を測れれば、ロボットが人に合わせて距離を変えられる。')}`,
+    notes: [
+      '瞳孔の研究の応用事例を一つ。人とロボットが向き合うとき、「近すぎず遠すぎない」心地よい距離はどこか、を瞳孔から推定する研究です（SensHRPS、DFKI のロボティクスの研究室との共同研究）。',
+      '参加者19名がアイトラッカーを付けて、ヒューマノイドロボット Ameca から 0.5m〜2.0m の4つの距離に立ち、それぞれの心地よさを回答しました。',
+      'いろいろな機械学習・深層学習モデルを比べたところ、シンプルな決定木が F1 0.73 で最も良く、いちばん効いた特徴は「瞳孔の最小径」でした。',
+      '面白いのは、人と人の距離を調べた以前の研究（SensPS）では Transformer が最良だったこと。ロボット相手の心地よさは、人どうしとは違う基準で決まっていそうです。',
+      '前のスライドの「Webカメラで瞳孔を測る」技術と組み合わせれば、特別な機器なしで、ロボットが人の様子を見ながら距離を調整する、という応用が考えられます。'
+    ],
+    cue: '図の人型が距離を行き来するのを見せながら説明。2分。',
+    sources: [
+      source('SensHRPS · arXiv 2512.08518', 'https://arxiv.org/abs/2512.08518'),
+      source('SensPS · HCII 2025', 'https://link.springer.com/chapter/10.1007/978-3-031-93718-7_17')
+    ]
+  },
+
   // 7c ────────────────────────────────────────────
   {
     title: '博士の研究③ GenAIReading',
     stop: 'phd',
     minutes: 4,
     html: `
-      ${kicker('12', '博士の研究 ③', '2025')}
+      ${kicker('15', '博士の研究 ③', '2025')}
       <h2 class="title reveal">人の思考に合わせて、生成AIで読書体験を高める</h2>
       <div class="grid-2 gr">
         <div>
@@ -656,7 +784,7 @@ export const slides = [
     stop: 'med',
     minutes: 5,
     html: `
-      ${kicker('13', 'ポスドク① · 医療AI', '2024 –')}
+      ${kicker('16', 'ポスドク① · 医療AI', '2024 –')}
       <h2 class="title reveal">医療AIを「信頼できる」ものにする</h2>
       <div class="grid-2 even med">
         <div>
@@ -706,7 +834,7 @@ export const slides = [
     stop: 'sec',
     minutes: 5,
     html: `
-      ${kicker('14', 'ポスドク② · サイバーセキュリティ', 'BKA · NII')}
+      ${kicker('17', 'ポスドク② · サイバーセキュリティ', 'BKA · NII')}
       <h2 class="title reveal">ディープフェイクから、人と社会を守る</h2>
       <div class="grid-2 sec">
         <div>
@@ -774,15 +902,61 @@ export const slides = [
     ]
   },
 
+  // 9b ────────────────────────────────────────────
+  {
+    title: 'ポスドク③ 他大学との連携研究 · FutureLetter',
+    stop: 'sec',
+    minutes: 2,
+    html: `
+      ${kicker('18', 'ポスドク③ · 他大学との連携研究', '2026')}
+      <h2 class="title reveal">「未来の自分」と、手紙で対話する</h2>
+      <div class="grid-2 fl">
+        <div>
+          <div class="callout teal reveal"><span class="label">連携研究 · 筑波大学 鈴木先生の研究室 × DFKI</span><p><b>FutureLetter</b>：LLM で、自分の書く文章を「未来の自分との対話」に拡張する</p></div>
+          <figure class="fl-fig reveal">
+            <svg viewBox="0 0 600 230" role="img" aria-label="いまの自分が未来の自分へ手紙を書き、LLMが未来の自分として返事を書く、という往復の図">
+              <defs><marker id="fl-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a9583e"/></marker>
+                <marker id="fl-ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f8a78"/></marker></defs>
+              <g transform="translate(90 70)"><circle cx="0" cy="0" r="24" fill="#141413"/><path d="M-34 86 Q0 34 34 86 Z" fill="#141413"/><text x="0" y="112" text-anchor="middle" class="fl-b">いまの自分</text></g>
+              <g transform="translate(510 70)"><circle cx="0" cy="0" r="24" fill="#cc785c"/><path d="M-34 86 Q0 34 34 86 Z" fill="#cc785c"/><text x="0" y="112" text-anchor="middle" class="fl-b">未来の自分</text><text x="0" y="132" text-anchor="middle" class="fl-s">（LLM が演じる）</text></g>
+              <path d="M140 64 C 230 20, 370 20, 460 64" fill="none" stroke="#a9583e" stroke-width="3" marker-end="url(#fl-ah)"/>
+              <g transform="translate(300 32)"><rect x="-38" y="-18" width="76" height="40" rx="5" fill="#fff" stroke="#a9583e" stroke-width="2"/><path d="M-38 -18 L0 6 L38 -18" fill="none" stroke="#a9583e" stroke-width="2"/></g>
+              <text x="300" y="82" text-anchor="middle" class="fl-s">手紙を書く</text>
+              <path d="M460 118 C 370 162, 230 162, 140 118" fill="none" stroke="#2f8a78" stroke-width="3" marker-end="url(#fl-ah2)"/>
+              <g transform="translate(300 152)"><rect x="-38" y="-18" width="76" height="40" rx="5" fill="#dcefea" stroke="#2f8a78" stroke-width="2"/><path d="M-38 -18 L0 6 L38 -18" fill="none" stroke="#2f8a78" stroke-width="2"/></g>
+              <text x="300" y="205" text-anchor="middle" class="fl-s">返事が届く → 自分の考えを振り返る</text>
+            </svg>
+          </figure>
+        </div>
+        <div class="fl-side">
+          <article class="reveal"><span>発表</span><h3>Augmented Humans 2026<br><small>フルペーパー · 沖縄</small></h3></article>
+          <article class="reveal"><span>著者</span><h3>露口・千島・渡邉・鈴木</h3><p>筑波大学の学生が主著。DFKI から共同研究として参加</p></article>
+          <article class="reveal"><span>ポイント</span><h3>AI で「書くこと」を拡張</h3><p>答えを出す AI ではなく、人が自分と向き合うのを助ける AI</p></article>
+        </div>
+      </div>
+      ${keyline('ドイツにいても、日本の大学と一緒に研究できる。')}`,
+    notes: [
+      'ポスドクでは、他大学との連携研究も進めています。その一つが、筑波大学の鈴木先生の研究室との FutureLetter（Augmented Humans 2026 フルペーパー、沖縄）です。',
+      'テーマは「未来の自分と手紙で対話する」。いまの自分が未来の自分に手紙を書き、LLM が未来の自分として返事を書く。そのやりとりを通じて、自分の考えや目標を振り返ることを支援します。',
+      '答えを出す AI ではなく、人が自分自身と向き合うのを助ける AI、という点が、今日の「人を理解する AI」の流れとつながっています。',
+      '【要確認】実験の規模や主な結果（どんな効果があったか）、ご自身の担当部分を一言。スライドには論文タイトルから分かる範囲のコンセプトしか書いていません。著者の漢字表記（露口・千島）も確認を。',
+      'ドイツにいても、日本の大学と一緒に研究できる。海外に出ることは、日本との縁を切ることではありません。'
+    ],
+    cue: '図の「手紙 → 返事」の往復を指して説明。2分。',
+    sources: [
+      source('FutureLetter · Augmented Humans 2026', 'https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&citation_for_view=AluAUmEAAAAJ:HoB7MX3m0LUC')
+    ]
+  },
+
   // 10 ────────────────────────────────────────────
   {
     title: '違う歩み · デュッセルドルフで起業',
     stop: 'startup',
     minutes: 3,
     html: `
-      ${kicker('15', '違う歩み', '2024 –')}
+      ${kicker('19', '違う歩み', '2024 –')}
       <h2 class="title reveal">研究の外で、デュッセルドルフで起業</h2>
-      <div class="grid-2 even">
+      <div class="grid-2 even startup">
         <div>
           <div class="callout teal reveal"><span class="label">LOGOT UG · CTO · 2024年5月〜</span><p>デュッセルドルフで起業。ヨーロッパ市場に挑戦する企業の<b>Web制作・マーケティング・ブランディング</b>を支援</p></div>
           <ul class="dots">
@@ -790,6 +964,7 @@ export const slides = [
             <li class="reveal"><b>会社</b><span>UG は資本金1ユーロから作れる、小さく始められる会社形態</span></li>
             <li class="reveal"><b>複業</b><span>日本企業の技術顧問・エンジニアとしても並走</span></li>
           </ul>
+          <div class="clients reveal"><p class="label">主な取引先（制作実績より）</p><div class="client-row logos"><figure><img src="${asset('logo-sato.png')}" alt="佐藤製薬（sato）のロゴ"><figcaption>佐藤製薬 · バナー・動画</figcaption></figure><figure><img src="${asset('logo-beika.png')}" alt="Beika Mochi のロゴ"><figcaption>Beika Mochi · バナー</figcaption></figure></div></div>
           <div class="roles reveal"><span class="r1">研究者</span><span class="r2">エンジニア</span><span class="r3">起業家</span><em>人を理解するテクノロジーを、いろいろな形で社会へ</em></div>
         </div>
         <div class="site-demo reveal">
@@ -803,7 +978,7 @@ export const slides = [
       ${keyline('道は一本じゃない。寄り道が、道を広げる。')}`,
     notes: [
       '研究とは少し違う歩みとして、2024年にデュッセルドルフで LOGOT を起業し、CTO をしています。',
-      'LOGOT は、ヨーロッパ市場に挑戦する企業のために、Webサイト制作・マーケティング・ブランディングを支援する会社です。右がそのホームページ（logot.de）。日本企業の製品のバナーや動画、ECサイトなどを手がけています。',
+      'LOGOT は、ヨーロッパ市場に挑戦する企業のために、Webサイト制作・マーケティング・ブランディングを支援する会社です。右がそのホームページ（logot.de）。日本企業の製品のバナーや動画、ECサイトなどを手がけています。主な取引先は佐藤製薬・Beika Mochi など（制作実績より）。',
       'デュッセルドルフはドイツでも日本人・日系企業が特に多い街で、日本とヨーロッパをつなぐビジネスには良い場所です。',
       'ドイツのUG（有限責任事業会社）は資本金1ユーロから設立でき、小さく始めるのに向いています。',
       'ほかにも、日本企業の技術顧問やエンジニアの業務委託など、複業も続けています。研究者・エンジニア・起業家、いろいろな形で技術を社会に届けています。',
@@ -820,7 +995,7 @@ export const slides = [
     stop: 'life',
     minutes: 4,
     html: `
-      ${kicker('16', '大変だったこと')}
+      ${kicker('21', '大変だったこと')}
       <h2 class="title reveal">ビザ、子育て、そして生活</h2>
       <div class="life-grid">
         <article class="life-card reveal">
@@ -874,7 +1049,7 @@ export const slides = [
     stop: 'pi',
     minutes: 3,
     html: `
-      ${kicker('17', 'これから')}
+      ${kicker('22', 'これから')}
       <h2 class="title reveal">PI（研究室の主宰者）を目指して</h2>
       <p class="lead reveal pi-lead">PI ＝ 研究テーマ・研究費・チームに責任を持つ、研究のリーダー</p>
       <div class="pi-grid">
@@ -910,6 +1085,85 @@ export const slides = [
     sources: [source('個人サイト', 'https://ko-watanabe.github.io/'), source('WWD JAPAN · ZOZO NEXT × DFKI 共同研究', 'https://www.wwdjapan.com/?p=2537628')]
   },
 
+  // 12a ───────────────────────────────────────────
+  {
+    title: '国際会議に参加することはおすすめ',
+    stop: 'pi',
+    minutes: 2,
+    html: `
+      ${kicker('20', 'これから')}
+      <h2 class="title reveal">国際会議に参加することはおすすめ</h2>
+      <p class="lead reveal conf-lead">発表するだけじゃない。<b>世界中に友達ができる</b>、<b>行ったことのない国を訪れる</b> ― それが本当に楽しい。</p>
+      <div class="conf-grid">
+          <figure class="conf-tile reveal"><img src="${asset('conf-00.jpg')}" alt="AHs 2025 · アブダビ 🇦🇪" style="object-position:50% 40%"><figcaption><b>AHs 2025</b><span>アブダビ 🇦🇪</span></figcaption></figure>
+          <figure class="conf-tile reveal"><img src="${asset('conf-10.jpg')}" alt="ICAART 2025 · ポルト 🇵🇹" style="object-position:50% 30%"><figcaption><b>ICAART 2025</b><span>ポルト 🇵🇹</span></figcaption></figure>
+          <figure class="conf-tile reveal"><img src="${asset('conf-09.jpg')}" alt="UbiComp 2023 · カンクン 🇲🇽" style="object-position:50% 45%"><figcaption><b>UbiComp 2023</b><span>カンクン 🇲🇽</span></figcaption></figure>
+          <figure class="conf-tile reveal"><img src="${asset('conf-11.jpg')}" alt="海外での研究交流 · インド 🇮🇳" style="object-position:50% 40%"><figcaption><b>海外での研究交流</b><span>インド 🇮🇳</span></figcaption></figure>
+          <figure class="conf-tile reveal"><img src="${asset('conf-04.jpg')}" alt="CHI 2025 · 横浜 🇯🇵" style="object-position:50% 35%"><figcaption><b>CHI 2025</b><span>横浜 🇯🇵</span></figcaption></figure>
+          <figure class="conf-tile reveal"><img src="${asset('conf-03.jpg')}" alt="CHI 2025 · 世界の研究者と" style="object-position:50% 35%"><figcaption><b>CHI 2025</b><span>世界の研究者と</span></figcaption></figure>
+          <figure class="conf-tile reveal"><img src="${asset('conf-07.jpg')}" alt="CHI 2025 · 日本の仲間と" style="object-position:50% 35%"><figcaption><b>CHI 2025</b><span>日本の仲間と</span></figcaption></figure>
+          <figure class="conf-tile reveal"><img src="${asset('conf-08.jpg')}" alt="ETRA 2025 · 東京 🇯🇵" style="object-position:50% 30%"><figcaption><b>ETRA 2025</b><span>東京 🇯🇵</span></figcaption></figure>
+          <figure class="conf-tile reveal"><img src="${asset('conf-02.jpg')}" alt="AHs 2025 · 各国の研究者と" style="object-position:50% 40%"><figcaption><b>AHs 2025</b><span>各国の研究者と</span></figcaption></figure>
+          <figure class="conf-tile reveal"><img src="${asset('conf-01.jpg')}" alt="NII 湘南会議 · 日本 🇯🇵" style="object-position:50% 70%"><figcaption><b>NII 湘南会議</b><span>日本 🇯🇵</span></figcaption></figure>
+          <figure class="conf-tile reveal"><img src="${asset('conf-06.jpg')}" alt="CHI 2025 · 「超界」" style="object-position:50% 40%"><figcaption><b>CHI 2025</b><span>「超界」</span></figcaption></figure>
+          <figure class="conf-tile reveal"><img src="${asset('conf-05.jpg')}" alt="CHI 2025 · 会場で再会" style="object-position:50% 30%"><figcaption><b>CHI 2025</b><span>会場で再会</span></figcaption></figure>
+      </div>
+      ${keyline('論文は、世界中に友達をつくるパスポート。')}`,
+    notes: [
+      '国際会議への参加は、ぜひおすすめしたいです。',
+      '研究発表はもちろんですが、一番の財産は世界中に友達ができること。学会で出会った人と共同研究が始まったり、別の学会で再会したり、旅先で案内しあったり。',
+      'そして、行ったことのない国を訪れられること。アブダビ、ポルト、カンクン、インド……研究がなければ行かなかった場所ばかりです。CHI 2025 や ETRA 2025 のように日本で開かれる国際会議もあるので、まずは国内開催の会議から参加してみるのも良いです。',
+      '学生のうちから、学生ボランティアや参加費の補助を使って国際会議に行く道もあります。【要確認】インドの写真の会議名・場所、NII 湘南会議の写真か。'
+    ],
+    cue: '写真を見ながら、思い出を1〜2個だけ。2分。',
+    sources: []
+  },
+
+  // 12b ───────────────────────────────────────────
+  {
+    title: 'DFKIに日本人も増えています',
+    stop: 'pi',
+    minutes: 2,
+    html: `
+      ${kicker('23', 'これから')}
+      <h2 class="title reveal">DFKIに日本人も増えています</h2>
+      <div class="jp-grid">
+        <div>
+          <p class="label reveal">日本からの渡航・進学の内訳（こんな道があります）</p>
+          <div class="routes">
+            <article class="reveal"><span class="tag-s">博士正規</span><div><h3>博士課程に正規進学 · 3名</h3><p>大阪公立大学・法政大学から。研究員として雇用されながら博士へ</p></div></article>
+            <article class="reveal"><span class="tag-s teal">ASPIRE</span><div><h3>ASPIRE による研究滞在</h3><p>九州大学・大阪公立大学から、情報学・医学の研究者が訪問</p></div></article>
+            <article class="reveal"><span class="tag-s amber">BOOST</span><div><h3>BOOST による渡航</h3><p>博士学生の支援プログラムを使った短期・中期のドイツ滞在</p></div></article>
+            <article class="reveal"><span class="tag-s dark">トビタテ</span><div><h3>トビタテ！留学JAPAN</h3><p>学部生・修士生でも使える留学支援。私もこれで最初にドイツへ</p></div></article>
+          </div>
+        </div>
+        <div class="jp-photos">
+          ${figure('jp-dfki-sign.jpg', 'DFKIカイザースラウテルンの看板の前で、日本から来た学生たちと', 'DFKI の前で、日本から来た学生たちと', 1100, 1467, 'sign')}
+          ${figure('jp-towerbeer.jpg', 'タワービールを囲んで日本からの学生・研究者と', '日本からの学生・研究者と', 1100, 825)}
+          ${figure('jp-pub.jpg', 'DFKIの仲間とパブで', '国籍を越えた DFKI の仲間と', 1100, 825)}
+        </div>
+      </div>
+      <div class="consult reveal">
+        <div><p class="consult-q">海外で研究してみたい。とくに、ドイツで。</p><p class="consult-a">そう思ったら、<b>いつでも相談に乗ります</b>。学部生も大歓迎です。</p></div>
+        <div class="consult-links"><span>✉ ko.watanabe@dfki.de</span><span>𝕏 @ko_watanabe_jp</span></div>
+      </div>`,
+    notes: [
+      'いま DFKI には日本からの学生・研究者がどんどん増えています。いくつかの道があるので紹介します。',
+      '博士正規：大阪公立大学・法政大学から3名が博士課程に進学中。ドイツの研究所らしく、研究員として雇用されながら博士を取る形です。',
+      'ASPIRE：九州大学・大阪公立大学から、情報学や医学の研究者が研究滞在に来ています。',
+      'BOOST：博士学生向けの支援プログラムを使って、短期・中期でドイツに来る学生もいます。',
+      'トビタテ！留学JAPAN：学部生・修士生でも使える留学支援で、私自身もこれで最初にドイツへ来ました。',
+      '写真は DFKI の前で日本から来た学生たちと、タワービールの会、そして国籍を越えた DFKI の仲間たち。',
+      '海外で研究してみたい、とくにドイツで、と思ったら、いつでも相談に乗ります。メールでも X でも気軽にどうぞ。学部生も大歓迎です。',
+      '【要確認】各制度の名称・人数が最新か、金額など具体的な予算を話すかどうか。'
+    ],
+    cue: '最後の「いつでも相談に乗ります」は会場を見てはっきり言う。',
+    sources: [
+      source('トビタテ！留学JAPAN', 'https://tobitate-mext.jasso.go.jp/'),
+      source('筑波大 キャリアトーク「現在のDFKI」', '/slides/2026.11.26_career_talk_tsukuba/index.html#11')
+    ]
+  },
+
   // 13 ────────────────────────────────────────────
   {
     title: 'まとめ',
@@ -917,7 +1171,7 @@ export const slides = [
     minutes: 3,
     className: 'closing',
     html: `
-      ${kicker('18', 'まとめ')}
+      ${kicker('24', 'まとめ')}
       <h2 class="title reveal">興味を起点に、世界を広げよう</h2>
       <div class="closing-grid">
         <div class="messages">

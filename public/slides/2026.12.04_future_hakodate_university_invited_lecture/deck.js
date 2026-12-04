@@ -213,6 +213,7 @@ function readHash() {
 
 // YouTube: load the player only when the presenter clicks play; remove it when leaving the slide.
 function stopMedia(section) {
+  $$('video', section).forEach((video) => video.pause());
   $$('.video-frame iframe', section).forEach((iframe) => iframe.remove());
   $$('.video-frame [data-play]', section).forEach((button) => { button.hidden = false; });
   $$('.video-frame', section).forEach((frame) => frame.classList.remove('playing'));
@@ -424,6 +425,7 @@ document.addEventListener('keydown', (event) => {
   if (key === 'n' && presenterMode && !outline.open) { event.preventDefault(); toggleDialog(notes); return; }
   if (key === 'o' && !notes.open) { event.preventDefault(); toggleDialog(outline); return; }
   if ($('dialog[open]')) return;
+  if (event.target.closest('video')) return;
   if (key === ' ' && event.target.closest('button,a')) return;
   if (['arrowright', 'arrowdown', 'pagedown', ' ', 'enter'].includes(key)) { event.preventDefault(); goTo(current + 1); }
   else if (['arrowleft', 'arrowup', 'pageup', 'backspace'].includes(key)) { event.preventDefault(); goTo(current - 1); }
@@ -435,7 +437,7 @@ document.addEventListener('keydown', (event) => {
   else if (key === 't' && presenterMode) toggleTimer();
 });
 viewport.addEventListener('pointerdown', (event) => {
-  if (!event.isPrimary || event.target.closest('button,a')) return;
+  if (!event.isPrimary || event.target.closest('button,a,video')) return;
   pointerStart = { x: event.clientX, y: event.clientY };
 });
 viewport.addEventListener('pointerup', (event) => {

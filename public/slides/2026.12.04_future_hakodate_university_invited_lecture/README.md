@@ -3,7 +3,7 @@
 公立はこだて未来大学 招待講義（大講義室, 10:40–12:10）. Standalone HTML/CSS/JS deck served from
 `/slides/2026.12.04_future_hakodate_university_invited_lecture/index.html`; copied into `out/` by the static export. No build step.
 
-- 19 slides, Japanese. Planned speaking time **68 min** (rest of the 90-minute slot for Q&A). Per-slide minutes live in `slides.js`.
+- 25 slides, Japanese. Planned speaking time **79 min** (rest of the 90-minute slot for Q&A). Per-slide minutes live in `slides.js`.
 - Design tokens: `SLIDE-md/SLIDE-md-anthropic` (warm canvas `#faf9f5`, terracotta `#cc785c`, teal / amber accents), Noto Sans JP + DM Mono.
 - **Footer (always visible):** e-mail `ko.watanabe@dfki.de`, X `@ko_watanabe_jp`, and the journey map.
   The walking figure always walks in place and strolls along the road to the current stop when the slide changes
