@@ -34,6 +34,7 @@ export const slidesJa: SlideItem[] = [
     event: "IEEE International Workshop on Information Forensics and Security（Thursday Morning）",
     date: "2026-12-10",
     location: "東北大学片平キャンパス さくらホール（仙台）",
+    url: "/slides/2026.12.10_wifs_2026/index.html",
   },
 ]
 
@@ -64,6 +65,7 @@ export const slidesEn: SlideItem[] = [
     event: "IEEE International Workshop on Information Forensics and Security (Thursday Morning)",
     date: "2026-12-10",
     location: "Sakura Hall, Katahira Campus, Tohoku University, Sendai, Japan",
+    url: "/slides/2026.12.10_wifs_2026/index.html",
   },
 ]
 

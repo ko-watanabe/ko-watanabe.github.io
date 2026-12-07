@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e2574c">
+  <meta name="description" content="Face-Quality Evidence for Diagnosing and Recovering Black-Box Deepfake Detector Failures. IEEE WIFS 2026, Sendai, December 10, 2026.">
+  <title>Face-Quality Evidence for Black-Box Deepfake Detector Failures · WIFS 2026</title>
+  <link rel="icon" href="/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="deck.css">
+  <script type="module" src="deck.js"></script>
+</head>
+
+<body>
+  <main id="viewport" aria-label="WIFS 2026 presentation">
+    <div id="stage" role="region" aria-roledescription="slide deck" aria-label="Slides">
+      <div id="slides"></div>
+
+      <footer id="footer">
+        <span class="foot-event">IEEE WIFS 2026 · Sendai</span>
+        <ol id="progress" class="progress" aria-hidden="true"></ol>
+        <span id="page-number" class="page">01 / 14</span>
+      </footer>
+    </div>
+  </main>
+
+  <nav class="controls" aria-label="Presentation controls">
+    <a class="back-link" href="/slides/" aria-label="Back to slide list">↖ Slides</a>
+    <button id="outline-button" title="Outline (O)">Outline</button>
+    <button id="notes-button" title="Speaker notes (N)">Notes</button>
+    <button id="lang-button" class="lang" title="Show in Japanese (L)" lang="ja">日本語</button>
+    <button id="fullscreen-button" title="Full screen (F)">Full screen</button>
+    <button id="previous-button" class="arrow" aria-label="Previous slide" title="Previous (←)">←</button>
+    <button id="next-button" class="arrow" aria-label="Next slide" title="Next (→ / Space)">→</button>
+  </nav>
+
+  <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+  <p id="notice" class="notice" role="status" hidden></p>
+
+  <dialog id="outline-dialog" aria-labelledby="outline-title">
+    <div class="dialog-top">
+      <div>
+        <p class="eyebrow">IEEE WIFS 2026 · 15 min talk + 5 min Q&amp;A</p>
+        <h2 id="outline-title">Outline</h2>
+      </div><button class="close-dialog" aria-label="Close outline">✕</button>
+    </div>
+    <div id="outline-list"></div>
+    <p class="dialog-hint">← / → move &nbsp; F full screen &nbsp; N notes &nbsp; T timer &nbsp; R replay &nbsp; P print / PDF &nbsp; Esc close</p>
+  </dialog>
+
+  <dialog id="notes-dialog" aria-labelledby="notes-title">
+    <div class="dialog-top">
+      <div>
+        <p class="eyebrow" id="notes-timing"></p>
+        <h2 id="notes-title">Speaker notes</h2>
+      </div><button class="close-dialog" aria-label="Close notes">✕</button>
+    </div>
+    <div class="notes-toolbar"><span id="talk-clock">00:00 / 15:00</span><button id="timer-button">Start timer</button><button id="reset-timer">Reset</button><button id="print-button">Print / Save PDF</button></div>
+    <div id="notes-content"></div>
+    <h3>Paper reference</h3>
+    <ul id="notes-sources"></ul>
+    <p class="dialog-hint">Presenter only (localhost or ?presenter=1). N or Esc to close.</p>
+  </dialog>
+
+  <noscript>
+    <p class="no-script">Please enable JavaScript to view these slides.</p>
+  </noscript>
+</body>
+
+</html>

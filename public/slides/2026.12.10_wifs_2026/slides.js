@@ -1,0 +1,1098 @@
+// IEEE WIFS 2026 · Thursday morning session · 2026.12.10 · Sakura Hall, Tohoku University (Sendai)
+// "Face-Quality Evidence for Diagnosing and Recovering Black-Box Deepfake Detector Failures"
+// Content, timing (15 min talk / 5 min Q&A) and speaker notes. Edit here; no build step needed.
+// Every number on the slides is taken from the camera-ready paper (section noted in each slide's `sources`).
+//
+// Bilingual: every visible string is written as L('English', '日本語').
+// `html` is a function, re-run by deck.js whenever the language is switched (button / L key / ?lang=ja).
+
+let lang = 'en';
+export const setLang = (value) => { lang = value === 'ja' ? 'ja' : 'en'; };
+export const getLang = () => lang;
+const L = (en, ja) => (lang === 'ja' ? ja : en);
+
+const asset = (name) => `assets/${name}`;
+const paper = (en, ja) => ({ en, ja });
+
+/* ── Small building blocks ──────────────────────────────────────────── */
+const head = (eyebrow, title, lede = '') => `
+  <header class="slide-head reveal">
+    <p class="eyebrow">${eyebrow}</p>
+    <span class="rule" aria-hidden="true"></span>
+    <h2>${title}</h2>
+    ${lede ? `<p class="lede">${lede}</p>` : ''}
+  </header>`;
+
+const takeaway = (text) => `<p class="takeaway reveal"><span aria-hidden="true">→</span><span>${text}</span></p>`;
+// Same, but appears on a click (build step n).
+const takeawayAt = (n, text) => `<p class="takeaway" data-step="${n}"><span aria-hidden="true">→</span><span>${text}</span></p>`;
+// Number that counts up when it becomes visible (final value is the static text for print / no-JS).
+const count = (to, { dec = 0, suffix = '', from = 0, delay = 300, sep = false } = {}) =>
+  `<span class="count" data-to="${to}" data-from="${from}" data-dec="${dec}" data-suffix="${suffix}" data-delay="${delay}"${sep ? ' data-sep="1"' : ''}>${sep ? Number(to).toLocaleString('en-US') : Number(to).toFixed(dec)}${suffix}</span>`;
+
+const famNames = {
+  'Lip-sync': ['lip', 'リップシンク'], 'Face-swap': ['swap', 'フェイススワップ'],
+  Avatar: ['avatar', 'アバター'], Real: ['real', '本物']
+};
+const famLabel = (name) => L(name, famNames[name][1]);
+const fam = (name) => `<span class="fam ${famNames[name][0]}">${famLabel(name)}</span>`;
+
+/* ── Grouped bar chart (SVG) ─────────────────────────────────────────── */
+// groups: [{ name, n }], series: [{ label, cls, values: [] }], bands: [{ label, from, to, cls }]
+function barChart({ groups, series, bands = [], w = 900, h = 430, labelAll = true, stepAll = 0, stepFrom = 0 }) {
+  const ml = 70, mr = 8, mt = 64, mb = 70;
+  const iw = w - ml - mr, ih = h - mt - mb;
+  const gw = iw / groups.length;
+  const gap = series.length > 1 ? 8 : 6;
+  const bw = Math.min(50, (gw - 26 - gap * (series.length - 1)) / series.length);
+  const y = (v) => mt + ih * (1 - v);
+  let out = `<svg class="chart bars" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img">`;
+  bands.forEach((b) => {
+    const x0 = ml + b.from * gw, x1 = ml + (b.to + 1) * gw;
+    out += `<rect class="band ${b.cls}" x="${x0 + 2}" y="${mt - 60}" width="${x1 - x0 - 4}" height="${ih + 60}" rx="8"/>`;
+    out += `<text class="band-label" x="${(x0 + x1) / 2}" y="${mt - 36}" text-anchor="middle">${b.label}</text>`;
+  });
+  [0, 0.25, 0.5, 0.75, 1].forEach((t) => {
+    out += `<line class="grid${t === 0 ? ' base' : ''}" x1="${ml}" x2="${w - mr}" y1="${y(t)}" y2="${y(t)}"/>`;
+    out += `<text class="tick" x="${ml - 10}" y="${y(t) + 5}" text-anchor="end">${{ 0: '0', 0.25: '0.25', 0.5: '0.50', 0.75: '0.75', 1: '1.00' }[t]}</text>`;
+  });
+  groups.forEach((g, gi) => {
+    const total = bw * series.length + gap * (series.length - 1);
+    const x0 = ml + gi * gw + (gw - total) / 2;
+    series.forEach((s, si) => {
+      const v = s.values[gi];
+      const x = x0 + si * (bw + gap);
+      const st = stepAll ? ` data-step="${stepAll}"` : stepFrom && si >= 1 ? ` data-step="${stepFrom}"` : '';
+      out += `<rect class="bar ${s.cls}"${st} style="--d:${(gi * series.length + si) * 45}ms" x="${x}" y="${y(v)}" width="${bw}" height="${ih * v}" rx="3"/>`;
+      if (labelAll || si === series.length - 1) {
+        out += `<text class="val ${s.cls}${series.length > 1 ? ' sm' : ''}"${st} style="--d:${(gi * series.length + si) * 45 + 300}ms" x="${x + bw / 2}" y="${y(v) - 8}" text-anchor="middle">${v.toFixed(2)}</text>`;
+      }
+    });
+    out += `<text class="gname" x="${ml + gi * gw + gw / 2}" y="${mt + ih + 28}" text-anchor="middle">${g.name}</text>`;
+    if (g.n) out += `<text class="gn" x="${ml + gi * gw + gw / 2}" y="${mt + ih + 52}" text-anchor="middle">n = ${g.n}</text>`;
+  });
+  out += `<text class="axis-title" transform="translate(14 ${mt + ih / 2}) rotate(-90)" text-anchor="middle">${L('Recall', '再現率')}</text>`;
+  return `${out}</svg>`;
+}
+
+const generators = [
+  { name: 'Diff2Lip', n: 186 }, { name: 'LatentSync', n: 268 }, { name: 'FaceFusion', n: 208 },
+  { name: 'HelloMeme', n: 236 }, { name: 'LivePortrait', n: 243 }, { name: 'Memo', n: 234 }
+];
+const familyBands = () => [
+  { label: famLabel('Lip-sync'), from: 0, to: 1, cls: 'lip' },
+  { label: famLabel('Face-swap'), from: 2, to: 2, cls: 'swap' },
+  { label: famLabel('Avatar'), from: 3, to: 5, cls: 'avatar' }
+];
+const recall = {
+  sv: [0.99, 0.94, 0.78, 0.45, 0.40, 0.49],
+  lgbm: [0.99, 0.94, 0.79, 0.83, 0.63, 0.72],
+  gru: [0.99, 0.95, 0.79, 0.79, 0.57, 0.68]
+};
+
+/* ── Heatmap of family-level OFIQ shifts (Fig. 1) ───────────────────── */
+const heatCols = () => L(
+  ['IED std', 'Yaw std', 'Mouth mean', 'Mouth CV', 'Sharpness', 'Unified quality'],
+  ['目の間隔 std', 'ヨー角 std', '口の開き 平均', '口の開き CV', '鮮鋭度', '統合品質']
+);
+const heatRows = [
+  { name: 'Avatar', cls: 'avatar', v: [-50, -65, 16, -10, -31, -9] },
+  { name: 'Lip-sync', cls: 'lip', v: [-54, -71, 27, -30, -36, -11] },
+  { name: 'Face-swap', cls: 'swap', v: [-50, -72, 1, -1, 0, 64] }
+];
+function mix(a, b, t) {
+  const pa = a.match(/\w\w/g).map((x) => parseInt(x, 16));
+  const pb = b.match(/\w\w/g).map((x) => parseInt(x, 16));
+  return `rgb(${pa.map((c, i) => Math.round(c + (pb[i] - c) * t)).join(',')})`;
+}
+function heatmap() {
+  const cell = (v, i) => {
+    const t = Math.min(1, Math.abs(v) / 72);
+    const bg = v < 0 ? mix('ffffff', '3f6fb5', t) : mix('ffffff', 'e2574c', t);
+    const dark = t > 0.55;
+    return `<td style="background:${bg};--d:${i * 40}ms" class="${dark ? 'dark' : ''}">${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}</td>`;
+  };
+  let k = 0;
+  return `<table class="heatmap reveal">
+    <thead><tr><th></th>${heatCols().map((c, i) => `<th class="${i < 2 ? 'temporal' : ''}">${c}</th>`).join('')}</tr></thead>
+    <tbody>${heatRows.map((r) => `<tr class="row-${r.cls}"><th>${fam(r.name)}</th>${r.v.map((v) => cell(v, k++)).join('')}</tr>`).join('')}</tbody>
+  </table>
+  <div class="heat-legend reveal"><span class="neg">${L('− lower than real', '− 本物より低い')}</span><span class="bar-scale" aria-hidden="true"></span><span class="pos">${L('higher than real +', '本物より高い +')}</span><span class="unit">${L('% change vs. real-video mean · test split', '本物の平均に対する変化率（%）· テストデータ')}</span></div>`;
+}
+
+/* ── MNW dot matrix (Table V) ────────────────────────────────────────── */
+const mnwCats = () => [
+  { label: L('Likely manipulated', '改ざんの可能性が高い'), n: 11, cls: 'manip', flags: [8, 7, 6] },
+  { label: L('Likely authentic', '本物の可能性が高い'), n: 3, cls: 'auth', flags: [3, 1, 0] },
+  { label: L('Inconsistent', '判定が分かれる'), n: 4, cls: 'incons', flags: [3, 2, 2] }
+];
+function mnwMatrix() {
+  const cats = mnwCats();
+  const models = ['SV v2', 'OFIQ+SV LightGBM', 'OFIQ+SV GRU'];
+  const header = `<div class="mnw-row mnw-head"><span></span>${cats.map((c) => `<span>${c.label}<em>n = ${c.n}</em></span>`).join('')}</div>`;
+  const rows = models.map((m, mi) => `<div class="mnw-row"><span class="mnw-model">${m}</span>${cats.map((c) => {
+    const dots = Array.from({ length: c.n }, (_, i) => `<i class="${i < c.flags[mi] ? 'on' : ''}" style="--j:${mi * 6 + i}"></i>`).join('');
+    return `<span class="dots ${c.cls}">${dots}<b>${c.flags[mi]}/${c.n}</b></span>`;
+  }).join('')}</div>`).join('');
+  return `<div class="mnw reveal">${header}${rows}</div>`;
+}
+
+/* ── Animated illustrations (schematic, original drawings) ──────────── */
+// A simple generic face. cls picks the animation in deck.css (lip / avatar / still).
+const faceSVG = (cls) => `<svg class="face-svg ${cls}" viewBox="0 0 120 130" aria-hidden="true">
+  <path class="f-shoulders" d="M14 130c4-20 22-30 46-30s42 10 46 30"/>
+  <g class="head-g">
+    <ellipse class="f-head" cx="60" cy="60" rx="34" ry="42"/>
+    <path class="f-hair" d="M26 56c0-26 15-40 34-40s34 14 34 40c-7-12-19-17-34-17s-27 5-34 17z"/>
+    <g class="f-feat">
+      <g class="f-eyes"><ellipse cx="47" cy="60" rx="3.6" ry="3.8"/><ellipse cx="73" cy="60" rx="3.6" ry="3.8"/></g>
+      <path class="f-brows" d="M40 51h13M67 51h13"/>
+      <path class="f-nose" d="M60 63v11l-4 2"/>
+      <ellipse class="f-mouth" cx="60" cy="86" rx="9" ry="2.4"/>
+    </g>
+  </g>
+</svg>`;
+// Face swap: same head, hair and lighting; the inner face (identity) alternates.
+const swapSVG = `<svg class="face-svg swap" viewBox="0 0 120 130" aria-hidden="true">
+  <path class="f-shoulders" d="M14 130c4-20 22-30 46-30s42 10 46 30"/>
+  <ellipse class="f-head" cx="60" cy="60" rx="34" ry="42"/>
+  <path class="f-hair" d="M26 56c0-26 15-40 34-40s34 14 34 40c-7-12-19-17-34-17s-27 5-34 17z"/>
+  <g class="id-a">
+    <ellipse class="f-inner" cx="60" cy="68" rx="25" ry="27"/>
+    <g class="f-eyes"><ellipse cx="47" cy="60" rx="3.6" ry="3.8"/><ellipse cx="73" cy="60" rx="3.6" ry="3.8"/></g>
+    <path class="f-brows" d="M40 51h13M67 51h13"/><path class="f-nose" d="M60 63v11l-4 2"/>
+    <path class="f-smile" d="M51 84q9 6 18 0"/>
+  </g>
+  <g class="id-b">
+    <ellipse class="f-inner b" cx="60" cy="68" rx="25" ry="27"/>
+    <g class="f-glasses"><circle cx="47" cy="60" r="7"/><circle cx="73" cy="60" r="7"/><path d="M54 60h12"/></g>
+    <g class="f-eyes"><ellipse cx="47" cy="60" rx="2.6" ry="2.6"/><ellipse cx="73" cy="60" rx="2.6" ry="2.6"/></g>
+    <path class="f-brows thick" d="M39 49l14 2M67 51l14-2"/><path class="f-nose" d="M60 62v12h-5"/>
+    <path class="f-smile" d="M52 87h16"/>
+  </g>
+</svg>`;
+// A still portrait (the avatar's single source image).
+const portraitSVG = `<svg class="portrait-svg" viewBox="0 0 60 70" aria-hidden="true">
+  <rect x="2" y="2" width="56" height="66" rx="5"/>
+  <ellipse class="f-head" cx="30" cy="31" rx="13" ry="16"/>
+  <path class="f-hair" d="M17 29c0-10 6-15 13-15s13 5 13 15c-3-5-7-7-13-7s-10 2-13 7z"/>
+  <path class="f-shoulders" d="M10 68c2-9 10-14 20-14s18 5 20 14"/>
+</svg>`;
+
+// OFIQ face scan: landmarks, inter-eye distance, mouth state, yaw, scan line.
+const lmPts = [[114, 140], [138, 140], [162, 140], [186, 140], [150, 168], [134, 190], [166, 190], [150, 197], [96, 166], [204, 166], [150, 216], [150, 124]];
+const scanSVG = () => `<svg class="scan-svg" viewBox="0 0 300 290" aria-hidden="true">
+  <defs>
+    <linearGradient id="scan-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2574c" stop-opacity="0"/><stop offset="1" stop-color="#e2574c" stop-opacity=".32"/></linearGradient>
+    <clipPath id="scan-clip"><rect x="16" y="14" width="268" height="262" rx="18"/></clipPath>
+  </defs>
+  <rect class="scan-bg" x="16" y="14" width="268" height="262" rx="18"/>
+  <g clip-path="url(#scan-clip)">
+    <path class="sf-shoulders" d="M58 300c8-36 44-52 92-52s84 16 92 52"/>
+    <ellipse class="sf-head" cx="150" cy="148" rx="64" ry="80"/>
+    <path class="sf-hair" d="M86 138c0-46 27-70 64-70s64 24 64 70c-13-21-35-31-64-31s-51 10-64 31z"/>
+    <g class="sf-feat">
+      <ellipse class="sf-eye" cx="126" cy="140" rx="6" ry="6.4"/><ellipse class="sf-eye" cx="174" cy="140" rx="6" ry="6.4"/>
+      <path class="sf-brow" d="M113 124h24M163 124h24"/>
+      <path class="sf-nose" d="M150 146v22l-7 4"/>
+      <ellipse class="sf-mouth" cx="150" cy="192" rx="17" ry="5"/>
+      <g class="lm">${lmPts.map(([x, y], j) => `<circle cx="${x}" cy="${y}" r="3.2" style="--j:${j}"/>`).join('')}</g>
+      <g class="m-ied"><path class="draw" d="M126 108v10M174 108v10M126 113h48"/><text x="150" y="103">${L('inter-eye distance', '目の間隔')}</text></g>
+      <g class="m-mouth"><path class="draw" d="M196 183v18M192 183h8M192 201h8"/><text x="204" y="196">${L('mouth', '口')}</text></g>
+    </g>
+    <rect class="scan-line" x="16" y="14" width="268" height="46" fill="url(#scan-grad)"/>
+  </g>
+  <path class="scan-corners" d="M16 50V30a16 16 0 0 1 16-16h20M248 14h20a16 16 0 0 1 16 16v20M284 240v20a16 16 0 0 1-16 16h-20M52 276H32a16 16 0 0 1-16-16v-20"/>
+  <g class="m-yaw"><path d="M112 40q38-14 76 0"/><path d="M182 34l7 6-9 3"/><text x="150" y="30">${L('head yaw', '首振り（ヨー）')}</text></g>
+</svg>`;
+
+// Head yaw over time: natural jitter vs. the unnaturally regular motion of missed avatars (schematic).
+function yawSchematic() {
+  const w = 520, h = 150, n = 60;
+  let seed = 7;
+  const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280 - 0.5; };
+  const real = Array.from({ length: n }, (_, i) => [20 + i * (w - 40) / (n - 1), 52 + Math.sin(i / 5) * 12 + rnd() * 26]);
+  const fake = Array.from({ length: n }, (_, i) => [20 + i * (w - 40) / (n - 1), 112 + Math.sin(i / 6) * 4]);
+  const d = (pts) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
+  return `<svg class="yaw-svg" viewBox="0 0 ${w} ${h}" aria-hidden="true">
+    <line class="ax" x1="20" y1="${h - 8}" x2="${w - 10}" y2="${h - 8}"/>
+    <text class="ax-t" x="${w - 10}" y="${h - 14}" text-anchor="end">${L('time →', '時間 →')}</text>
+    <path class="yaw real" d="${d(real)}"/>
+    <path class="yaw fake" d="${d(fake)}"/>
+    <text class="lab real" x="24" y="22">${L('Real video — natural jitter', '本物 — 自然な揺れ')}</text>
+    <text class="lab fake" x="24" y="92">${L('Missed avatar — too regular', '見逃されたアバター — 規則的すぎる')}</text>
+  </svg>`;
+}
+
+
+
+/* ── Case illustrations (original schematic drawings, no real people) ── */
+const miniFace = (x, y, s = 1, cls = '') => `<g class="mface ${cls}" transform="translate(${x} ${y}) scale(${s})">
+  <path class="mf-sh" d="M-22 34c3-12 12-18 22-18s19 6 22 18"/><ellipse class="mf-head" cx="0" cy="0" rx="13" ry="16"/>
+  <path class="mf-hair" d="M-13-2c0-10 6-15 13-15s13 5 13 15c-3-5-7-7-13-7s-10 2-13 7z"/>
+  <circle class="mf-eye" cx="-5" cy="0" r="1.6"/><circle class="mf-eye" cx="5" cy="0" r="1.6"/><path class="mf-mouth" d="M-4 8h8"/></g>`;
+const callSVG = () => `<svg class="call-svg" viewBox="0 0 220 150" aria-hidden="true">
+  <rect class="call-frame" x="2" y="2" width="216" height="146" rx="10"/>
+  ${[[10, 10, 'fake', 'CFO'], [114, 10, 'fake', ''], [10, 76, 'fake', ''], [114, 76, 'you', '']].map(([x, y, kind, lab], i) => `
+    <g class="tile ${kind}" style="--t:${i}">
+      <rect x="${x}" y="${y}" width="96" height="62" rx="6"/>
+      ${miniFace(x + 48, y + 26, 0.95)}
+      ${kind === 'fake' ? `<g class="fake-tag"><rect x="${x + 4}" y="${y + 4}" width="${lab ? 64 : 40}" height="14" rx="3"/><text x="${x + 8}" y="${y + 14.5}">${lab ? `${lab} · ` : ''}FAKE</text></g>` : `<text class="you-lab" x="${x + 6}" y="${y + 15}">${L('employee', '社員')}</text>`}
+    </g>`).join('')}
+</svg>`;
+const chatSVG = () => `<svg class="chat-svg" viewBox="48 0 152 150" aria-hidden="true">
+  <rect class="phone" x="62" y="2" width="96" height="146" rx="14"/>
+  <rect class="bubble in" x="70" y="16" width="62" height="14" rx="7" style="--t:0"/>
+  <g class="bubble-photo" style="--t:1">
+    <rect class="photo" x="70" y="36" width="74" height="54" rx="8"/>
+    <rect class="bed" x="78" y="66" width="58" height="12" rx="3"/><ellipse class="pillow" cx="88" cy="64" rx="8" ry="4"/>
+    ${miniFace(92, 58, 0.42)}
+    <rect class="ai-tag" x="114" y="40" width="26" height="12" rx="3"/><text class="ai-txt" x="118" y="49.5">AI</text>
+  </g>
+  <rect class="bubble in" x="70" y="96" width="70" height="14" rx="7" style="--t:2"/>
+  <rect class="bubble out" x="96" y="116" width="54" height="14" rx="7" style="--t:3"/>
+  <text class="euro" x="170" y="60" style="--t:4">€</text><text class="euro" x="182" y="88" style="--t:5">€</text><text class="euro" x="168" y="114" style="--t:6">€</text>
+</svg>`;
+
+/* ── Research-question bridges (answer → next question) ─────────────── */
+const rqList = () => [
+  { k: 'RQ1', name: L('Diagnosis', '診断') },
+  { k: 'RQ2', name: L('Mitigation', '改善') },
+  { k: 'RQ3', name: L('Generalization', '汎化') }
+];
+const rqChips = (active) => `<div class="rq-chips reveal">${rqList().map((r, i) => `<span class="rq-chip ${i < active ? 'done' : i === active ? 'now' : ''}"><b>${r.k}</b>${r.name}${i < active ? ' ✓' : ''}</span>`).join('')}</div>`;
+const bridge = (recap, active, question) => `
+  <div class="bridge-body">
+    <p class="bridge-recap reveal"><span class="tick" aria-hidden="true">✓</span><span>${recap}</span></p>
+    <p class="bridge-k reveal">${rqList()[active].k} · ${rqList()[active].name}</p>
+    <p class="bridge-q reveal">${question}</p>
+    ${rqChips(active)}
+  </div>`;
+
+/* ── Two ways to read the quality evidence (LightGBM vs. GRU) ───────── */
+// A small grid stands for "28 OFIQ measures × T frames" (schematic).
+const evGrid = (cls, rows = 7, cols = 9) => `<div class="ev-grid ${cls}" style="--cols:${cols}">${Array.from({ length: rows * cols }, (_, i) => `<i style="--c:${i % cols};--r:${Math.floor(i / cols)}"></i>`).join('')}</div>`;
+const modelViz = () => `
+  <div class="mv-grid">
+    <div class="mv-card static reveal">
+      <p class="mv-k">${L('Non-temporal · LightGBM', '非時系列 · LightGBM')}</p>
+      <h3>${L('One quality profile per video', '動画ごとに1つの品質プロファイル')}</h3>
+      <div class="mv-diagram">
+        <figure>${evGrid('static')}<figcaption>${L('28 measures × frames', '28 計測値 × フレーム')}</figcaption></figure>
+        <span class="mv-arrow" aria-hidden="true"></span>
+        <figure class="mv-profile"><div class="prof"><i class="m"></i><i class="sd"></i><i class="sv"></i></div><figcaption>${L('mean · std · SV = 57', '平均・標準偏差・SV = 57')}</figcaption></figure>
+        <span class="mv-arrow" aria-hidden="true"></span>
+        <figure class="mv-trees"><svg viewBox="0 0 90 60" aria-hidden="true"><g><circle cx="22" cy="10" r="6"/><circle cx="12" cy="32" r="5"/><circle cx="32" cy="32" r="5"/><circle cx="6" cy="52" r="4"/><circle cx="18" cy="52" r="4"/><path d="M22 16 12 27M22 16l10 11M12 37 6 48M12 37l6 11"/></g><g transform="translate(46 0)"><circle cx="22" cy="10" r="6"/><circle cx="12" cy="32" r="5"/><circle cx="32" cy="32" r="5"/><circle cx="26" cy="52" r="4"/><circle cx="38" cy="52" r="4"/><path d="M22 16 12 27M22 16l10 11M32 37l-6 11M32 37l6 11"/></g></svg><figcaption>${L('boosted trees', '勾配ブースティング木')}</figcaption></figure>
+        <span class="mv-arrow" aria-hidden="true"></span>
+        <span class="mv-out">p(fake)</span>
+      </div>
+      <ul>
+        <li>${L('28 quality measurements per frame → <b>one summary per video</b>', 'フレームごとの 28 計測値 → <b>動画ごとに1つの要約</b>')}</li>
+        <li>${L('average quality + how much it <b>fluctuates</b> + the detector\'s score = 57 features', '品質の平均 + どれだけ<b>揺れるか</b>（標準偏差）+ 検出器のスコア = 57 特徴')}</li>
+        <li>${L('best held-out AUC among LightGBM, XGBoost, CatBoost and Random Forest', 'LightGBM・XGBoost・CatBoost・ランダムフォレストの中で検証 AUC が最良')}</li>
+      </ul>
+    </div>
+    <div class="mv-card temporal reveal">
+      <p class="mv-k">${L('Temporal · GRU', '時系列 · GRU')}</p>
+      <h3>${L('Reading the video frame by frame', '動画をフレームごとに読む')}</h3>
+      <div class="mv-diagram">
+        <figure>${evGrid('temporal')}<figcaption>${L('kept in frame order', 'フレーム順のまま')}</figcaption></figure>
+        <span class="mv-arrow" aria-hidden="true"></span>
+        <div class="mv-rnn">${['h₁', 'h₂', 'h₃', '…', 'h_T'].map((h, i) => `<span style="--n:${i}">${h}</span>`).join('')}</div>
+        <span class="mv-arrow" aria-hidden="true"></span>
+        <span class="mv-out">p(fake)</span>
+      </div>
+      <ul>
+        <li>${L('the 28 measures + the frame\'s score, <b>kept in order</b>', '28 計測値 + フレームのスコアを<b>順番どおり</b>に入力')}</li>
+        <li>${L('reads <b>how quality changes</b> over time, not just how much', '量だけでなく、<b>品質がどう変化するか</b>を読む')}</li>
+        <li>${L('2 layers, hidden 128; packed sequences, so padding cannot influence the hidden state', '2層・隠れ層 128。可変長のまま入力し、パディングが隠れ状態に影響しない')}</li>
+      </ul>
+    </div>
+  </div>`;
+
+/* ── Authors (cover + closing slide) ────────────────────────────────── */
+// Photos go in assets/authors/. A missing photo falls back to initials (see deck.js).
+export const authors = [
+  { name: 'Tenzin Tridhe Naga', short: 'TN', aff: [1], org: 'DFKI', photo: 'authors/tenzin.jpg' },
+  { name: 'Andrey Guzhov', short: 'AG', aff: [1], org: 'DFKI', photo: 'authors/guzhov.jpg' },
+  { name: 'Ko Watanabe', nameJa: '渡邉 洸', short: 'KW', aff: [1], org: 'DFKI', photo: 'authors/watanabe.jpg', presenter: true },
+  { name: 'Andreas Dengel', short: 'AD', aff: [1, 2], org: 'DFKI · RPTU', photo: 'authors/dengel.jpg' },
+  { name: 'Isao Echizen', nameJa: '越前 功', short: 'IE', aff: [3], org: 'NII', photo: 'authors/echizen.jpg' },
+  { name: 'Junichi Yamagishi', nameJa: '山岸 順一', short: 'JY', aff: [3], org: 'NII', photo: 'authors/yamagishi.jpg' },
+  { name: 'Christoph Tobias Wirth', short: 'CTW', aff: [1], org: 'DFKI', photo: 'authors/wirth.jpg' }
+];
+const authorName = (a) => L(a.name, a.nameJa || a.name);
+const affiliations = () => L(
+  ['German Research Center for Artificial Intelligence (DFKI), Germany', 'RPTU Kaiserslautern-Landau, Germany', 'National Institute of Informatics (NII), Japan'],
+  ['ドイツ人工知能研究センター（DFKI）, ドイツ', 'RPTU カイザースラウテルン＝ランダウ, ドイツ', '国立情報学研究所（NII）, 日本']
+);
+
+const titleEn = 'Face-Quality Evidence for Diagnosing and Recovering Black-Box Deepfake Detector Failures';
+const titleJa = '顔画像品質エビデンスによるブラックボックス型ディープフェイク検出器の失敗の診断と回復';
+
+const logos = () => `
+  <img class="org-logo dfki" src="${asset('dfki-logo-full.png')}" alt="${L('DFKI — German Research Center for Artificial Intelligence', 'DFKI（ドイツ人工知能研究センター）')}" width="581" height="154">
+  <img class="org-logo" src="${asset('rptu-logo.png')}" alt="RPTU Kaiserslautern-Landau" width="900" height="357">
+  <img class="org-logo nii" src="${asset('nii-logo.png')}" alt="${L('National Institute of Informatics (NII)', '国立情報学研究所（NII）')}" width="405" height="84">`;
+
+const badge = `<div class="badge" aria-label="WIFS 2026">
+  <svg viewBox="0 0 48 48" width="58" height="58" aria-hidden="true">
+    <path d="M6 16V8a2 2 0 0 1 2-2h8M32 6h8a2 2 0 0 1 2 2v8M42 32v8a2 2 0 0 1-2 2h-8M16 42H8a2 2 0 0 1-2-2v-8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="24" cy="21" r="7" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M13 36c2.4-5 6.4-7.4 11-7.4s8.6 2.4 11 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <rect class="badge-scan" x="8" y="9" width="32" height="3" rx="1.5" fill="#e2574c"/>
+  </svg>
+  <span class="badge-text"><b>WIFS</b><span>2026</span></span>
+</div>`;
+
+/* ── Section map for the footer progress bar ────────────────────────── */
+export const sectionNames = () => L(['Motivation', 'Method', 'Results', 'Discussion'], ['背景', '手法', '結果', '考察']);
+
+export const slides = [
+  // 1 ─────────────────────────────────────────────
+  {
+    title: ['Title', '表紙'],
+    section: null,
+    minutes: 0.5,
+    className: 'cover',
+    html: () => `
+      <div class="cover-head reveal">
+        ${badge}
+        <p>${L('IEEE International Workshop on Information Forensics and Security<br><span>December 10, 2026 · Sakura Hall, Tohoku University, Sendai, Japan</span>',
+              'IEEE 情報フォレンジック・セキュリティ国際ワークショップ（WIFS 2026）<br><span>2026年12月10日 · 東北大学 片平キャンパス さくらホール（仙台）</span>')}</p>
+      </div>
+      <span class="rule wide reveal" aria-hidden="true"></span>
+      <h1 class="reveal">${L(`<span class="accent">Face-Quality Evidence</span> for Diagnosing and Recovering Black-Box Deepfake Detector Failures`,
+                              `<span class="accent">顔画像品質エビデンス</span>による<br>ブラックボックス型ディープフェイク検出器の<br>失敗の診断と回復`)}</h1>
+      ${L('', `<p class="cover-orig reveal">${titleEn}</p>`)}
+      <p class="cover-authors reveal">${authors.map((a) => `<span class="${a.presenter ? 'presenter' : ''}">${authorName(a)}<sup>${a.aff.join(',')}</sup></span>`).join(L(', ', '、'))}</p>
+      <ol class="cover-affils reveal">${affiliations().map((a, i) => `<li><sup>${i + 1}</sup> ${a}</li>`).join('')}</ol>
+      <div class="cover-logos reveal">
+        ${logos()}
+        <span class="cover-tags"><span>${L('deepfake detection', 'ディープフェイク検出')}</span><span>ISO/IEC 29794-5</span><span>${L('failure diagnosis', '失敗の診断')}</span></span>
+      </div>`,
+    notes: {
+      en: [
+        'Good morning, everyone. My name is Ko Watanabe from DFKI.',
+        'Today I present joint work with RPTU and the National Institute of Informatics: how standardized face-quality measurements can diagnose — and partly fix — failures of a black-box deepfake detector.'
+      ],
+      ja: [
+        'おはようございます。DFKI の渡邉 洸です。',
+        '本日は RPTU と国立情報学研究所との共同研究として、標準化された顔画像品質の計測値を使って、ブラックボックス型ディープフェイク検出器の失敗を診断し、その一部を回復する方法を紹介します。'
+      ]
+    },
+    sources: [paper('Title & author list', 'タイトルと著者一覧')]
+  },
+
+
+  // 2 ─────────────────────────────────────────────
+  {
+    title: ['Real cases: why explainability matters', '実際の事件：なぜ説明性が重要か'],
+    section: 0,
+    minutes: 0.75,
+    html: () => `
+      ${head(L('Motivation', '背景'), L('Deepfakes cost real money — a bare score cannot say <span class="accent">why</span>', 'ディープフェイクの実害 — スコアだけでは<span class="accent">理由</span>が分からない'))}
+      <div class="cases">
+        <article class="case reveal">
+          <div class="case-art">${callSVG()}</div>
+          <div class="case-text">
+            <p class="case-when">${L('Jan 2024 · Hong Kong', '2024年1月 · 香港')}</p>
+            <h3><span class="case-amt">${L('US$25.6M', '約 US$2,560万')}</span>${L(' wired after one video call', 'を1回のビデオ会議の後に送金')}</h3>
+            <p>${L('An Arup finance employee joined a video conference in which the CFO and every colleague on screen were deepfakes. He made 15 transfers (HK$200M) to five accounts — the fraud surfaced only when he checked with head office.',
+                   'Arup の経理担当者が参加したビデオ会議では、CFO も画面上の同僚も全員がディープフェイクだった。15回にわたり計 HK$2億を5口座に送金し、本社に確認して初めて発覚した。')}</p>
+            <p class="case-src">${L('Hong Kong Police (Feb 2024); confirmed by Arup (May 2024) · SCMP, CNN', '香港警察（2024年2月）、Arup が被害を確認（2024年5月）· SCMP、CNN')}</p>
+          </div>
+        </article>
+        <article class="case reveal">
+          <div class="case-art">${chatSVG()}</div>
+          <div class="case-text">
+            <p class="case-when">${L('Jan 2025 · France', '2025年1月 · フランス')}</p>
+            <h3><span class="case-amt">€830,000</span>${L(' lost over about 18 months', 'を約1年半でだまし取られる')}</h3>
+            <p>${L('Scammers posing as Brad Pitt sent a 53-year-old woman AI-generated photos and video — including the actor “in a hospital bed” needing money for treatment.',
+                   'ブラッド・ピットを装った詐欺グループが、53歳の女性に AI 生成の写真や動画を送り続けた。「入院中で治療費が必要」な姿の画像も含まれていた。')}</p>
+            <p class="case-src">${L('TF1 “Sept à Huit” (Jan 2025) · Euronews, Fortune', 'TF1「Sept à Huit」（2025年1月）· Euronews、Fortune')}</p>
+          </div>
+        </article>
+      </div>
+      <div class="stakes reveal">
+        <span class="stakes-k">${L('Where a wrong verdict costs', '誤った判定が損害につながる場面')}</span>
+        <span class="stake">${L('Remote onboarding & account access', 'リモートでの本人確認・アカウント認証')}</span>
+        <span class="stake">${L('Remote hiring & video meetings', 'リモート採用・ビデオ会議')}</span>
+        <span class="stake">${L('Contested video, in public and in court', '公の場や法廷で真偽が争われる動画')}</span>
+      </div>
+      ${takeaway(L('When a verdict moves money or trust, a reviewer must be able to ask <b>why</b> a video was flagged — a bare fake score answers nothing.', '判定がお金や信頼を左右する場面では、<b>なぜ</b>その動画が疑わしいのかを確かめられる必要がある — 偽物スコアだけでは何も答えられない。'))}`,
+    notes: {
+      en: [
+        'Why does this matter? Two real cases. In January 2024, a finance employee at Arup in Hong Kong joined a video call in which the CFO and every colleague on screen were deepfakes. He wired 25.6 million US dollars.',
+        'In France, scammers posing as Brad Pitt used AI-generated photos and video to take 830,000 euros from a woman over about a year and a half.',
+        'Onboarding, remote hiring, contested evidence: wherever a verdict moves money or trust, someone has to be able to ask why a video was flagged. A bare score cannot answer that.'
+      ],
+      ja: [
+        'なぜこれが重要なのか。実際の事件を2つ紹介します。2024年1月、香港の Arup の経理担当者が、CFO も同僚も全員ディープフェイクだったビデオ会議に参加し、2,560万米ドルを送金しました。',
+        'フランスでは、ブラッド・ピットを装った詐欺グループが AI 生成の写真や動画を使い、約1年半で女性から 83万ユーロをだまし取りました。',
+        '本人確認、リモート採用、争いのある証拠動画など、判定がお金や信頼を左右する場面では、なぜその動画が疑わしいのかを確かめられる必要があります。スコアだけではそれに答えられません。'
+      ]
+    },
+    sources: [
+      paper('SCMP (17 May 2024): Arup confirmed as victim of HK$200 million deepfake scam — scmp.com/news/hong-kong/law-and-crime/article/3263151', 'SCMP（2024年5月17日）：Arup が HK$2億のディープフェイク詐欺の被害を確認 — scmp.com/news/hong-kong/law-and-crime/article/3263151'),
+      paper('CNN (Feb 2024) via AI Incident Database #634 — incidentdatabase.ai/reports/3622', 'CNN（2024年2月）、AI Incident Database #634 経由 — incidentdatabase.ai/reports/3622'),
+      paper('Euronews (15 Jan 2025): French woman duped by AI Brad Pitt — euronews.com/2025/01/15/viral-scam-french-woman-duped-by-ai-brad-pitt-love-scheme-faces-cyberbullying', 'Euronews（2025年1月15日）：AI のブラッド・ピットにだまされたフランス人女性 — euronews.com/2025/01/15/viral-scam-french-woman-duped-by-ai-brad-pitt-love-scheme-faces-cyberbullying'),
+      paper('Fortune (16 Jan 2025) — fortune.com/2025/01/16/brad-pitt-ai-scam-fake-relationship-french-woman', 'Fortune（2025年1月16日）— fortune.com/2025/01/16/brad-pitt-ai-scam-fake-relationship-french-woman'),
+      paper('Note: not from the WIFS paper — added as motivation.', '注：WIFS 論文の内容ではなく、動機づけとして追加したもの。')
+    ]
+  },
+  // 3 ─────────────────────────────────────────────
+  {
+    title: ['Black-box detectors in identity pipelines', '本人確認で使われるブラックボックス検出器'],
+    section: 0,
+    minutes: 1,
+    html: () => `
+      ${head(L('Motivation', '背景'), L('Deepfake detectors increasingly guard identity verification — as <span class="accent">black boxes</span>',
+                                         '本人確認を守るディープフェイク検出器は<span class="accent">ブラックボックス</span>として使われている'))}
+      <div class="pipeline-mini anim reveal">
+        <div class="pm-node pm-video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg><span>${L('Enrollment<br>video', '登録用の<br>動画')}</span><span class="df-tag" data-step="1">${L('deepfake · avatar', 'ディープフェイク（アバター）')}</span></div>
+        <span class="pm-arrow" style="--k:0" aria-hidden="true"></span>
+        <div class="pm-node box"><span class="q">?</span><span>${L('Proprietary detector<br><em>internals hidden</em>', '商用の検出器<br><em>内部は非公開</em>')}</span><span class="shimmer" aria-hidden="true"></span></div>
+        <span class="pm-arrow" style="--k:1" aria-hidden="true"></span>
+        <div class="pm-node score"><b>${count(0.07, { dec: 2, delay: 1200 })}</b><span>${L('fake-probability<br>score only <em>(τ = 0.13)</em>', '返るのは偽物確率の<br>スコアだけ <em>（τ = 0.13）</em>')}</span><span class="why">${L('“but why?” — no cues, no evidence', '「なぜ？」— 理由も根拠も返らない')}</span></div>
+        <span class="pm-arrow" style="--k:2" aria-hidden="true"></span>
+        <div class="pm-node"><span class="decide"><span class="ok">${L('✓ accept', '✓ 受理')}</span><span class="bad">${L('✕ fake admitted', '✕ 偽物を通過')}</span></span></div>
+      </div>
+      <div class="two-col errs" data-step="1">
+        <div class="card err">
+          <p class="card-k">${L('False alarm <em>(false positive)</em>', '誤警報 <em>（偽陽性）</em>')}</p>
+          <h3>${L('A real person is rejected', '本物の人が拒否される')}</h3>
+          <p class="verdict"><span class="truth real">${L('real video', '本物の動画')}</span><span class="vd-arrow" aria-hidden="true">→</span><span class="judge fake">${L('judged fake', '偽物と判定')}</span></p>
+          <p>${L('Hurts usability and fairness', '使いやすさと公平性を損なう')}</p>
+        </div>
+        <div class="card err strong">
+          <p class="card-k">${L('Miss <em>(false negative)</em>', '見逃し <em>（偽陰性）</em>')}</p>
+          <h3>${L('A deepfake gets through', 'ディープフェイクが通過する')}</h3>
+          <p class="verdict"><span class="truth fake">${L('fake video', '偽物の動画')}</span><span class="vd-arrow" aria-hidden="true">→</span><span class="judge real">${L('judged real', '本物と判定')}</span></p>
+          <p>${L('Security breach — exactly what just happened above', 'セキュリティ侵害 — まさに上の例')}</p>
+        </div>
+      </div>
+      <div class="constraints" data-step="2">
+        <div><span class="num">1</span><p>${L('<b>Cannot be retrained on demand.</b> New generators appear; the operator has no access to the model.',
+                                            '<b>必要なときに再学習できない。</b>新しい生成手法が次々に現れても、運用者はモデルに手を出せない。')}</p></div>
+        <div><span class="num">2</span><p>${L('<b>Pooled metrics hide failures.</b> A high ROC AUC can coexist with one generator family scoring below threshold.',
+                                            '<b>全体の指標が失敗を隠す。</b>ROC AUC が高くても、特定の生成手法ファミリーだけが閾値を下回っていることがある。')}</p></div>
+      </div>`,
+    notes: {
+      en: [
+        'Deepfake detectors are now screening components in identity verification and onboarding.',
+        'In practice the detector is often a third-party component: the operator submits a video and gets back a single fake-probability score — no facial cues, no evidence. Here it is 0.07, below the threshold, so the video is accepted.',
+        '[click] But this enrollment video was actually an avatar deepfake. That is a miss — a deepfake gets through, a security breach. The opposite error is a false alarm: a real person is rejected, which hurts usability and fairness.',
+        '[click] Two properties make this hard. First, you cannot retrain the detector when new generators appear. Second, pooled metrics hide failures: the AUC can look fine while one whole generator family slips under the threshold.'
+      ],
+      ja: [
+        'ディープフェイク検出器は、本人確認やオンボーディングのスクリーニングに組み込まれるようになっています。',
+        '実際には検出器は外部の製品であることが多く、運用者は動画を送って偽物確率のスコアを1つ受け取るだけで、顔のどこを見たのかも、根拠も返ってきません。ここでは 0.07 で閾値を下回るので、受理されます。',
+        '[click] しかしこの登録動画は、実はアバター型のディープフェイクでした。これが「見逃し」で、ディープフェイクが通ってしまうセキュリティ侵害です。逆の誤りは「誤警報」で、本物の人が拒否され、使いやすさと公平性を損ないます。',
+        '[click] 難しさは2つあります。1つは、新しい生成手法が出ても検出器を再学習できないこと。もう1つは、全体の指標が失敗を隠すことで、AUC が良く見えても、ある生成手法ファミリー全体が閾値をすり抜けていることがあります。'
+      ]
+    },
+    sources: [paper('Paper §I Introduction', '論文 §I はじめに')]
+  },
+
+  // 4 ─────────────────────────────────────────────
+  {
+    title: ['Research gap and questions', '研究の空白と研究課題'],
+    section: 0,
+    minutes: 1,
+    html: () => `
+      ${head(L('Motivation', '背景'), L('What is missing: <span class="accent">detector-independent evidence</span> attached to a frozen decision',
+                                         '足りないもの：固定された判定に添える<span class="accent">検出器に依存しない根拠</span>'))}
+      <div class="gap-grid">
+        <div class="gap-col">
+          <div class="mini-card no reveal"><span class="mark">✕</span><div><h3>${L('Saliency explanations', '顕著性マップによる説明')}</h3><p>${L('e.g. Grad-CAM — need model internals; unusable on a proprietary detector', 'Grad-CAM など。モデル内部が必要なため、商用の検出器には使えない')}</p></div></div>
+          <div class="mini-card no reveal"><span class="mark">✕</span><div><h3>${L('Face image quality assessment', '顔画像品質評価（FIQA）')}</h3><p>${L('Built to predict <i>recognition utility</i>, not manipulation — one number does not separate fake from real', '目的は<i>認識への有用性</i>の予測で、改ざんの検出ではない。1つの数値では偽物と本物を分けられない')}</p></div></div>
+          <div class="mini-card yes reveal"><span class="mark">✓</span><div><h3>${L('Our idea', '本研究のアイデア')}</h3><p>${L('Use standardized OFIQ measurements as <b>forensic evidence</b> next to the detector score', '標準化された OFIQ の計測値を、検出器のスコアに添える<b>フォレンジックな根拠</b>として使う')}</p></div></div>
+        </div>
+        <div class="rq-col">
+          <p class="rq-start reveal"><span>${L('Starting point', '出発点')}</span>${L('A <b>family-aware audit</b> of a commercial detector', '商用検出器の<b>生成手法ファミリー別の監査</b>')}</p>
+          <ol class="contrib rq">
+            <li class="reveal"><span class="c">RQ1</span><div><h3>${L('Diagnosis', '診断')}</h3><p>${L('Can face-quality measurements explain <b>why</b> the detector catches lip-sync but misses avatars?', '顔画像品質の計測値で、検出器がリップシンクは捉えるのにアバターを見逃す<b>理由</b>を説明できるか？')}</p></div></li>
+            <li class="reveal"><span class="c">RQ2</span><div><h3>${L('Mitigation', '改善')}</h3><p>${L('Fused with the detector score, can this evidence <b>recover the missed fakes</b> — without retraining?', '検出器のスコアと融合すれば、再学習なしで<b>見逃しを回復</b>できるか？')}</p></div></li>
+            <li class="reveal"><span class="c">RQ3</span><div><h3>${L('Generalization', '汎化')}</h3><p>${L('Does the gain hold for <b>generators never seen</b> in training?', '学習で<b>見ていない生成手法</b>でも効果は保たれるか？')}</p></div></li>
+          </ol>
+        </div>
+      </div>`,
+    notes: {
+      en: [
+        'Saliency methods like Grad-CAM need the model internals, so they do not work on a proprietary detector. Face image quality assessment is detector-independent, but it predicts recognition utility — one quality number does not separate fakes from reals.',
+        'Our idea: attach the full set of standardized quality measurements to the frozen decision.',
+        'We start with a family-aware audit of a commercial detector, and then ask three questions: can quality explain its failures, can it recover them without retraining, and does that hold for generators never seen in training?'
+      ],
+      ja: [
+        'Grad-CAM のような顕著性マップはモデル内部が必要なので、商用の検出器には使えません。顔画像品質評価は検出器に依存しませんが、認識への有用性を予測するもので、品質の数値1つでは偽物と本物を分けられません。',
+        '私たちのアイデアは、標準化された品質計測値の一式を、固定された判定に添えることです。',
+        'まず商用検出器をファミリー別に監査し、そのうえで3つの問いを立てます。品質で失敗を説明できるか、再学習なしで回復できるか、そして学習で見ていない生成手法でもそれが成り立つか、です。'
+      ]
+    },
+    sources: [paper('Paper §I Introduction (contributions C1–C3), §II Related work, §IV-B', '論文 §I はじめに（貢献 C1–C3）、§II 関連研究、§IV-B')]
+  },
+
+  // 5 ─────────────────────────────────────────────
+  {
+    title: ['OFIQ — standardized face-quality evidence', 'OFIQ — 標準化された顔画像品質の根拠'],
+    section: 1,
+    minutes: 0.75,
+    html: () => `
+      ${head(L('Method · Evidence', '手法 · 根拠'), L('OFIQ: the ISO/IEC 29794-5 reference implementation', 'OFIQ：ISO/IEC 29794-5 の参照実装'))}
+      <div class="ofiq">
+        <div class="scan-card reveal">
+          ${scanSVG()}
+          <div class="readout">
+            <p class="readout-k">${L('Example read-out · 0–100', '出力の例 · 0–100')}</p>
+            ${[[L('Sharpness', '鮮鋭度'), 82], [L('Illumination', '照明'), 76], [L('Head pose', '頭部姿勢'), 91]].map(([k, v], i) => `<div class="ro-row" style="--v:${v};--k:${i}"><span>${k}</span><span class="ro-bar"><i></i></span><b>${count(v, { delay: 900 + i * 200 })}</b></div>`).join('')}
+          </div>
+        </div>
+        <div class="ofiq-right">
+          <p class="ofiq-count reveal"><b>${count(28, { delay: 200 })}</b><span>${L('standardized scalar measures on a common <b>0–100</b> scale<br><em>Open Source Face Image Quality · reference implementation of ISO/IEC 29794-5:2025</em>',
+                                                                                  '種類の標準化された計測値（共通の <b>0–100</b> スケール）<br><em>Open Source Face Image Quality · ISO/IEC 29794-5:2025 の参照実装</em>')}</span></p>
+
+          <div class="prov reveal">
+            <div class="pv"><span class="pv-ic" aria-hidden="true"><svg viewBox="0 0 30 20"><rect width="30" height="6.7" fill="#1b1b1b"/><rect y="6.7" width="30" height="6.6" fill="#d0021b"/><rect y="13.3" width="30" height="6.7" fill="#f2c200"/></svg></span><p><b>${L('German foundation', 'ドイツ発の基盤技術')}</b>${L('Led by BSI, the Federal Office for Information Security · since 2020', 'ドイツ連邦情報セキュリティ庁（BSI）が主導 · 2020年から')}</p></div>
+            <div class="pv"><span class="pv-ic pass" aria-hidden="true"><svg viewBox="0 0 22 28"><rect x="1" y="1" width="20" height="26" rx="2.5"/><circle cx="11" cy="11" r="4.2"/><path d="M5 21h12"/></svg></span><p><b>${L('Passport & ID photos', 'パスポート・身分証の写真')}</b>${L('Designed for enrolling the reference image stored on ID documents', '身分証に載せる基準画像の撮影・登録向けに設計')}</p></div>
+            <div class="pv"><span class="pv-ic eu" aria-hidden="true"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#1f4aa8"/>${Array.from({ length: 12 }, (_, i) => `<circle cx="${(15 + 6 * Math.cos(i * Math.PI / 6)).toFixed(2)}" cy="${(10 + 6 * Math.sin(i * Math.PI / 6)).toFixed(2)}" r="0.9" fill="#ffd400"/>`).join('')}</svg></span><p><b>${L('EU border systems', 'EU の国境管理システム')}</b>${L('Maintained with eu-LISA since 2024; follows the Entry/Exit System requirements', '2024年から eu-LISA が保守に参加。出入国システム（EES）の要件に準拠')}</p></div>
+          </div>
+          <div class="ofiq-groups">
+            <div class="og reveal"><h3>${L('Overall', '総合')}</h3><div class="chips"><span>${L('Unified quality score', '統合品質スコア')}</span></div></div>
+            <div class="og reveal"><h3>${L('Capture-related', '撮影条件')}</h3><div class="chips">${L(['Sharpness', 'Illumination', 'Exposure', 'Dynamic range', 'Compression'], ['鮮鋭度', '照明', '露出', 'ダイナミックレンジ', '圧縮']).map((c) => `<span>${c}</span>`).join('')}</div></div>
+            <div class="og reveal"><h3>${L('Subject-related', '被写体')}</h3><div class="chips">${L(
+              [['Eye / mouth state', 1], ['Occlusion'], ['Inter-eye distance', 1], ['Head size'], ['Crop margins'], ['Head pose', 1], ['Expression']],
+              [['目・口の状態', 1], ['遮蔽'], ['目の間隔', 1], ['頭部サイズ'], ['切り抜き余白'], ['頭部姿勢', 1], ['表情']]).map(([c, hl]) => `<span${hl ? ' class="hl"' : ''}>${c}</span>`).join('')}</div></div>
+          </div>
+          <div class="indep reveal">
+            <span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+            <p>${L('<b>Independent of the detector.</b> OFIQ runs its own SSD face detector and ADNet landmarks on the <i>raw frame</i> — never on the detector\'s crop. Only the choice of frames follows the detector.',
+                   '<b>検出器から独立。</b>OFIQ は独自の SSD 顔検出器と ADNet ランドマークを<i>元のフレーム</i>に適用し、検出器が切り抜いた画像は使わない。検出器に合わせるのは、どのフレームを使うかだけ。')}</p>
+          </div>
+        </div>
+      </div>`,
+    notes: {
+      en: [
+        'Our evidence source is OFIQ, the reference implementation of ISO/IEC 29794-5. On the left you see what it does: it finds the face and its landmarks, and measures things like inter-eye distance, mouth state and head pose.',
+        'OFIQ is German foundational technology: it is led by BSI, the Federal Office for Information Security, designed for enrolling passport and ID-document photos, and maintained together with eu-LISA for EU border systems.',
+        'In total it gives 28 scalar measures on a 0-to-100 scale: one unified quality score, capture-related measures like sharpness and compression, and subject-related ones. The highlighted ones will matter later.',
+        'Importantly, OFIQ runs its own face detector and landmarks on the raw frame. So the measurements are independent of the detector; we only reuse the detector\'s frame indices.'
+      ],
+      ja: [
+        '根拠として使うのは、ISO/IEC 29794-5 の参照実装である OFIQ です。左の図がその働きで、顔とランドマークを見つけ、目の間隔、口の状態、頭部姿勢などを計測します。',
+        'OFIQ はドイツ発の基盤技術で、ドイツ連邦情報セキュリティ庁（BSI）が主導し、パスポートや身分証の写真登録向けに設計され、EU の国境管理システムに向けて eu-LISA とともに保守されています。',
+        '全部で 28 種類の計測値を 0〜100 のスケールで出します。統合品質スコアが1つ、鮮鋭度や圧縮などの撮影条件に関するもの、そして被写体に関するものです。色付きの項目が後で重要になります。',
+        '重要なのは、OFIQ が独自の顔検出器とランドマーク検出を元のフレームに適用することです。そのため計測値は検出器から独立しており、検出器から借りるのはフレーム番号だけです。'
+      ]
+    },
+    sources: [
+      paper('Paper §III-B Face-quality evidence', '論文 §III-B 顔画像品質の根拠'),
+      paper('BSI: Open Source Face Image Quality (OFIQ) — bsi.bund.de/dok/OFIQ-e', 'BSI：Open Source Face Image Quality（OFIQ）— bsi.bund.de/dok/OFIQ-e'),
+      paper('eu-LISA: OFIQ (maintenance since Aug 2024; EES requirements; sBMS) — eulisa.europa.eu/activities/research-and-innovation/ofiq', 'eu-LISA：OFIQ（2024年8月から保守、EES の要件、sBMS）— eulisa.europa.eu/activities/research-and-innovation/ofiq'),
+      paper('eu-LISA OFIQ FAQ (use case 1: reference samples for ID documents) — eulisa.europa.eu/sites/default/files/documents/ofiq-faq.pdf', 'eu-LISA OFIQ FAQ（用途1：身分証の基準画像）— eulisa.europa.eu/sites/default/files/documents/ofiq-faq.pdf'),
+      paper('Note: provenance facts are not from the WIFS paper. BSI does not state that OFIQ is deployed in German passport offices or in the EES — the slide only says “designed for” and “follows the requirements”.', '注：OFIQ の来歴は WIFS 論文の内容ではない。BSI は、ドイツの旅券窓口や EES で OFIQ が導入済みとは述べていないため、スライドでは「向けに設計」「要件に準拠」とだけ表現している。')
+    ]
+  },
+
+  // 6 ─────────────────────────────────────────────
+  {
+    title: ['DeepSpeak v2 dataset', 'DeepSpeak v2 データセット'],
+    section: 1,
+    minutes: 0.75,
+    html: () => `
+      ${head(L('Method · Data', '手法 · データ'), L('DeepSpeak v2: talking-head videos from three generator families', 'DeepSpeak v2：3つの生成手法ファミリーによる話者動画'))}
+      <div class="data-grid">
+        <table class="data-table reveal">
+          <thead><tr><th>${L('Family', 'ファミリー')}</th><th>${L('Generator', '生成手法')}</th><th class="r">${L('Videos', '動画数')}</th><th aria-label="Share"></th></tr></thead>
+          <tbody>
+            <tr><td>${fam('Real')}</td><td>${L('Real videos', '本物の動画')}</td><td class="r">9,376</td><td><span class="hbar real" style="--w:100%;--k:0"></span></td></tr>
+            <tr><td>${fam('Lip-sync')}</td><td>Diff2Lip</td><td class="r">1,040</td><td><span class="hbar lip" style="--w:11.1%;--k:1"></span></td></tr>
+            <tr><td>${fam('Lip-sync')}</td><td>LatentSync</td><td class="r">1,376</td><td><span class="hbar lip" style="--w:14.7%;--k:2"></span></td></tr>
+            <tr class="hl"><td>${fam('Avatar')}</td><td>HelloMeme</td><td class="r">1,217</td><td><span class="hbar avatar" style="--w:13%;--k:3"></span></td></tr>
+            <tr class="hl"><td>${fam('Avatar')}</td><td>LivePortrait</td><td class="r">1,254</td><td><span class="hbar avatar" style="--w:13.4%;--k:4"></span></td></tr>
+            <tr class="hl"><td>${fam('Avatar')}</td><td>Memo</td><td class="r">1,245</td><td><span class="hbar avatar" style="--w:13.3%;--k:5"></span></td></tr>
+            <tr><td>${fam('Face-swap')}</td><td>FaceFusion</td><td class="r">1,077</td><td><span class="hbar swap" style="--w:11.5%;--k:6"></span></td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="2">${L('Total · <span class="tf-note">224 / 56 train / test identities, disjoint</span>', '合計 · <span class="tf-note">学習 / テストの人物 224 / 56（重複なし）</span>')}</td><td class="r">16,585</td><td></td></tr></tfoot>
+        </table>
+        <div class="fam-cards">
+          <p class="fam-head reveal">${L('Fake videos by family', 'ファミリー別の偽物動画')}<span>${L('7,209 in total', '合計 7,209 本')}</span></p>
+          <div class="famcard lip reveal">${faceSVG('lip')}<div><h3>${fam('Lip-sync')}</h3><p>${L('Only the <b>mouth</b> is re-synced to new audio', '<b>口元</b>だけを新しい音声に合わせて作り直す')}</p></div><p class="fam-n"><b>${count(2416, { sep: true, delay: 700 })}</b><span>${L('videos · 2 generators', '本 · 生成手法 2 種')}</span></p></div>
+          <div class="famcard swap reveal">${swapSVG}<div><h3>${fam('Face-swap')}</h3><p>${L('The <b>identity</b> is replaced; head, hair and lighting stay', '<b>顔の人物</b>を入れ替える。頭・髪・照明はそのまま')}</p></div><p class="fam-n"><b>${count(1077, { sep: true, delay: 900 })}</b><span>${L('videos · 1 generator', '本 · 生成手法 1 種')}</span></p></div>
+          <div class="famcard avatar reveal"><div class="av-pair">${portraitSVG}<span class="av-arrow" aria-hidden="true"></span>${faceSVG('avatar')}</div><div><h3>${fam('Avatar')}</h3><p>${L('One still <b>portrait</b> is animated by a driving video — head, eyes and lips', '1枚の<b>静止画</b>を、別の動画の動きで動かす（頭・目・口）')}</p></div><p class="fam-n"><b>${count(3716, { sep: true, delay: 1100 })}</b><span>${L('videos · 3 generators', '本 · 生成手法 3 種')}</span></p></div>
+          <p class="fam-cap reveal">${L('Animated schematics, not dataset frames', 'アニメーションは模式図で、データセットの映像ではありません')}</p>
+        </div>
+      </div>`,
+    notes: {
+      en: [
+        'We use DeepSpeak v2: about 16,600 talking-head videos — 9,400 real and 7,200 fake from six generators in three families.',
+        'On the right, what each family changes: lip-sync only re-synthesizes the mouth; face-swap replaces the identity but keeps the head and lighting; avatar generators animate a single still portrait — the whole head moves.',
+        'The split is identity-disjoint: 224 training and 56 test identities. Avatars are visually very clean, which will matter in a minute.'
+      ],
+      ja: [
+        'データセットは DeepSpeak v2 です。約 16,600 本の話者動画で、本物が約 9,400 本、偽物が約 7,200 本。偽物は3つのファミリーの6つの生成手法で作られています。',
+        '右は各ファミリーが何を変えるかです。リップシンクは口元だけを作り直し、フェイススワップは頭や照明を残したまま人物を入れ替え、アバターは1枚の静止画を動かすので頭全体が動きます。',
+        '分割は人物単位で、学習 224 人・テスト 56 人です。アバターは見た目がとてもきれいで、これがすぐ後で重要になります。'
+      ]
+    },
+    sources: [paper('Paper §III-A Dataset and pipeline, Table I, §II Related work', '論文 §III-A データセットとパイプライン、Table I、§II 関連研究')]
+  },
+
+  // 7 ─────────────────────────────────────────────
+  {
+    title: ['Pipeline and evaluation protocol', 'パイプラインと評価手順'],
+    section: 1,
+    minutes: 1.25,
+    html: () => `
+      ${head(L('Method · Pipeline', '手法 · パイプライン'), L('Quality evidence as an <span class="accent">additional indicator</span> — no retraining, no access to internals', '品質の根拠を<span class="accent">追加の指標</span>として使う — 再学習なし、内部へのアクセスなし'))}
+      <div class="flow reveal">
+        <div class="fl-node" style="--k:0"><p class="fl-k">${L('Input', '入力')}</p><h3>${L('Video', '動画')}</h3><p>${L('re-encoded to H.264 / 30 fps only if needed', '必要な場合のみ H.264 / 30 fps に再エンコード')}</p></div>
+        <span class="fl-arrow" style="--k:1" aria-hidden="true"></span>
+        <div class="fl-node dark" style="--k:2"><p class="fl-k">${L('Frozen · commercial', '固定 · 商用')}</p><h3>SynthetiQ Vision v2</h3><p>${L('per-frame fake scores + frame indices', 'フレームごとの偽物スコア + フレーム番号')}</p></div>
+        <span class="fl-arrow" style="--k:3" aria-hidden="true"></span>
+        <div class="fl-node" style="--k:4"><p class="fl-k">${L('Independent', '独立')}</p><h3>OFIQ</h3><p>${L('28 measures on the <b>same raw frames</b>', '<b>同じ元フレーム</b>で 28 種類を計測')}</p></div>
+        <span class="fl-arrow" style="--k:5" aria-hidden="true"></span>
+        <div class="fl-stack">
+          <div class="fl-node accent" style="--k:6"><p class="fl-k">${L('Non-temporal', '非時系列')}</p><h3>LightGBM</h3><p>${L('one profile per video', '動画ごとのプロファイル')}</p></div>
+          <div class="fl-node accent2" style="--k:7"><p class="fl-k">${L('Temporal', '時系列')}</p><h3>GRU</h3><p>${L('frame-by-frame sequence', 'フレームごとの系列')}</p></div>
+        </div>
+        <span class="fl-arrow" style="--k:8" aria-hidden="true"></span>
+        <div class="fl-node" style="--k:9"><p class="fl-k">${L('Decision', '判定')}</p><h3>${L('Youden threshold', 'Youden 閾値')}</h3><p>${L('maximizes J = TPR − FPR on a held-out reference subset', '参照用サブセットで J = TPR − FPR を最大化')}</p></div>
+      </div>
+      <p class="flow-meta reveal">${L('SV v2 and OFIQ see the same frames — score and quality evidence are aligned per frame · 16,322 videos (98.4%) · mean 22.5 frames per video',
+                                    'SV v2 と OFIQ は同じフレームを見る — スコアと品質の根拠をフレーム単位で対応づけ · 16,322 本（98.4%）· 1本あたり平均 22.5 フレーム')}</p>
+      <div class="split reveal" aria-label="${L('Identity-disjoint split', '人物単位のデータ分割')}">
+        <p class="split-title">${L('Four identity-disjoint splits — a threshold chosen on data already used for model selection would be optimistically biased', '人物単位で重ならない4分割 — モデル選択に使ったデータで閾値を決めると、楽観的に偏るため')}</p>
+        <div class="split-row">
+          <span class="split-lab">${L('Training identities', '学習用の人物')}</span>
+          <span class="seg train" style="--k:0">${L('Train <em>fit</em>', '学習 <em>モデルの学習</em>')}</span>
+          <span class="seg val" style="--k:1">${L('Validation <em>early stopping · hyperparameter search</em>', '検証 <em>早期終了 · ハイパーパラメータ探索</em>')}</span>
+          <span class="seg ref" style="--k:2">${L('Reference <em>threshold only</em>', '参照 <em>閾値の決定のみ</em>')}</span>
+          <span class="split-lab">${L('Test identities', 'テスト用の人物')}</span>
+          <span class="seg test" style="--k:3">${L('Test <em>read once</em>', 'テスト <em>最後に1回だけ評価</em>')}</span>
+        </div>
+      </div>
+      <p class="fineprint reveal">${L('No test metric inspected during the search · thresholds τ: SV 0.130, LightGBM 0.426, GRU 0.635',
+                                     'ハイパーパラメータ探索中にテストの指標は一切見ていない · 閾値 τ：SV 0.130、LightGBM 0.426、GRU 0.635')}</p>`,
+    notes: {
+      en: [
+        'Here is the pipeline — follow the moving dots. Each video goes to SynthetiQ Vision version 2. We get per-frame fake scores and the frames it used.',
+        'The same raw frames go to OFIQ. So the detector and OFIQ see the same frames, and the score and the quality evidence are aligned frame by frame. Quality is an additional indicator: no retraining, no access to the detector\'s internals.',
+        'The protocol uses four identity-disjoint splits: train, validation for model selection, a reference subset used only to set the Youden threshold — because a threshold chosen on data already used for selection would be optimistically biased — and a test split read once.'
+      ],
+      ja: [
+        'パイプラインです。動く点を追ってください。各動画を SynthetiQ Vision v2 に入力し、フレームごとの偽物スコアと使われたフレームを受け取ります。',
+        '同じ元フレームを OFIQ にかけます。つまり検出器と OFIQ は同じフレームを見ており、スコアと品質の根拠はフレーム単位で対応しています。品質は追加の指標で、再学習も、検出器の内部へのアクセスも不要です。',
+        '評価には人物単位で重ならない4分割を使います。学習、モデル選択用の検証、Youden 閾値を決めるためだけの参照用 — モデル選択に使ったデータで閾値を決めると楽観的に偏るからです — そして最後に1回だけ評価するテストです。'
+      ]
+    },
+    sources: [paper('Paper §III-A, §III-C Baseline and fusion models', '論文 §III-A、§III-C ベースラインと融合モデル')]
+  },
+
+  // 8 ─────────────────────────────────────────────
+  {
+    title: ['Two ways to read the quality evidence', '品質の根拠の2つの読み方'],
+    section: 1,
+    minutes: 1,
+    html: () => `
+      ${head(L('Method · Fusion models', '手法 · 融合モデル'), L('Two ways to read the quality evidence: <span class="accent">a profile</span> or <span class="accent">a sequence</span>', '品質の根拠の2つの読み方：<span class="accent">プロファイル</span>か<span class="accent">系列</span>か'))}
+      ${modelViz()}
+      ${takeaway(L('Both models only add inputs next to the frozen score — the detector itself is never modified.', 'どちらのモデルも、固定されたスコアの横に入力を足すだけ — 検出器そのものには手を加えない。'))}`,
+    notes: {
+      en: [
+        'Two ways to read the evidence. LightGBM summarizes each video into one quality profile: the average of each of the 28 measures, how much it fluctuates, plus the detector\'s score — 57 features. It had the best held-out AUC among four tree models.',
+        'The GRU keeps the frames in order and reads how quality changes over time, not just how much. Either way, the detector itself is never modified.'
+      ],
+      ja: [
+        '根拠の読み方は2通りです。LightGBM は各動画を1つの品質プロファイルに要約します。28 計測値それぞれの平均、どれだけ揺れるか、そして検出器のスコアで 57 特徴です。4種類の木モデルの中で検証 AUC が最良でした。',
+        'GRU はフレームの順番を保ったまま、品質の量だけでなく、どう変化するかを読みます。どちらの場合も、検出器そのものには手を加えません。'
+      ]
+    },
+    sources: [paper('Paper §III-C Baseline and fusion models', '論文 §III-C ベースラインと融合モデル')]
+  },
+
+  // 9 ─────────────────────────────────────────────
+  {
+    title: ['Family-aware audit: the avatar blind spot', 'ファミリー別の監査：アバターの死角'],
+    section: 2,
+    minutes: 1,
+    html: () => `
+      ${head(L('Results · Family-aware audit', '結果 · ファミリー別の監査'), L('Strong on lip-sync, <span class="accent">blind on avatars</span> — and the pooled AUC hides it', 'リップシンクには強く、<span class="accent">アバターは見逃す</span> — 全体の AUC はそれを隠す'))}
+      <div class="c1-grid">
+        <div class="c1-stats">
+          <div class="kpi reveal"><p class="kpi-k">${L('Pooled ROC AUC', '全体の ROC AUC')}</p><p class="kpi-n">${count(0.829, { dec: 3, delay: 500 })}</p><p class="kpi-s">${L('how well the score ranks fakes above reals, threshold-free — looks fine', 'スコアが偽物を本物より上に並べる力（閾値に依存しない）— 一見問題なし')}</p></div>
+          <div class="kpi alert" data-step="2"><p class="kpi-k">${L('Avatar recall', 'アバターの再現率')}</p><p class="kpi-n">${count(44.7, { dec: 1, suffix: '%', delay: 100 })}</p><p class="kpi-s">${L('share of avatar fakes flagged as fake — more than half pass as real', 'アバターの偽物を偽物と判定できた割合 — 半分以上が本物として通過')}</p></div>
+          <p class="c1-note" data-step="2">${L('vs. lip-sync 0.99 / 0.94 and face-swap 0.78', 'リップシンクは 0.99 / 0.94、フェイススワップは 0.78')}</p>
+        </div>
+        <div class="chart-wrap reveal">
+          ${barChart({ groups: generators, bands: familyBands(), w: 1060, h: 500, stepAll: 1, series: [{ label: 'SV v2', cls: 'sv', values: recall.sv }] })}
+          <p class="chart-cap">${L('Per-generator recall of SV v2 at its calibrated threshold (τ = 0.130)', '生成手法ごとの SV v2 の再現率（決定済みの閾値 τ = 0.130）')}</p>
+          <p class="chart-ask" aria-hidden="true">${L('…but per generator?', '…では生成手法ごとには？')}</p>
+        </div>
+      </div>
+      ${takeawayAt(2, L('A pooled AUC averages away a blind spot that is not evenly distributed — report detectors per generator family.', '全体の AUC は、偏って存在する死角を平均で消してしまう — 検出器は生成手法ファミリーごとに評価・報告すべき。'))}`,
+    notes: {
+      en: [
+        'First result. The commercial detector reaches a pooled ROC AUC of 0.83 — it looks reasonable.',
+        '[click] But broken down by generator: lip-sync is caught almost perfectly, face-swap at 0.78…',
+        '[click] …and the three avatar generators only at 0.45, 0.40 and 0.49. On average, 44.7 percent. More than half of avatar deepfakes pass as real, and you cannot see that from the pooled number.'
+      ],
+      ja: [
+        '最初の結果です。商用検出器の全体の ROC AUC は 0.83 で、一見妥当に見えます。',
+        '[click] しかし生成手法ごとに分けると、リップシンクはほぼ完全に検出でき、フェイススワップは 0.78…',
+        '[click] …そして3つのアバター生成手法は 0.45、0.40、0.49 しかありません。平均 44.7% です。アバターのディープフェイクの半分以上が本物として通過しており、全体の数値からはそれが見えません。'
+      ]
+    },
+    sources: [paper('Paper §IV-A, Fig. 2 (right)', '論文 §IV-A、Fig. 2（右）')]
+  },
+
+  // 10 ────────────────────────────────────────────
+  {
+    title: ['RQ1 · Can quality explain the failure?', 'RQ1 · 品質で失敗を説明できるか'],
+    section: 2,
+    minutes: 0.25,
+    className: 'bridge',
+    html: () => bridge(
+      L('A pooled AUC of 0.829 hides an <b>avatar blind spot</b>: avatar recall is only 44.7%.', '全体の AUC 0.829 の陰に<b>アバターの死角</b>がある：アバターの再現率はわずか 44.7%。'),
+      0,
+      L('Can face-quality measurements explain <span class="accent">why</span> the detector catches lip-sync but misses avatars?', '顔画像品質の計測値で、検出器がリップシンクは捉えるのにアバターを見逃す<span class="accent">理由</span>を説明できるか？')),
+    notes: {
+      en: ['So, the first question: can face-quality measurements explain why the detector catches lip-sync but misses avatars?'],
+      ja: ['そこで最初の問いです。顔画像品質の計測値で、検出器がリップシンクは捉えるのにアバターを見逃す理由を説明できるでしょうか。']
+    },
+    sources: [paper('Paper §I (C2), §IV-A', '論文 §I（C2）、§IV-A')]
+  },
+
+  // 11 ────────────────────────────────────────────
+  {
+    title: ['RQ1 · Each family leaves a quality fingerprint', 'RQ1 · ファミリーごとの品質の痕跡'],
+    section: 2,
+    minutes: 1.25,
+    html: () => `
+      ${head(L('Results · RQ1 Diagnosis', '結果 · RQ1 診断'), L('Missed avatars look <span class="accent">clean</span> and move <span class="accent">too regularly</span>', '見逃されたアバターは<span class="accent">きれいすぎ</span>、動きが<span class="accent">規則的すぎる</span>'))}
+      <div class="c2-grid">
+        <div class="c2-left">
+          <h3 class="block-title reveal">${L('Each family leaves its own quality fingerprint (vs. real videos)', 'ファミリーごとに固有の品質の痕跡（本物の動画との比較）')}</h3>
+          ${heatmap()}
+          <ul class="obs fp reveal">
+            <li>${L('All families: far less <b>temporal geometry variation</b> (−50% to −72%) — stability alone does not separate them', 'すべてのファミリーで<b>顔の幾何の時間変動</b>が大幅に小さい（−50%〜−72%）— 安定性だけでは区別できない')}</li>
+            <li>${fam('Lip-sync')} ${L('a fingerprint around the <b>mouth</b>: mouth openness +27% (avatar only +16%)', '<b>口元</b>に痕跡：口の開きが +27%（アバターは +16% のみ）')}</li>
+            <li>${fam('Face-swap')} ${L('polished <b>too clean</b>: unified quality +64%, sharpness and mouth close to real — identity is not measured', '<b>きれいに整いすぎ</b>：統合品質が +64%、鮮鋭度と口は本物並み — 同一性は計測対象外')}</li>
+          </ul>
+        </div>
+        <div class="c2-right" data-step="1">
+          <h3 class="block-title">${L('Inside the avatar family, at the threshold', 'アバターの内訳（閾値での判定）')}</h3>
+          <div class="tpfn">
+            <div class="tp"><p class="n">${count(318, { delay: 200 })}</p><p>${L('caught <em>true positives</em>', '検出 <em>真陽性</em>')}</p></div>
+            <div class="fn"><p class="n">${count(395, { delay: 200 })}</p><p>${L('missed <em>false negatives</em>', '見逃し <em>偽陰性</em>')}</p></div>
+          </div>
+          <div class="yaw-card">${yawSchematic()}<p class="yaw-cap">${L('Schematic of head yaw over time — illustration, not measured data', '首振り（ヨー角）の時間変化の模式図 — 説明用で、実測データではない')}</p></div>
+          <ul class="contrast">
+            <li><span class="arr up">▲</span>${L('Sharpness <em>higher</em>', '鮮鋭度 <em>高い</em>')}</li>
+            <li><span class="arr down">▼</span>${L('Inter-eye-dist. variation <em>lower</em>', '目の間隔の変動 <em>小さい</em>')}</li>
+            <li><span class="arr down">▼</span>${L('Head-yaw variation <em>lower</em>', '首振りの変動 <em>小さい</em>')}</li>
+            <li><span class="arr eq">≈</span>${L('Mouth openness <em>equal</em>', '口の開き <em>ほぼ同じ</em>')}</li>
+          </ul>
+        </div>
+      </div>`,
+    notes: {
+      en: [
+        'The answer is yes. On the left: each cell is the percent change of an OFIQ summary relative to real videos.',
+        'All fake families show much less variation in inter-eye distance and head yaw — so temporal stability alone does not tell them apart. They differ elsewhere: lip-sync raises mouth openness by 27 percent; face-swap keeps capture statistics close to real and even raises the unified quality score by 64 percent — OFIQ simply does not measure identity.',
+        '[click] On the right, caught versus missed avatars at the threshold: 318 versus 395. The missed ones are sharper and have even lower inter-eye-distance and yaw variation, with similar mouth openness. The sketch shows the idea: a real head jitters naturally; a missed avatar moves too regularly.',
+        'So the detector misses avatars that look clean and move in a very regular way — exactly what OFIQ variability features can measure.'
+      ],
+      ja: [
+        '答えは「はい」です。左の各マスは、OFIQ の要約値が本物の動画と比べて何%変化したかを示します。',
+        'どの偽物ファミリーも、目の間隔と首振りの変動がずっと小さく、時間的な安定性だけでは区別できません。違いは別のところにあり、リップシンクは口の開きが 27% 増え、フェイススワップは撮影条件の統計がほぼ本物のままで、統合品質スコアはむしろ 64% 上がります。OFIQ は人物の同一性を測らないからです。',
+        '[click] 右は、閾値で検出されたアバターと見逃されたアバターの比較で、318 対 395 です。見逃された方は鮮鋭度が高く、目の間隔と首振りの変動がさらに小さく、口の開きはほぼ同じです。模式図のように、本物の頭は自然に揺れますが、見逃されたアバターは規則的すぎる動きをします。',
+        'つまり検出器は、見た目がきれいで動きが規則的なアバターを見逃しており、それはまさに OFIQ の変動特徴で測れるものです。'
+      ]
+    },
+    sources: [paper('Paper §IV-A, Fig. 1', '論文 §IV-A、Fig. 1')]
+  },
+
+  // 12 ────────────────────────────────────────────
+  {
+    title: ['RQ2 · Can quality recover the missed fakes?', 'RQ2 · 品質で見逃しを回復できるか'],
+    section: 2,
+    minutes: 0.25,
+    className: 'bridge',
+    html: () => bridge(
+      L('Each family leaves its own quality fingerprint; missed avatars look <b>clean</b> and move <b>too regularly</b>.', 'ファミリーごとに固有の品質の痕跡があり、見逃されたアバターは<b>きれいすぎ</b>、動きが<b>規則的すぎる</b>。'),
+      1,
+      L('Fused with the detector\'s score, can this evidence <span class="accent">recover the missed fakes</span> — without retraining?', 'この根拠を検出器のスコアと融合すれば、再学習なしで<span class="accent">見逃しを回復</span>できるか？')),
+    notes: {
+      en: ['Second question: if we fuse this evidence with the detector\'s score, can we recover the missed fakes — without retraining?'],
+      ja: ['2つ目の問いです。この根拠を検出器のスコアと融合すれば、再学習なしで見逃しを回復できるでしょうか。']
+    },
+    sources: [paper('Paper §I (C3), §IV-A', '論文 §I（C3）、§IV-A')]
+  },
+
+  // 13 ────────────────────────────────────────────
+  {
+    title: ['RQ2 · The missed fakes come back', 'RQ2 · 見逃しが戻ってくる'],
+    section: 2,
+    minutes: 1.25,
+    html: () => `
+      ${head(L('Results · RQ2 Mitigation', '結果 · RQ2 改善'), L('The missed fakes <span class="accent">come back</span> — without retraining the detector', '見逃しが<span class="accent">戻ってくる</span> — 検出器は再学習なし'))}
+      <div class="kpi-row">
+        <div class="kpi-d reveal"><p class="k">ROC AUC</p><p class="d"><span>0.829</span><i>→</i><b>${count(0.896, { dec: 3, from: 0.829, delay: 700 })}</b></p><p class="def">${L('ranking of fakes above reals, threshold-free', '偽物を本物より上に並べる力（閾値に依存しない）')}</p></div>
+        <div class="kpi-d reveal"><p class="k">${L('Fake recall', '偽物の再現率')}</p><p class="d"><span>66.8%</span><i>→</i><b>${count(81.5, { dec: 1, suffix: '%', from: 66.8, delay: 800 })}</b></p><p class="def">${L('share of fakes flagged as fake', '偽物を偽物と判定できた割合')}</p></div>
+        <div class="kpi-d hl reveal"><p class="k">${L('Avatar recall', 'アバターの再現率')}</p><p class="d"><span>44.7%</span><i>→</i><b>${count(72.9, { dec: 1, suffix: '%', from: 44.7, delay: 900 })}</b></p><p class="def">${L('share of avatar fakes flagged as fake', 'アバターの偽物を偽物と判定できた割合')}</p></div>
+        <div class="kpi-d cost reveal"><p class="k">${L('Specificity (cost)', '特異度（代償）')}</p><p class="d"><span>84.1%</span><i>→</i><b>${count(81.8, { dec: 1, suffix: '%', from: 84.1, delay: 1000 })}</b></p><p class="def">${L('share of real videos passed as real', '本物を本物と判定できた割合')}</p></div>
+      </div>
+      <div class="c3-grid">
+        <figure class="roc reveal"><img src="${asset('fig-roc.jpg')}" alt="${L('ROC curves of SV v2 (AUC 0.829), OFIQ+SV LightGBM (0.896) and OFIQ+SV GRU (0.863) with operating points', 'SV v2（AUC 0.829）、OFIQ+SV LightGBM（0.896）、OFIQ+SV GRU（0.863）の ROC 曲線と動作点')}" width="1017" height="866"><figcaption>${L('The whole curve lifts: better separation before any threshold is chosen. KPIs: SV v2 → LightGBM; GRU: AUC 0.863, avatar recall 68.1%, specificity 76.3% (paper Fig. 2, Table II)', '曲線全体が持ち上がる：閾値を決める前から分離が良い。上の数値は SV v2 → LightGBM。GRU：AUC 0.863、アバターの再現率 68.1%、特異度 76.3%（論文 Fig. 2、Table II）')}</figcaption></figure>
+        <div class="chart-wrap reveal">
+          <div class="legend"><span class="sw sv"></span>SV v2<span class="sw lgbm"></span>OFIQ+SV LightGBM<span class="sw gru"></span>OFIQ+SV GRU <em class="legend-hint">${L('click to add fusion →', 'クリックで融合モデルを追加 →')}</em></div>
+          ${barChart({ groups: generators, bands: familyBands(), w: 960, h: 360, stepFrom: 1, series: [
+            { label: 'SV v2', cls: 'sv', values: recall.sv },
+            { label: 'LightGBM', cls: 'lgbm', values: recall.lgbm },
+            { label: 'GRU', cls: 'gru', values: recall.gru }] })}
+        </div>
+      </div>
+      ${takeawayAt(1, L('The diagnosis pointed at avatars — and that is where the gain appeared. Lip-sync and face-swap move by at most one point.', '診断が指したアバターに、改善が現れた。リップシンクとフェイススワップの変化は最大 1 ポイント。'))}`,
+    notes: {
+      en: [
+        'The answer to the second question is yes. Adding OFIQ to the detector score, LightGBM raises ROC AUC from 0.83 to 0.90 — the whole ROC curve lifts — and fake recall from 67 to 82 percent.',
+        '[click] Per generator: the red and green bars are the fusion models. The diagnosis pointed at avatars, and that is exactly where the gain appears: avatar recall from 45 to 73 percent, HelloMeme from 0.45 to 0.83. Lip-sync and face-swap move by at most one point.',
+        'The cost: specificity drops from 84 to 82 percent. The GRU gives a similar but slightly weaker recovery.'
+      ],
+      ja: [
+        '2つ目の問いへの答えは「はい」です。検出器のスコアに OFIQ を加えると、LightGBM で ROC AUC は 0.83 から 0.90 に上がり、ROC 曲線全体が持ち上がります。偽物の再現率は 67% から 82% です。',
+        '[click] 生成手法ごとに見ると、赤と緑の棒が融合モデルです。診断が指したのはアバターで、改善が現れたのもまさにアバターでした。アバターの再現率は 45% から 73%、HelloMeme は 0.45 から 0.83 です。リップシンクとフェイススワップの変化は最大でも 1 ポイントです。',
+        '代償として、特異度は 84% から 82% に下がります。GRU も同様ですが、回復はやや弱めです。'
+      ]
+    },
+    sources: [paper('Paper §IV-A, Table II, Fig. 2', '論文 §IV-A、Table II、Fig. 2')]
+  },
+
+  // 14 ────────────────────────────────────────────
+  {
+    title: ['Open detector and in-the-wild checks', '公開検出器と実環境での確認'],
+    section: 2,
+    minutes: 0.75,
+    html: () => `
+      ${head(L('Results · Robustness checks', '結果 · 頑健性の確認'), L('The effect is not tied to one proprietary detector', '効果は特定の商用検出器に限らない'))}
+      <div class="two-col wide">
+        <div class="panel reveal">
+          <p class="panel-k">${L('Open detector · DeepfakeBench Xception', '公開検出器 · DeepfakeBench Xception')}</p>
+          <h3>${L('Same protocol, open checkpoint', '同じ手順を公開モデルで')}</h3>
+          <table class="mini-table">
+            <thead><tr><th>${L('Model', 'モデル')}</th><th>AUC</th><th>${L('Recall', '再現率')}</th><th>${L('TNR', '特異度')}</th></tr></thead>
+            <tbody>
+              <tr><td>Xception</td><td>0.658</td><td>0.436</td><td>0.832</td></tr>
+              <tr class="best"><td>OFIQ+Xception LightGBM</td><td><b>0.839</b></td><td><b>0.708</b></td><td>0.786</td></tr>
+              <tr><td>OFIQ+Xception GRU</td><td>0.797</td><td>0.647</td><td>0.789</td></tr>
+            </tbody>
+          </table>
+          <p class="panel-foot">${L('AUC <b>+0.18</b> · biggest gains again on avatars, smallest on FaceFusion', 'AUC <b>+0.18</b> · 今回も改善が最も大きいのはアバター、最も小さいのは FaceFusion')}</p>
+        </div>
+        <div class="panel reveal">
+          <p class="panel-k">${L('In the wild · MNW benchmark', '実環境 · MNW ベンチマーク')}</p>
+          <h3>${L('Frozen model, no retraining or re-thresholding', '固定したモデルをそのまま適用（再学習・閾値変更なし）')}</h3>
+          ${mnwMatrix()}
+          <p class="panel-foot">${L('● predicted fake · 18 of 28 videos usable; abstained on 10 (no usable face / SV failure) · weak labels → counts, not accuracy',
+                                    '● 偽物と判定 · 28 本中 18 本が評価可能。10 本は判定を保留（使える顔なし / SV の処理失敗）· ラベルが弱いため、正解率ではなく件数で示す')}</p>
+        </div>
+      </div>
+      ${takeaway(L('In the wild, quality evidence mainly cut the detector\'s false alarms on authentic videos.', '実環境では、品質の根拠は主に本物の動画への誤警報を減らした。'))}`,
+    notes: {
+      en: [
+        'Two checks. Because SV is proprietary, we repeated the protocol with the open DeepfakeBench Xception checkpoint. Fusion raised its AUC by 0.18, again mostly on avatars.',
+        'Second, we applied the frozen model, without retraining or changing thresholds, to an in-the-wild subset of the Microsoft–Northwestern–WITNESS benchmark. Labels are weak, so we report counts.',
+        'The detector flagged all three likely-authentic videos. LightGBM flagged one, the GRU none — while keeping most manipulated detections. The pipeline also abstained when evidence was missing instead of guessing.'
+      ],
+      ja: [
+        '確認を2つ行いました。SV は商用なので、公開されている DeepfakeBench の Xception モデルで同じ手順を繰り返しました。融合で AUC は 0.18 上がり、ここでも主にアバターで改善しました。',
+        '次に、固定したモデルを再学習も閾値変更もせずに、Microsoft–Northwestern–WITNESS ベンチマークの実環境の動画に適用しました。ラベルが弱いので件数で示します。',
+        '検出器は本物の可能性が高い3本すべてを偽物と判定しましたが、LightGBM は1本、GRU は0本で、改ざんの検出の大部分は維持しました。また根拠が欠ける動画では、推測せずに判定を保留しました。'
+      ]
+    },
+    sources: [paper('Paper §IV-C, §IV-D, Tables IV & V', '論文 §IV-C、§IV-D、Table IV・V')]
+  },
+
+  // 15 ────────────────────────────────────────────
+  {
+    title: ['RQ3 · What about unseen generators?', 'RQ3 · 未知の生成手法ではどうか'],
+    section: 2,
+    minutes: 0.25,
+    className: 'bridge',
+    html: () => bridge(
+      L('Fusion recovers the blind spot: avatar recall 44.7% → 72.9%, AUC 0.829 → 0.896. But <b>every generator was seen in training</b>.', '融合で死角は回復した：アバターの再現率 44.7% → 72.9%、AUC 0.829 → 0.896。ただし<b>どの生成手法も学習で見ている</b>。'),
+      2,
+      L('What happens with generators the models have <span class="accent">never seen</span>?', '学習で<span class="accent">見ていない</span>生成手法ではどうなるか？')),
+    notes: {
+      en: ['But every generator was seen during training. Third question: what happens with generators the models have never seen?'],
+      ja: ['ただし、どの生成手法も学習で見ています。3つ目の問いです。モデルが見たことのない生成手法ではどうなるでしょうか。']
+    },
+    sources: [paper('Paper §IV-B', '論文 §IV-B')]
+  },
+
+  // 16 ────────────────────────────────────────────
+  {
+    title: ['RQ3 · Seen vs. unseen generators', 'RQ3 · 既知と未知の生成手法'],
+    section: 2,
+    minutes: 1.25,
+    html: () => `
+      ${head(L('Results · RQ3 Generalization', '結果 · RQ3 汎化'), L('The gain transfers within a family — <span class="accent">an unseen family reverses it</span>', '改善はファミリー内では残る — <span class="accent">未知のファミリーでは逆転</span>'),
+             L('The identity split stops subject leakage, not generator leakage — so generators are held out on purpose.', '人物単位の分割は被写体の漏れは防ぐが、生成手法の漏れは防げない — そこで生成手法を意図的に除外する。'))}
+      <div class="shift-grid">
+        <div class="shift-col">
+          <div class="holdout reveal" aria-hidden="true">
+            <p class="ho-k">${L('Held out from training, validation and calibration (avatar fold shown)', '学習・検証・閾値決定から除外（アバターの例）')}</p>
+            <div class="ho-row logo"><span class="ho-lab">LOGO</span>${generators.map((g, i) => `<span class="ho-chip ${['lip', 'lip', 'swap', 'avatar', 'avatar', 'avatar'][i]}${i === 4 ? ' out' : ''}">${g.name}</span>`).join('')}<span class="ho-what">${L('a new tool — the family is still known', '新しいツール — ファミリーは既知')}</span></div>
+            <div class="ho-row lgfo" data-step="1"><span class="ho-lab">LGFO</span>${generators.map((g, i) => `<span class="ho-chip ${['lip', 'lip', 'swap', 'avatar', 'avatar', 'avatar'][i]}${i >= 3 ? ' out' : ''}">${g.name}</span>`).join('')}<span class="ho-what">${L('a new kind of attack — the family is never seen', '新しい種類の攻撃 — ファミリーを一度も見ていない')}</span></div>
+          </div>
+          <div class="mode reveal">
+            <p class="mode-k">${L('LOGO · a new tool from a known family', 'LOGO · 既知のファミリーの新しいツール')}</p>
+            <p>${L('Patterns transfer — but only within the family: macro AUC <b>0.833 → 0.841</b>, gains stay on avatars', 'パターンは引き継がれる — ただしファミリー内だけ：マクロ AUC <b>0.833 → 0.841</b>、改善はアバターに残る')}</p>
+            <div class="chips small"><span>HelloMeme 0.735 → 0.772</span><span>LivePortrait 0.686 → 0.733</span><span>Memo 0.750 → 0.789</span></div>
+          </div>
+        </div>
+        <div class="shift-right">
+        <table class="lgfo" data-step="1">
+          <caption>${L('LGFO ROC AUC by held-out family', '除外したファミリー別の LGFO ROC AUC')}</caption>
+          <thead><tr><th>${L('Held-out family', '除外したファミリー')}</th><th>SV v2</th><th>+ LightGBM</th><th>+ GRU</th></tr></thead>
+          <tbody>
+            <tr><td>${fam('Lip-sync')}</td><td><b>0.981</b></td><td class="down">0.956</td><td class="down">0.929</td></tr>
+            <tr><td>${fam('Avatar')}</td><td>0.723</td><td class="up"><b>0.729</b></td><td class="down">0.710</td></tr>
+            <tr><td>${fam('Face-swap')}</td><td><b>0.862</b></td><td class="down">0.813</td><td class="down">0.761</td></tr>
+          </tbody>
+          <tfoot><tr><td>${L('Macro', 'マクロ平均')}</td><td><b>0.855</b></td><td class="down">0.833</td><td class="down">0.800</td></tr></tfoot>
+        </table>
+          <div class="mode strict" data-step="1">
+            <p class="mode-k">${L('LGFO · an unseen family', 'LGFO · 未知のファミリー')}</p>
+            <p>${L('The gain reverses: macro AUC <b>drops</b>. Avatar fold: AUC only 0.723 → 0.729, though fake recall still 0.269 → 0.422', '改善は逆転し、マクロ AUC は<b>下がる</b>。アバター除外時：AUC は 0.723 → 0.729 のみ、偽物の再現率は 0.269 → 0.422')}</p>
+          </div>
+        </div>
+      </div>
+      ${takeawayAt(2, L('Not a zero-shot solution: quality evidence helps where family evidence exists. Identity-disjoint testing alone can overstate robustness.',
+                        'ゼロショットではない：効くのはファミリーの根拠がある場合だけ。人物単位のテストだけでは頑健性を過大評価しうる。'))}`,
+    notes: {
+      en: [
+        'The identity split stops subject leakage, but not generator leakage — so we held generators out on purpose, in two ways.',
+        'First, a new tool from a known family: leave one generator out, for example LivePortrait. The quality patterns transfer — but only within the family; the residual gain stays on avatars.',
+        '[click] Second, a new kind of attack: leave a whole family out. Now the gain reverses — macro AUC goes from 0.855 without fusion to 0.833 and 0.800 with it. Even for avatars, AUC barely moves, although recall still rises.',
+        '[click] So this is not a zero-shot solution: quality evidence helps where family evidence exists. And identity-disjoint testing alone can overstate robustness to unseen attacks.'
+      ],
+      ja: [
+        '人物単位の分割は被写体の漏れは防ぎますが、生成手法の漏れは防げません。そこで2通りの方法で生成手法を意図的に除外しました。',
+        '1つ目は、既知のファミリーの新しいツールです。生成手法を1つ、例えば LivePortrait を除外します。品質のパターンは引き継がれますが、ファミリー内だけで、残った改善はアバターに集中します。',
+        '[click] 2つ目は、新しい種類の攻撃で、ファミリーごと除外します。すると改善は逆転し、マクロ AUC は融合なしの 0.855 から、融合ありでは 0.833 と 0.800 に下がります。アバターでも AUC はほとんど動きませんが、再現率は上がります。',
+        '[click] つまりゼロショットの解決策ではなく、品質の根拠が効くのは、そのファミリーの根拠がある場合です。また、人物単位で分けたテストだけでは、未知の攻撃への頑健性を過大評価しかねません。'
+      ]
+    },
+    sources: [paper('Paper §IV-B, Table III', '論文 §IV-B、Table III')]
+  },
+
+  // 17 ────────────────────────────────────────────
+  {
+    title: ['Discussion and limitations', '考察と限界'],
+    section: 3,
+    minutes: 0.75,
+    html: () => `
+      ${head(L('Discussion', '考察'), L('Use it as a family-aware review aid — not an automatic gate', '自動の関門ではなく、ファミリーを意識した審査の補助として使う'))}
+      <div class="disc-grid">
+        <div class="disc reveal"><span class="ic" aria-hidden="true">⇄</span><h3>${L('What the recovery costs', '回復の代償')}</h3><p>${L('Recall ↑, specificity ↓ — a deliberate trade. The operating point is a choice: Youden weights both errors equally; deployment needs a <b>cost-aware threshold</b>.', '再現率 ↑、特異度 ↓ — 意図したトレードオフ。動作点は選択であり、Youden は2種類の誤りを同じ重みで扱うため、実運用には<b>コストを考慮した閾値</b>が必要。')}</p></div>
+        <div class="disc reveal"><span class="ic" aria-hidden="true">≋</span><h3>${L('A second-order cue', '二次的な手がかり')}</h3><p>${L('Abnormal temporal stability is a weakness of current generators; injected jitter could defeat it.', '不自然な時間的安定性は今の生成手法の弱点にすぎず、揺れを加えれば回避されうる。')}</p></div>
+        <div class="disc reveal"><span class="ic" aria-hidden="true">◎</span><h3>${L('Human in the loop', '人による確認')}</h3><p>${L('Route disagreements between detector and fusion model to <b>human review</b>.', '検出器と融合モデルの判定が食い違ったら<b>人の審査</b>に回す。')}</p></div>
+      </div>
+      <div class="limits reveal">
+        <h3>${L('Limitations', '限界')}</h3>
+        <ul>${L(
+          ['One dataset and domain (talking-head, webcam-like)', 'Small, weakly labeled in-the-wild set', 'Demographic effects of lower specificity not assessed', 'No identity signals — identity swap out of scope', 'Fusion still consumes detector scores'],
+          ['データセットとドメインが1つだけ（話者動画、Webカメラ風）', '実環境のデータは少なく、ラベルも弱い', '特異度低下の属性別の影響は未評価', '人物の同一性の信号はなし — 人物の入れ替えは対象外', '融合は依然として検出器のスコアを使う']).map((t) => `<li>${t}</li>`).join('')}</ul>
+      </div>`,
+    notes: {
+      en: [
+        'Three points for practice. First, the gain is an operating-point shift: more recall, less specificity. Our Youden thresholds weight both errors equally, which is fair for comparison but not a deployment policy.',
+        'Second, the avatar cue — unnatural stability — is a weakness of today\'s generators, not a permanent property. Injected jitter could defeat it.',
+        'So we see this as an assistive review tool: when the detector and the fusion model disagree, send the case to a human.',
+        'Limitations: one dataset and domain, a small weakly labeled in-the-wild set, no demographic analysis of the specificity loss, and no identity signals.'
+      ],
+      ja: [
+        '実務上のポイントは3つです。1つ目に、改善は動作点の移動で、再現率が上がる代わりに特異度が下がります。Youden 閾値は2種類の誤りを同じ重みで扱うので、比較には公平ですが運用ポリシーではありません。',
+        '2つ目に、アバターの手がかりである不自然な安定性は、今の生成手法の弱点であって永続的な性質ではありません。揺れを加えれば回避されえます。',
+        'そのため、これは審査の補助ツールと考えています。検出器と融合モデルの判定が食い違ったら、人に回します。',
+        '限界は、データセットとドメインが1つであること、実環境のデータが少なくラベルが弱いこと、特異度低下の属性別の分析をしていないこと、そして人物の同一性の信号がないことです。'
+      ]
+    },
+    sources: [paper('Paper §V Discussion and limitations', '論文 §V 考察と限界')]
+  },
+
+  // 18 ────────────────────────────────────────────
+  {
+    title: ['Conclusion', 'まとめ'],
+    section: 3,
+    minutes: 0.5,
+    html: () => `
+      ${head(L('Conclusion', 'まとめ'), L('Standardized face-quality evidence makes black-box failures <span class="accent">visible</span> — and partly fixable', '標準化された顔画像品質の根拠で、ブラックボックスの失敗が<span class="accent">見える</span>ようになり、一部は直せる'))}
+      <ol class="concl">
+        <li class="reveal"><span class="c">1</span><p>${L('The detector\'s failures are structured: an <b>avatar blind spot</b> (recall 44.7%) behind a pooled AUC of 0.829.', '検出器の失敗には構造がある：全体の AUC 0.829 の陰に<b>アバターの死角</b>（再現率 44.7%）。')}</p></li>
+        <li class="reveal"><span class="c">2</span><p>${L('OFIQ shows what the misses look like: <b>clean faces that move unusually regularly</b>.', 'OFIQ で見逃しの姿が分かる：<b>きれいで、不自然なほど規則的に動く顔</b>。')}</p></li>
+        <li class="reveal"><span class="c">3</span><p>${L('Fused with the score, without retraining: avatar recall <b>44.7% → 72.9%</b>, AUC <b>0.829 → 0.896</b>, specificity 84.1% → 81.8%.', '再学習なしでスコアと融合：アバターの再現率 <b>44.7% → 72.9%</b>、AUC <b>0.829 → 0.896</b>、特異度 84.1% → 81.8%。')}</p></li>
+        <li class="reveal limit"><span class="c">4</span><p>${L('Not zero-shot: transfers within seen families, <b>reverses on unseen ones</b>.', 'ゼロショットではない：既知のファミリー内では引き継がれ、<b>未知のファミリーでは逆転</b>する。')}</p></li>
+      </ol>
+      <div class="next-row reveal">
+        <p class="next-k">${L('What still needs to be done', '残された課題')}</p>
+        <div class="next"><span>01</span>${L('Set the operating point from <b>real costs</b> of false accepts and false rejects', '誤受理と誤拒否の<b>実際のコスト</b>から動作点を決める')}</div>
+        <div class="next"><span>02</span>${L('Deploy as <b>assistive review</b>, not an automatic gate', '自動の関門ではなく<b>審査の補助</b>として運用する')}</div>
+        <div class="next"><span>03</span>${L('Validate on more detectors, capture and compression conditions — and the <b>fairness</b> of the trade-off', '検出器や撮影・圧縮条件を広げて検証し、トレードオフの<b>公平性</b>を評価する')}</div>
+      </div>`,
+    notes: {
+      en: [
+        'To conclude: the detector\'s failures are structured — an avatar blind spot hidden behind a good pooled AUC. OFIQ shows what the misses look like: clean faces that move unusually regularly.',
+        'Fused with the score, without retraining, avatar recall goes from 45 to 73 percent. But it is not zero-shot: it transfers within seen families and reverses on unseen ones.',
+        'Next: set the operating point from real costs, deploy it as assistive review, and validate it more broadly, including fairness.'
+      ],
+      ja: [
+        'まとめます。検出器の失敗には構造があり、良好な全体の AUC の陰にアバターの死角がありました。OFIQ で見逃しの姿が分かります。きれいで、不自然なほど規則的に動く顔です。',
+        '再学習なしでスコアと融合すると、アバターの再現率は 45% から 73% に上がります。ただしゼロショットではなく、既知のファミリー内では引き継がれ、未知のファミリーでは逆転します。',
+        '今後は、実際のコストから動作点を決め、審査の補助として運用し、公平性を含めてより広く検証することです。'
+      ]
+    },
+    sources: [paper('Paper §V Discussion, §VI Conclusion', '論文 §V 考察、§VI 結論')]
+  },
+
+  // 19 ────────────────────────────────────────────
+  {
+    title: ['Thank you · Authors', 'ありがとうございました · 著者'],
+    section: null,
+    minutes: 0.25,
+    className: 'closing',
+    html: () => `
+      <div class="closing-head reveal">
+        <div>
+          <p class="eyebrow">${L('Thank you · Questions welcome', 'ご清聴ありがとうございました · ご質問をどうぞ')}</p>
+          <span class="rule" aria-hidden="true"></span>
+          <h2>${L(titleEn, titleJa)}</h2>
+        </div>
+        <div class="qr-card"><img src="${asset('qr-slides.svg')}" alt="${L('QR code to these slides', 'このスライドの QR コード')}" width="150" height="150"><p>${L('Slides', 'スライド')}</p></div>
+      </div>
+      <ul class="authors">
+        ${authors.map((a) => `<li class="author reveal${a.presenter ? ' presenter' : ''}">
+          <div class="face"><img class="author-photo" src="${asset(a.photo)}" alt="${authorName(a)}" data-initials="${a.short}" width="180" height="180"></div>
+          <p class="a-name">${authorName(a)}</p>
+          <p class="a-org">${a.org}</p>
+          ${a.presenter ? `<p class="a-tag">${L('Speaker', '発表者')}</p>` : ''}
+        </li>`).join('')}
+      </ul>
+      <div class="closing-foot reveal">
+        ${logos()}
+        <a class="mail" href="mailto:ko.watanabe@dfki.de">ko.watanabe@dfki.de</a>
+      </div>`,
+    notes: {
+      en: [
+        'Thank you very much. These are my co-authors from DFKI, RPTU and NII. I am happy to take your questions.',
+        'Likely questions: (1) Why not retrain the detector? — Operators often cannot; it is a third-party black box. (2) Would jitter defeat this? — Yes, likely; that is why we frame it as a current weakness and a review aid. (3) Face-swap? — OFIQ does not measure identity, so little gain is expected. (4) Cost of the specificity drop? — Needs a cost-aware threshold per deployment; demographic effects are future work.'
+      ],
+      ja: [
+        'ありがとうございました。共著者は DFKI、RPTU、NII のメンバーです。ご質問をお受けします。',
+        '想定質問：(1) なぜ検出器を再学習しないのか — 運用者は多くの場合できません。外部のブラックボックスだからです。(2) 揺れを加えれば回避されるのでは — おそらくそうです。だから今の弱点であり、審査の補助と位置づけています。(3) フェイススワップは — OFIQ は同一性を測らないので、改善はあまり期待できません。(4) 特異度低下の代償は — 運用ごとにコストを考慮した閾値が必要で、属性別の影響は今後の課題です。'
+      ]
+    },
+    sources: [paper('Author list and affiliations', '著者と所属')]
+  }
+];
