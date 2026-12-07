@@ -463,7 +463,7 @@ dialog h3 { font-size: 14px; letter-spacing: .06em; text-transform: uppercase; c
 .notes-dialog .cue, #notes-content p.cue { color: #b03d33; }
 
 /* Avatar band pulses once the blind spot is revealed (slide 7, click 2) */
-.slide[data-step="2"] .chart .band.avatar { animation: bandPulse 1.4s ease-in-out 3; stroke: #f0ad5a; stroke-width: 3; }
+.slide[data-step="1"] .chart-wrap.audit .band.avatar { animation: bandPulse 1.4s ease-in-out 3; stroke: #f0ad5a; stroke-width: 3; }
 @keyframes bandPulse { 50% { opacity: 1; fill: #fbd7a6; } }
 
 /* ── Cover badge: scan line ────────────────────────────────────────── */
@@ -872,3 +872,11 @@ html[lang="ja"] .fam-head { letter-spacing: .04em; }
 .judge.real { background: #e8f4ec; } .judge.fake { background: #fbe4e1; }
 .vd-arrow { padding: 0 !important; color: #b9bfc8; font-weight: 400 !important; }
 .errs .card.err h3 { font-size: 32px; }
+
+/* cover: QR code to this deck (top right) */
+.cover-qr { position: absolute; top: 52px; right: 96px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 12px 10px; border-radius: 14px; border: 1px solid var(--line); background: #fff; text-decoration: none; }
+.cover-qr img { display: block; width: 132px; height: 132px; }
+.cover-qr .qr-k { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.cover-qr .qr-url { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.cover h1 { max-width: 1180px; }
+.cover-head { padding-right: 200px; }

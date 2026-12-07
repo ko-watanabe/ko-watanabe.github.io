@@ -356,6 +356,11 @@ export const slides = [
     minutes: 0.5,
     className: 'cover',
     html: () => `
+      <a class="cover-qr reveal" href="https://ko-watanabe.github.io/slides/2026.12.10_wifs_2026/index.html" target="_blank" rel="noopener noreferrer">
+        <img src="${asset('qr-slides.svg')}" alt="${L('QR code: open these slides', 'QR コード：このスライドを開く')}" width="132" height="132">
+        <span class="qr-k">${L('Slides', 'スライド')}</span>
+        <span class="qr-url">ko-watanabe.github.io/slides</span>
+      </a>
       <div class="cover-head reveal">
         ${badge}
         <p>${L('IEEE International Workshop on Information Forensics and Security<br><span>December 10, 2026 · Sakura Hall, Tohoku University, Sendai, Japan</span>',
@@ -713,34 +718,32 @@ export const slides = [
 
   // 9 ─────────────────────────────────────────────
   {
-    title: ['Family-aware audit: the avatar blind spot', 'ファミリー別の監査：アバターの死角'],
+    title: ['SV v2 audit: the avatar blind spot', 'SV v2 の監査：アバターの死角'],
     section: 2,
     minutes: 1,
     html: () => `
-      ${head(L('Results · Family-aware audit', '結果 · ファミリー別の監査'), L('Strong on lip-sync, <span class="accent">blind on avatars</span> — and the pooled AUC hides it', 'リップシンクには強く、<span class="accent">アバターは見逃す</span> — 全体の AUC はそれを隠す'))}
+      ${head(L('Results · Family-aware audit · detector alone', '結果 · ファミリー別の監査 · 検出器単体'), L('SynthetiQ Vision v2: strong on lip-sync, <span class="accent">blind on avatars</span>', 'SynthetiQ Vision v2：リップシンクには強く、<span class="accent">アバターは見逃す</span>'),
+             L('The commercial detector on its own, before any fusion — and its pooled AUC hides the blind spot.', '融合なしの商用検出器そのものの結果 — 全体の AUC はこの死角を隠している。'))}
       <div class="c1-grid">
         <div class="c1-stats">
-          <div class="kpi reveal"><p class="kpi-k">${L('Pooled ROC AUC', '全体の ROC AUC')}</p><p class="kpi-n">${count(0.829, { dec: 3, delay: 500 })}</p><p class="kpi-s">${L('how well the score ranks fakes above reals, threshold-free — looks fine', 'スコアが偽物を本物より上に並べる力（閾値に依存しない）— 一見問題なし')}</p></div>
-          <div class="kpi alert" data-step="2"><p class="kpi-k">${L('Avatar recall', 'アバターの再現率')}</p><p class="kpi-n">${count(44.7, { dec: 1, suffix: '%', delay: 100 })}</p><p class="kpi-s">${L('share of avatar fakes flagged as fake — more than half pass as real', 'アバターの偽物を偽物と判定できた割合 — 半分以上が本物として通過')}</p></div>
-          <p class="c1-note" data-step="2">${L('vs. lip-sync 0.99 / 0.94 and face-swap 0.78', 'リップシンクは 0.99 / 0.94、フェイススワップは 0.78')}</p>
+          <div class="kpi reveal"><p class="kpi-k">${L('Pooled ROC AUC', '全体の ROC AUC')}</p><p class="kpi-n">${count(0.829, { dec: 3, delay: 500 })}</p><p class="kpi-s">${L('SV v2 · how well the score ranks fakes above reals, threshold-free — looks fine', 'SV v2 · 閾値によらない順位づけの力 — 一見問題なし')}</p></div>
+          <div class="kpi alert" data-step="1"><p class="kpi-k">${L('Avatar recall', 'アバターの再現率')}</p><p class="kpi-n">${count(44.7, { dec: 1, suffix: '%', delay: 100 })}</p><p class="kpi-s">${L('SV v2 · share of avatar fakes flagged as fake — more than half pass as real', 'SV v2 · 偽物と判定できた割合 — 半分以上が本物として通過')}</p></div>
+          <p class="c1-note" data-step="1">${L('vs. lip-sync 0.99 / 0.94 and face-swap 0.78', 'リップシンクは 0.99 / 0.94、フェイススワップは 0.78')}</p>
         </div>
-        <div class="chart-wrap reveal">
-          ${barChart({ groups: generators, bands: familyBands(), w: 1060, h: 500, stepAll: 1, series: [{ label: 'SV v2', cls: 'sv', values: recall.sv }] })}
+        <div class="chart-wrap audit reveal">
+          ${barChart({ groups: generators, bands: familyBands(), w: 1060, h: 450, series: [{ label: 'SV v2', cls: 'sv', values: recall.sv }] })}
           <p class="chart-cap">${L('Per-generator recall of SV v2 at its calibrated threshold (τ = 0.130)', '生成手法ごとの SV v2 の再現率（決定済みの閾値 τ = 0.130）')}</p>
-          <p class="chart-ask" aria-hidden="true">${L('…but per generator?', '…では生成手法ごとには？')}</p>
         </div>
       </div>
-      ${takeawayAt(2, L('A pooled AUC averages away a blind spot that is not evenly distributed — report detectors per generator family.', '全体の AUC は、偏って存在する死角を平均で消してしまう — 検出器は生成手法ファミリーごとに評価・報告すべき。'))}`,
+      ${takeawayAt(1, L('A pooled AUC averages away a blind spot that is not evenly distributed — report detectors per generator family.', '全体の AUC は、偏って存在する死角を平均で消してしまう — 検出器は生成手法ファミリーごとに評価・報告すべき。'))}`,
     notes: {
       en: [
-        'First result. The commercial detector reaches a pooled ROC AUC of 0.83 — it looks reasonable.',
-        '[click] But broken down by generator: lip-sync is caught almost perfectly, face-swap at 0.78…',
-        '[click] …and the three avatar generators only at 0.45, 0.40 and 0.49. On average, 44.7 percent. More than half of avatar deepfakes pass as real, and you cannot see that from the pooled number.'
+        'First result. The commercial detector reaches a pooled ROC AUC of 0.83 — it looks reasonable. But broken down by generator: lip-sync is caught almost perfectly, face-swap at 0.78, and the three avatar generators only at 0.45, 0.40 and 0.49.',
+        '[click] On average, avatar recall is 44.7 percent. More than half of avatar deepfakes pass as real, and you cannot see that from the pooled number.'
       ],
       ja: [
-        '最初の結果です。商用検出器の全体の ROC AUC は 0.83 で、一見妥当に見えます。',
-        '[click] しかし生成手法ごとに分けると、リップシンクはほぼ完全に検出でき、フェイススワップは 0.78…',
-        '[click] …そして3つのアバター生成手法は 0.45、0.40、0.49 しかありません。平均 44.7% です。アバターのディープフェイクの半分以上が本物として通過しており、全体の数値からはそれが見えません。'
+        '最初の結果です。商用検出器の全体の ROC AUC は 0.83 で、一見妥当に見えます。しかし生成手法ごとに分けると、リップシンクはほぼ完全に検出でき、フェイススワップは 0.78、そして3つのアバター生成手法は 0.45、0.40、0.49 しかありません。',
+        '[click] アバターの再現率は平均 44.7% です。アバターのディープフェイクの半分以上が本物として通過しており、全体の数値からはそれが見えません。'
       ]
     },
     sources: [paper('Paper §IV-A, Fig. 2 (right)', '論文 §IV-A、Fig. 2（右）')]

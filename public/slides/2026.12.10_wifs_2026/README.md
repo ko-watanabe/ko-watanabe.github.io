@@ -56,7 +56,7 @@ OFIQ-only ablation and licence details. Metric definitions on slides 8 and 12 (A
 ## Controls
 
 - → / Space / Enter / PageDown: next **click** (build step) or next slide. ← / PageUp: back one click. ↓ / ↑: jump to next / previous slide, skipping builds. Home / End: first / last.
-- Build steps (`data-step="n"` in `slides.js`): slide 3 (2 clicks), 9 (2), 11 (1), 13 (1), 16 (2). In the speaker notes, paragraphs starting with `[click]` mark where to click; the notes header shows `click n / m`.
+- Build steps (`data-step="n"` in `slides.js`): slide 3 (2 clicks), 9 (1), 11 (1), 13 (1), 16 (2). In the speaker notes, paragraphs starting with `[click]` mark where to click; the notes header shows `click n / m`.
 - L: switch English ⇄ 日本語. F: full screen. O: outline (with planned start times). R: replay entrance animation. P: print / Save as PDF (one 16:9 page per slide).
 - N: speaker notes (English script + likely Q&A on the last slide), T: rehearsal timer — **localhost only** (or add `?presenter=1`).
 - `?motion=off` or the OS reduced-motion setting disables animation. URL hash (`#7`) links to a slide.
