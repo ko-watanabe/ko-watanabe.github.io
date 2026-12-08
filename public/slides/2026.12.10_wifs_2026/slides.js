@@ -458,7 +458,7 @@ export const slides = [
       <h1 class="reveal">${L(`<span class="accent">Face-Quality Evidence</span> for Diagnosing and Recovering Black-Box Deepfake Detector Failures`,
                               `<span class="accent">顔画像品質エビデンス</span>による<br>ブラックボックス型ディープフェイク<br>検出器の失敗の診断と回復`)}</h1>
       ${L('', `<p class="cover-orig reveal">${titleEn}</p>`)}
-      <ul class="cover-people reveal">${authors.map((a, i) => `<li class="${a.presenter ? 'presenter' : ''}" style="--i:${i}"><img src="${asset(a.photo)}" alt="" width="84" height="84" loading="eager"><span class="cp-name">${authorName(a)}<sup>${a.aff.join(',')}</sup></span>${a.presenter ? `<span class="cp-tag">${L('presenter', '発表者')}</span>` : ''}</li>`).join('')}</ul>
+      <ul class="cover-people reveal">${authors.map((a, i) => `<li class="${a.presenter ? 'presenter' : ''}" style="--i:${i}"><img src="${asset(a.photo)}" alt="" width="140" height="140" loading="eager"><span class="cp-name">${authorName(a)}<sup>${a.aff.join(',')}</sup></span>${a.presenter ? `<span class="cp-tag">${L('presenter', '発表者')}</span>` : ''}</li>`).join('')}</ul>
       <ol class="cover-affils reveal">${affiliations().map((a, i) => `<li><sup>${i + 1}</sup> ${a}</li>`).join('')}</ol>
       <div class="cover-logos reveal">
         ${logos()}
@@ -680,7 +680,7 @@ export const slides = [
       <div class="gap-grid">
         <div class="gap-col">
           <div class="mini-card no reveal"><div class="gap-ill">${gapSaliency()}<span class="mark">✕</span></div><div><h3>${L('Saliency explanations', '顕著性マップによる説明')}</h3><p>${L('e.g. Grad-CAM heatmaps — computed from model internals, so impossible on a proprietary detector', 'Grad-CAM などのヒートマップ。モデル内部から計算するため、商用の検出器では作れない')}</p></div></div>
-          <div class="mini-card no reveal"><div class="gap-ill">${gapFiqa()}<span class="mark">✕</span></div><div><h3>${L('Face image quality assessment', '顔画像品質評価（FIQA）')}</h3><p>${L('Built for face recognition, not manipulation — outputs <em class="one">only one quality score</em>, which cannot tell fake from real', '顔認証用で、改ざん検出用ではない。出力は<em class="one">1つの品質スコアだけ</em>で、本物と偽物を分けられない')}</p></div></div>
+          <div class="mini-card no reveal"><div class="gap-ill">${gapFiqa()}<span class="mark">✕</span></div><div><h3>${L('Face image quality assessment', '顔画像品質評価（FIQA）')} <span class="h3-eg">${L('e.g. SER-FIQ', '例：SER-FIQ')}</span></h3><p>${L('Built for face recognition, not manipulation — outputs <em class="one">only one quality score</em>, which cannot tell fake from real', '顔認証用で、改ざん検出用ではない。出力は<em class="one">1つの品質スコアだけ</em>で、本物と偽物を分けられない')}</p></div></div>
           <div class="mini-card yes reveal"><div class="gap-ill">${gapOfiq()}<span class="mark">✓</span></div><div><h3>${L('Our idea', '本研究のアイデア')}</h3><p>${L('Keep all <b>28 standardized OFIQ measurements</b> as forensic evidence next to the detector score — no access to the detector needed', '標準化された <b>OFIQ の28の計測値</b>をすべて、検出器のスコアに添えるフォレンジックな根拠として使う。検出器の内部は不要')}</p></div></div>
         </div>
         <div class="rq-col">
@@ -694,12 +694,12 @@ export const slides = [
       </div>`,
     notes: {
       en: [
-        'Saliency methods like Grad-CAM draw a heatmap of where the model looked — but they compute it from the model internals, so they do not work on a proprietary detector. Face image quality assessment is detector-independent, but it predicts whether a face is usable for recognition — and it squeezes everything into one quality score. One number cannot separate fakes from reals.',
+        'Saliency methods like Grad-CAM draw a heatmap of where the model looked — but they compute it from the model internals, so they do not work on a proprietary detector. Face image quality assessment — for example SER-FIQ — is detector-independent, but it predicts whether a face is usable for recognition — and it squeezes everything into one quality score. One number cannot separate fakes from reals.',
         'Our idea: keep all 28 standardized OFIQ measurements — a whole profile, not one number — and attach them to the frozen decision. They are computed from the video alone, so we never need to open the detector.',
         'We start with a family-aware audit of a commercial detector, and then ask three questions: can quality explain its failures, can it recover them without retraining, and does that hold for generators never seen in training?'
       ],
       ja: [
-        'Grad-CAM のような顕著性マップは、モデルがどこを見たかをヒートマップで示しますが、モデル内部から計算するので、商用の検出器には使えません。顔画像品質評価は検出器に依存しませんが、目的は顔認証に使えるかの判定で、しかも出力はすべてをまとめた1つの品質スコアだけです。数値1つでは偽物と本物を分けられません。',
+        'Grad-CAM のような顕著性マップは、モデルがどこを見たかをヒートマップで示しますが、モデル内部から計算するので、商用の検出器には使えません。SER-FIQ などの顔画像品質評価は検出器に依存しませんが、目的は顔認証に使えるかの判定で、しかも出力はすべてをまとめた1つの品質スコアだけです。数値1つでは偽物と本物を分けられません。',
         '私たちのアイデアは、標準化された OFIQ の28の計測値をすべて残し、1つの数値ではなくプロファイルとして、固定された判定に添えることです。映像だけから計算できるので、検出器を開ける必要はありません。',
         'まず商用検出器をファミリー別に監査し、そのうえで3つの問いを立てます。品質で失敗を説明できるか、再学習なしで回復できるか、そして学習で見ていない生成手法でもそれが成り立つか、です。'
       ]

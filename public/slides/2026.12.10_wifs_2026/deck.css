@@ -430,13 +430,12 @@ dialog h3 { font-size: 14px; letter-spacing: .06em; text-transform: uppercase; c
 .no-script { color: #fff; text-align: center; padding: 40px; }
 
 /* ── Print: one 16:9 page per slide ─────────────────────────────────── */
-@page { size: 1600px 900px; margin: 0; }
 @media print {
   html, body { background: #fff; overflow: visible; height: auto; }
   #viewport { position: static; display: block; }
   #stage { position: static; transform: none; overflow: visible; width: 1600px !important; height: auto !important; }
   #slides { position: static; }
-  .slide { position: relative; width: 1600px; height: 900px; visibility: visible; opacity: 1; page-break-after: always; break-after: page; overflow: hidden; }
+  .slide { position: relative; width: 1600px; height: var(--slide-h, 900px); visibility: visible; opacity: 1; page-break-after: always; break-after: page; overflow: hidden; }
   .slide .reveal { opacity: 1 !important; transform: none !important; animation: none !important; }
   .chart .bar, .chart .val { animation: none !important; }
   .print-footer { display: flex; }
@@ -1246,3 +1245,27 @@ html[lang="ja"] .cp-tag { letter-spacing: 0; }
 .foot-logos .fl-rptu { height: 38px; }
 .foot-logos .fl-nii { height: 27px; }
 .progress { max-width: 560px; }
+/* cover: larger author faces */
+.cover-people img { width: 112px; height: 112px; }
+.cover-people li { gap: 10px; }
+.cover .slide-inner { gap: 20px; }
+.cover-affils { font-size: 18px; line-height: 1.45; }
+.cover-logos { padding-top: 16px; }
+
+/* fixed aspect ratio: letterbox around the slide */
+.ratio-fixed #viewport { background: #e4e7eb; }
+.ratio-fixed #stage { box-shadow: 0 2px 24px rgba(30, 32, 36, .12); }
+@media print { .ratio-fixed #viewport { background: #fff; } .ratio-fixed #stage { box-shadow: none; } }
+.mini-card h3 .h3-eg { margin-left: 6px; padding: 2px 9px; border-radius: 99px; background: var(--panel); font-size: 15px; font-weight: 600; color: var(--ink-2); vertical-align: 3px; white-space: nowrap; }
+/* cover: even larger faces; affiliations on one line to make room */
+.cover-people img { width: 140px; height: 140px; }
+.cover-affils { display: flex; flex-wrap: wrap; column-gap: 28px; row-gap: 2px; }
+/* larger footer text and logos (footer height unchanged) */
+#footer, .print-footer { font-size: 19px; gap: 26px; }
+.progress { max-width: 500px; }
+.progress .seg-name { font-size: 15.5px; }
+.page { font-size: 19px; }
+.foot-logos { gap: 24px; }
+.foot-logos img { height: 40px; }
+.foot-logos .fl-rptu { height: 44px; }
+.foot-logos .fl-nii { height: 32px; }

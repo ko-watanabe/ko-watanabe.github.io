@@ -33,9 +33,10 @@ const UI = {
   en: {
     back: '↖ Slides', outline: 'Outline', notes: 'Notes', full: 'Full screen', exitFull: 'Exit full screen', lang: '日本語',
     langTitle: 'Show in Japanese (L)', event: 'IEEE WIFS 2026 · Sendai',
+    ratio: 'Ratio', ratioFit: 'Fit', ratioTitle: 'Aspect ratio: Fit window → 16:9 → 16:10 → 4:3 (A)',
     outlineEyebrow: 'IEEE WIFS 2026 · 15 min talk + 5 min Q&A', outlineTitle: 'Outline',
-    hint: '← / → click &nbsp; ↓ / ↑ skip builds &nbsp; F full screen &nbsp; L 日本語 &nbsp; N notes &nbsp; T timer &nbsp; R replay &nbsp; P print / PDF &nbsp; Esc close',
-    hintPublic: '← / → click &nbsp; ↓ / ↑ skip builds &nbsp; F full screen &nbsp; L 日本語 &nbsp; R replay &nbsp; P print / PDF &nbsp; Esc close',
+    hint: '← / → click &nbsp; ↓ / ↑ skip builds &nbsp; F full screen &nbsp; A aspect ratio &nbsp; L 日本語 &nbsp; N notes &nbsp; T timer &nbsp; R replay &nbsp; P print / PDF &nbsp; Esc close',
+    hintPublic: '← / → click &nbsp; ↓ / ↑ skip builds &nbsp; F full screen &nbsp; A aspect ratio &nbsp; L 日本語 &nbsp; R replay &nbsp; P print / PDF &nbsp; Esc close',
     notesTitle: 'Speaker notes', sources: 'Paper reference', notesHint: 'Presenter only (localhost or ?presenter=1). N or Esc to close.',
     start: 'Start timer', resume: 'Resume timer', pause: 'Pause timer', reset: 'Reset', print: 'Print / Save PDF',
     slide: 'Slide', of: 'of', planned: 'planned', click: 'click', switched: 'English',
@@ -44,9 +45,10 @@ const UI = {
   ja: {
     back: '↖ スライド一覧', outline: '目次', notes: 'ノート', full: '全画面', exitFull: '全画面を終了', lang: 'English',
     langTitle: '英語で表示（L）', event: 'IEEE WIFS 2026 · 仙台',
+    ratio: '比率', ratioFit: '自動', ratioTitle: '画面比率：ウィンドウに合わせる → 16:9 → 16:10 → 4:3（A）',
     outlineEyebrow: 'IEEE WIFS 2026 · 発表 15 分 + 質疑 5 分', outlineTitle: '本日の構成',
-    hint: '← / → クリック &nbsp; ↓ / ↑ 段階表示を飛ばす &nbsp; F 全画面 &nbsp; L English &nbsp; N ノート &nbsp; T タイマー &nbsp; R アニメ再生 &nbsp; P 印刷 / PDF &nbsp; Esc 閉じる',
-    hintPublic: '← / → クリック &nbsp; ↓ / ↑ 段階表示を飛ばす &nbsp; F 全画面 &nbsp; L English &nbsp; R アニメ再生 &nbsp; P 印刷 / PDF &nbsp; Esc 閉じる',
+    hint: '← / → クリック &nbsp; ↓ / ↑ 段階表示を飛ばす &nbsp; F 全画面 &nbsp; A 画面比率 &nbsp; L English &nbsp; N ノート &nbsp; T タイマー &nbsp; R アニメ再生 &nbsp; P 印刷 / PDF &nbsp; Esc 閉じる',
+    hintPublic: '← / → クリック &nbsp; ↓ / ↑ 段階表示を飛ばす &nbsp; F 全画面 &nbsp; A 画面比率 &nbsp; L English &nbsp; R アニメ再生 &nbsp; P 印刷 / PDF &nbsp; Esc 閉じる',
     notesTitle: 'スピーカーノート', sources: '論文の該当箇所', notesHint: '発表者用（localhost または ?presenter=1 のみ）。N または Esc で閉じます。',
     start: 'タイマー開始', resume: 'タイマー再開', pause: 'タイマー一時停止', reset: 'リセット', print: '印刷 / PDF 保存',
     slide: 'スライド', of: '/', planned: '予定', click: 'クリック', switched: '日本語',
@@ -73,16 +75,37 @@ function isFullscreen() {
   return Boolean(document.fullscreenElement || document.webkitFullscreenElement)
     || (window.innerWidth >= screen.width - 1 && window.innerHeight >= screen.height - 1);
 }
+/* Aspect ratio: 'fit' fills the window (one axis grows, capped at ~21:9 / 4:3);
+   a fixed ratio keeps the slide at that shape and letterboxes the rest. */
+const RATIOS = { fit: null, '16:9': [1600, 900], '16:10': [1600, 1000], '4:3': [1600, 1200] };
+const RATIO_ORDER = Object.keys(RATIOS);
+function storedRatio() { try { return localStorage.getItem('wifs2026-ratio'); } catch { return null; } }
+const ratioParam = (params.get('ratio') || '').replace('-', ':').replace('x', ':');
+let ratio = RATIO_ORDER.includes(ratioParam) ? ratioParam : (RATIO_ORDER.includes(storedRatio()) ? storedRatio() : 'fit');
 function scaleStage() {
   const W = viewport.clientWidth || window.innerWidth;
   const H = viewport.clientHeight || window.innerHeight;
   let w = 1600, h = 900;
-  if (W / H > 16 / 9) w = Math.min(2133, Math.round(900 * W / H));   // wider than 16:9 (cap ~21:9)
+  if (RATIOS[ratio]) [w, h] = RATIOS[ratio];
+  else if (W / H > 16 / 9) w = Math.min(2133, Math.round(900 * W / H));   // wider than 16:9 (cap ~21:9)
   else h = Math.min(1200, Math.round(1600 * H / W));                   // taller than 16:9 (cap 4:3)
   stage.style.width = `${w}px`;
   stage.style.height = `${h}px`;
   document.documentElement.style.setProperty('--scale', String(Math.min(W / w, H / h)));
+  document.documentElement.style.setProperty('--slide-h', `${RATIOS[ratio] ? h : 900}px`);
+  document.documentElement.classList.toggle('ratio-fixed', !!RATIOS[ratio]);
   document.documentElement.classList.toggle('is-fullscreen', isFullscreen());
+  const pageRule = document.getElementById('page-size');
+  if (pageRule) pageRule.textContent = `@page { size: 1600px ${RATIOS[ratio] ? h : 900}px; margin: 0; }`;
+}
+function setRatio(next) {
+  ratio = RATIO_ORDER.includes(next) ? next : 'fit';
+  try { localStorage.setItem('wifs2026-ratio', ratio); } catch { /* storage unavailable: keep in memory */ }
+  const url = new URL(location.href);
+  if (ratio === 'fit') url.searchParams.delete('ratio'); else url.searchParams.set('ratio', ratio.replace(':', '-'));
+  history.replaceState(null, '', url);
+  scaleStage();
+  if (typeof applyUI === 'function') applyUI();
 }
 new ResizeObserver(scaleStage).observe(viewport);
 window.addEventListener('resize', scaleStage);
@@ -115,6 +138,8 @@ function applyUI() {
   $('#outline-button').textContent = t('outline');
   $('#notes-button').textContent = t('notes');
   $('#fullscreen-button').textContent = document.fullscreenElement || document.webkitFullscreenElement ? t('exitFull') : t('full');
+  $('#ratio-button').textContent = `${t('ratio')}: ${ratio === 'fit' ? t('ratioFit') : ratio}`;
+  $('#ratio-button').title = t('ratioTitle');
   $('#lang-button').textContent = t('lang');
   $('#lang-button').title = t('langTitle');
   $('#lang-button').lang = lang === 'ja' ? 'en' : 'ja';
@@ -183,6 +208,7 @@ function setLanguage(next) {
   notify(t('switched'));
 }
 $('#lang-button').addEventListener('click', () => setLanguage(lang === 'ja' ? 'en' : 'ja'));
+$('#ratio-button').addEventListener('click', () => setRatio(RATIO_ORDER[(RATIO_ORDER.indexOf(ratio) + 1) % RATIO_ORDER.length]));
 
 /* ── Count-up numbers ─────────────────────────────────────────────── */
 function animateCount(el) {
@@ -381,6 +407,7 @@ document.addEventListener('keydown', (event) => {
   if (key === 'n' && presenterMode && !outline.open) { event.preventDefault(); toggleDialog(notes); return; }
   if (key === 'o' && !notes.open) { event.preventDefault(); toggleDialog(outline); return; }
   if (key === 'l') { event.preventDefault(); setLanguage(lang === 'ja' ? 'en' : 'ja'); return; }
+  if (key === 'a' && !$('dialog[open]')) { event.preventDefault(); setRatio(RATIO_ORDER[(RATIO_ORDER.indexOf(ratio) + 1) % RATIO_ORDER.length]); return; }
   if ($('dialog[open]')) return;
   if (key === ' ' && event.target.closest('button,a')) return;
   if (['arrowright', 'pagedown', ' ', 'enter'].includes(key)) { event.preventDefault(); advance(); }
