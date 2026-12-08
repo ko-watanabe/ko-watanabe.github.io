@@ -285,6 +285,7 @@ function goTo(index, updateHash = true, atEnd = false) {
   $$('#outline-list button').forEach((button, i) => button.setAttribute('aria-current', String(i === current)));
   $$('li', progress).forEach((li, i) => { li.className = progressState(current, i); });
   document.documentElement.classList.toggle('on-cover', current === 0);
+  document.documentElement.classList.toggle('on-closing', slides[current].className === 'closing');
   if (updateHash) history.pushState(null, '', `#${current + 1}`);
   $$('[data-step]', section).forEach((el) => el.classList.remove('shown'));
   setStep(atEnd ? stepCounts[current] : 0);

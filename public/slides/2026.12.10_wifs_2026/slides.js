@@ -401,7 +401,7 @@ const modelViz = () => `
 /* ── Authors (cover + closing slide) ────────────────────────────────── */
 // Photos go in assets/authors/. A missing photo falls back to initials (see deck.js).
 export const authors = [
-  { name: 'Tenzin Tridhe Naga', short: 'TN', aff: [1], org: 'DFKI', photo: 'authors/tenzin.jpg' },
+  { name: 'Tenzin Tridhe Naga', short: 'TN', aff: [2], org: 'RPTU', photo: 'authors/tenzin.jpg' },
   { name: 'Andrey Guzhov', short: 'AG', aff: [1], org: 'DFKI', photo: 'authors/guzhov.jpg' },
   { name: 'Ko Watanabe', nameJa: '渡邉 洸', short: 'KW', aff: [1], org: 'DFKI', photo: 'authors/watanabe.jpg', presenter: true },
   { name: 'Andreas Dengel', short: 'AD', aff: [1, 2], org: 'DFKI · RPTU', photo: 'authors/dengel.jpg' },

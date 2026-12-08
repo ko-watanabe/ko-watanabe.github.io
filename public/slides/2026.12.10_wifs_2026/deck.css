@@ -1269,3 +1269,5 @@ html[lang="ja"] .cp-tag { letter-spacing: 0; }
 .foot-logos img { height: 40px; }
 .foot-logos .fl-rptu { height: 44px; }
 .foot-logos .fl-nii { height: 32px; }
+/* the closing slide already shows the large logos: hide the footer copy there */
+.on-closing #footer .foot-logos, .closing .print-footer .foot-logos { visibility: hidden; }
