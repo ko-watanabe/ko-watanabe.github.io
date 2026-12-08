@@ -96,7 +96,7 @@ function progressState(index, i) {
 }
 function footerMarkup(index) {
   const items = sectionNames().map((name, i) => `<li class="${progressState(index, i)}"><span class="seg-bar"></span><span class="seg-name">${name}</span></li>`).join('');
-  return `<span class="foot-event">${t('event')}</span><ol class="progress">${items}</ol><span class="page">${pad(index + 1)} / ${slides.length}</span>`;
+  return `<span class="foot-event">${t('event')}</span><ol class="progress">${items}</ol><span class="foot-logos" aria-label="DFKI · RPTU · NII"><img src="assets/dfki-logo-full.png" alt="" class="fl-dfki"><img src="assets/rptu-logo.png" alt="" class="fl-rptu"><img src="assets/nii-logo.png" alt="" class="fl-nii"></span><span class="page">${pad(index + 1)} / ${slides.length}</span>`;
 }
 
 // Author photos: fall back to initials when a photo has not been added yet.

@@ -1223,3 +1223,26 @@ html[lang="ja"] .rb-axis-k { letter-spacing: .02em; }
 .wf-sq { align-self: flex-start; }
 .rb .panel { gap: 10px; }
 .rb-keep { margin: 0; font-size: 15px; }
+/* cover: author faces */
+.cover-people { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+.cover-people li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.cover-people img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; background: var(--panel); box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--line); }
+.cover-people .presenter img { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--accent); }
+.cp-name { font-size: 19px; line-height: 1.3; color: var(--ink-2); }
+.cp-name sup { font-size: .62em; color: var(--muted); margin-left: 1px; }
+.cover-people .presenter .cp-name { color: var(--ink); font-weight: 600; }
+.cp-tag { margin-top: -4px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+html[lang="ja"] .cp-tag { letter-spacing: 0; }
+.slide.active .cover-people li { animation: pop .45s cubic-bezier(.3, 1.4, .5, 1) both; animation-delay: calc(.5s + var(--i) * 70ms); }
+/* footer: organisation logos on every slide */
+.foot-logos { display: flex; align-items: center; gap: 18px; flex: none; }
+.foot-logos img { display: block; height: 24px; width: auto; }
+.foot-logos .fl-rptu { height: 26px; }
+.foot-logos .fl-nii { height: 19px; }
+#footer, .print-footer { gap: 28px; }
+.progress { max-width: 640px; }
+.foot-logos { gap: 22px; }
+.foot-logos img { height: 34px; }
+.foot-logos .fl-rptu { height: 38px; }
+.foot-logos .fl-nii { height: 27px; }
+.progress { max-width: 560px; }

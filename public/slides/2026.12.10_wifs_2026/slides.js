@@ -458,7 +458,7 @@ export const slides = [
       <h1 class="reveal">${L(`<span class="accent">Face-Quality Evidence</span> for Diagnosing and Recovering Black-Box Deepfake Detector Failures`,
                               `<span class="accent">顔画像品質エビデンス</span>による<br>ブラックボックス型ディープフェイク<br>検出器の失敗の診断と回復`)}</h1>
       ${L('', `<p class="cover-orig reveal">${titleEn}</p>`)}
-      <p class="cover-authors reveal">${authors.map((a) => `<span class="${a.presenter ? 'presenter' : ''}">${authorName(a)}<sup>${a.aff.join(',')}</sup></span>`).join(L(', ', '、'))}</p>
+      <ul class="cover-people reveal">${authors.map((a, i) => `<li class="${a.presenter ? 'presenter' : ''}" style="--i:${i}"><img src="${asset(a.photo)}" alt="" width="84" height="84" loading="eager"><span class="cp-name">${authorName(a)}<sup>${a.aff.join(',')}</sup></span>${a.presenter ? `<span class="cp-tag">${L('presenter', '発表者')}</span>` : ''}</li>`).join('')}</ul>
       <ol class="cover-affils reveal">${affiliations().map((a, i) => `<li><sup>${i + 1}</sup> ${a}</li>`).join('')}</ol>
       <div class="cover-logos reveal">
         ${logos()}
