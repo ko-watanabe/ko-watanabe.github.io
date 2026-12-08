@@ -92,9 +92,14 @@ const recall = {
 
 /* ── Heatmap of family-level OFIQ shifts (Fig. 1) ───────────────────── */
 const heatCols = () => L(
-  ['IED std', 'Yaw std', 'Mouth mean', 'Mouth CV', 'Sharpness', 'Unified quality'],
-  ['目の間隔 std', 'ヨー角 std', '口の開き 平均', '口の開き CV', '鮮鋭度', '統合品質']
+  ['Eye distance', 'Head yaw', 'Opening', 'Variation', 'Sharpness', 'Overall quality'],
+  ['目の間隔', '首振り', '開き', '変動', '鮮鋭度', '統合品質']
 );
+const heatGroups = () => [
+  { cls: 'motion', n: 2, t: L('Variation over time', '時間変動（揺れ）') },
+  { cls: 'mouth', n: 2, t: L('Mouth', '口元') },
+  { cls: 'image', n: 2, t: L('Image', '画質') }
+];
 const heatRows = [
   { name: 'Avatar', cls: 'avatar', v: [-50, -65, 16, -10, -31, -9] },
   { name: 'Lip-sync', cls: 'lip', v: [-54, -71, 27, -30, -36, -11] },
@@ -114,10 +119,12 @@ function heatmap() {
   };
   let k = 0;
   return `<table class="heatmap reveal">
-    <thead><tr><th></th>${heatCols().map((c, i) => `<th class="${i < 2 ? 'temporal' : ''}">${c}</th>`).join('')}</tr></thead>
+    <colgroup><col class="hm-c0">${'<col>'.repeat(6)}</colgroup>
+    <thead><tr class="hm-groups"><th></th>${heatGroups().map((g) => `<th colspan="${g.n}" class="hg ${g.cls}"><span>${g.t}</span></th>`).join('')}</tr>
+    <tr><th></th>${heatCols().map((c, i) => `<th class="${i < 2 ? 'temporal' : ''}">${c}</th>`).join('')}</tr></thead>
     <tbody>${heatRows.map((r) => `<tr class="row-${r.cls}"><th>${fam(r.name)}</th>${r.v.map((v) => cell(v, k++)).join('')}</tr>`).join('')}</tbody>
   </table>
-  <div class="heat-legend reveal"><span class="neg">${L('− lower than real', '− 本物より低い')}</span><span class="bar-scale" aria-hidden="true"></span><span class="pos">${L('higher than real +', '本物より高い +')}</span><span class="unit">${L('% change vs. real-video mean · test split', '本物の平均に対する変化率（%）· テストデータ')}</span></div>`;
+  <div class="heat-legend reveal"><span class="neg">${L('− lower than real', '− 本物より低い')}</span><span class="bar-scale" aria-hidden="true"></span><span class="pos">${L('higher than real +', '本物より高い +')}</span><span class="unit">${L('% vs. real videos · test split', '本物との差（%）· テストデータ')}</span></div>`;
 }
 
 /* ── MNW dot matrix (Table V) ────────────────────────────────────────── */
@@ -207,6 +214,32 @@ const scanSVG = () => `<svg class="scan-svg" viewBox="0 0 300 290" aria-hidden="
 </svg>`;
 
 // Head yaw over time: natural jitter vs. the unnaturally regular motion of missed avatars (schematic).
+/* RQ1: real vs. caught vs. missed avatar — schematic faces + head-yaw traces (illustration, not data) */
+function avatarTrio() {
+  let seed = 11;
+  const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280 - 0.5; };
+  const trace = (noise, amp, per) => Array.from({ length: 34 }, (_, i) => [4 + i * 152 / 33, 22 + Math.sin(i / per) * amp + rnd() * noise])
+    .map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
+  const cards = [
+    { k: 'real', lab: L('Real video', '本物の動画'), n: '', d: trace(22, 5, 3), cap: L('natural jitter', '自然に揺れる') },
+    { k: 'caught', lab: L('Caught avatar', '検出されたアバター'), n: 318, d: trace(9, 6, 3.4), cap: L('softer, still moves', 'ややぼやけ、揺れもある') },
+    { k: 'missed', lab: L('Missed avatar', '見逃されたアバター'), n: 395, d: trace(0, 3, 4.5), cap: L('crisp, too regular', 'くっきり、揺れが規則的') }
+  ];
+  return `<div class="trio">${cards.map((c, i) => `
+    <div class="tr-card ${c.k}">
+      <p class="tr-lab">${c.lab}</p>
+      <p class="tr-n">${c.n ? count(c.n, { delay: 200 + i * 150 }) : '<span class="ref">' + L('reference', '比較の基準') + '</span>'}</p>
+      <svg class="tr-face" viewBox="0 0 120 104" aria-hidden="true">
+        <defs><clipPath id="trc${i}"><rect x="2" y="2" width="116" height="100" rx="10"/></clipPath>
+          <filter id="trb${i}"><feGaussianBlur stdDeviation="${c.k === 'caught' ? 1.6 : 0}"/></filter></defs>
+        <rect class="tr-bg" x="2" y="2" width="116" height="100" rx="10"/>
+        <g clip-path="url(#trc${i})"><g class="hd"${c.k === 'caught' ? ` filter="url(#trb${i})"` : ''}>${miniFace(60, 52, 2.3)}</g></g>
+        ${c.k === 'missed' ? '<g class="spark"><path d="M98 18l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/><path d="M22 70l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/></g>' : ''}
+      </svg>
+      <svg class="tr-trace" viewBox="0 0 160 44" aria-hidden="true"><path class="tr-ax" d="M4 40h152"/><path class="tr-line" d="${c.d}"/></svg>
+      <p class="tr-cap">${c.cap}</p>
+    </div>`).join('')}</div>`;
+}
 function yawSchematic() {
   const w = 520, h = 150, n = 60;
   let seed = 7;
@@ -231,6 +264,41 @@ const miniFace = (x, y, s = 1, cls = '') => `<g class="mface ${cls}" transform="
   <path class="mf-sh" d="M-22 34c3-12 12-18 22-18s19 6 22 18"/><ellipse class="mf-head" cx="0" cy="0" rx="13" ry="16"/>
   <path class="mf-hair" d="M-13-2c0-10 6-15 13-15s13 5 13 15c-3-5-7-7-13-7s-10 2-13 7z"/>
   <circle class="mf-eye" cx="-5" cy="0" r="1.6"/><circle class="mf-eye" cx="5" cy="0" r="1.6"/><path class="mf-mouth" d="M-4 8h8"/></g>`;
+// slide 5: why existing explanations fall short — three small schematic illustrations
+const gapSaliency = () => `<svg class="gap-svg sal" viewBox="0 0 160 108" aria-hidden="true">
+  <defs><radialGradient id="heatA"><stop offset="0" stop-color="#e2574c" stop-opacity=".95"/><stop offset=".45" stop-color="#f5a623" stop-opacity=".7"/><stop offset="1" stop-color="#f5d76e" stop-opacity="0"/></radialGradient>
+    <clipPath id="clipSal"><rect x="2" y="4" width="82" height="100" rx="8"/></clipPath></defs>
+  <rect class="g-tile" x="2" y="4" width="82" height="100" rx="8"/>
+  <g clip-path="url(#clipSal)">${miniFace(43, 50, 1.9)}
+  <g class="heat"><ellipse cx="43" cy="66" rx="22" ry="14" fill="url(#heatA)"/><ellipse cx="34" cy="49" rx="12" ry="10" fill="url(#heatA)" opacity=".75"/></g></g>
+  <path class="g-dash" d="M120 54H92"/><path class="g-head" d="M96 49l-6 5 6 5"/>
+  <g class="g-cross"><path d="M100 46l12 16M112 46l-12 16"/></g>
+  <rect class="g-box" x="122" y="30" width="36" height="48" rx="7"/>
+  <g class="g-lock"><rect x="131" y="52" width="18" height="14" rx="3"/><path d="M134 52v-5a6 6 0 0 1 12 0v5"/></g>
+  <text class="g-lab" x="140" y="92">${L('internals', '内部')}</text>
+</svg>`;
+const gapFiqa = () => `<svg class="gap-svg fiqa" viewBox="0 0 160 108" aria-hidden="true">
+  ${[[4, 'real', L('real', '本物'), 0.71], [84, 'fake', L('fake', '偽物'), 0.72]].map(([x, k, lab, v], i) => `
+    <g class="fq ${k}" style="--k:${i}">
+      <defs><clipPath id="clipFq${i}"><rect x="${x}" y="4" width="72" height="56" rx="8"/></clipPath></defs>
+      <rect class="g-tile" x="${x}" y="4" width="72" height="56" rx="8"/>
+      <g clip-path="url(#clipFq${i})">${miniFace(x + 36, 33, 1.25)}</g>
+      <rect class="fq-tag" x="${x + 72 - 34}" y="8" width="30" height="14" rx="3"/><text class="fq-tl" x="${x + 72 - 19}" y="18.5">${lab}</text>
+      <path class="fq-arrow" d="M${x + 36} 62v7"/>
+      <g class="fq-num"><rect x="${x + 10}" y="70" width="52" height="22" rx="6"/><text x="${x + 36}" y="86">${v.toFixed(2)}</text></g>
+    </g>`).join('')}
+  <text class="fq-eq" x="80" y="87">≈</text>
+  <text class="fq-one" x="80" y="106">${L('only ONE number each', '出力は1つの数値だけ')}</text>
+</svg>`;
+const gapOfiq = () => `<svg class="gap-svg ofq" viewBox="0 0 160 108" aria-hidden="true">
+  <defs><clipPath id="clipOq"><rect x="2" y="4" width="62" height="74" rx="8"/></clipPath></defs>
+  <rect class="g-tile" x="2" y="4" width="62" height="74" rx="8"/>
+  <g clip-path="url(#clipOq)">${miniFace(33, 42, 1.45)}<rect class="oq-scan" x="2" y="6" width="62" height="3" rx="1.5"/></g>
+  ${[0.82, 0.35, 0.66, 0.9, 0.28, 0.58, 0.74, 0.44].map((v, i) => `<rect class="oq-bar${i === 1 || i === 4 ? ' hi' : ''}" style="--k:${i}" x="${74 + i * 10.5}" y="${76 - 66 * v}" width="7" height="${66 * v}" rx="2"/>`).join('')}
+  <path class="oq-base" d="M72 77h86"/>
+  <text class="oq-lab" x="115" y="94">${L('28 OFIQ measures', 'OFIQ の28の計測値')}</text>
+  <rect class="oq-chip" x="2" y="85" width="62" height="19" rx="5"/><text class="oq-ct" x="33" y="98.5">${L('score 0.07', 'スコア 0.07')}</text>
+</svg>`;
 const callSVG = () => `<svg class="call-svg" viewBox="0 0 220 150" aria-hidden="true">
   <rect class="call-frame" x="2" y="2" width="216" height="146" rx="10"/>
   ${[[10, 10, 'fake', 'CFO'], [114, 10, 'fake', ''], [10, 76, 'fake', ''], [114, 76, 'you', '']].map(([x, y, kind, lab], i) => `
@@ -415,7 +483,7 @@ export const slides = [
   {
     title: ['Real cases: why explainability matters', '実際の事件：なぜ説明性が重要か'],
     section: 0,
-    minutes: 1,
+    minutes: 0.75,
     html: () => `
       ${head(L('Motivation', '背景'), L('Deepfakes cost real money — a bare score cannot say <span class="accent">why</span>', 'ディープフェイクの実害 — スコアだけでは<span class="accent">理由</span>が分からない'))}
       <div class="cases four">
@@ -487,23 +555,84 @@ export const slides = [
     ]
   },
 
+
   // 3 ─────────────────────────────────────────────
+  {
+    title: ['The answer from NII: SYNTHETIQ VISION', 'NII の解決策：SYNTHETIQ VISION'],
+    section: 0,
+    minutes: 0.75,
+    html: () => `
+      ${head(L('Motivation · A practical answer', '背景 · 実用的な解決策'), L('A practical answer from NII: <span class="accent">SYNTHETIQ VISION</span>', 'NII による実用的な解決策：<span class="accent">SYNTHETIQ VISION</span>'))}
+      <div class="sv-grid">
+        <ol class="sv-time">
+          <li class="reveal"><span class="sv-y">2018</span><p>${L('The NII team proposes the <b>first AI-based method</b> to detect fake face videos automatically', 'NII のチームが、AI でフェイク顔映像を自動判定する手法を<b>世界で初めて</b>提案')}</p></li>
+          <li class="reveal"><span class="sv-y">${L('Sep 2021', '2021年9月')}</span><p>${L('<b>SYNTHETIQ</b> is released by NII’s Global Research Center for Synthetic Media (Echizen, Yamagishi)', 'NII シンセティックメディア国際研究センター（越前・山岸）が <b>SYNTHETIQ</b> を発表')}</p></li>
+          <li class="reveal"><span class="sv-y">${L('Jan 2023', '2023年1月')}</span><p>${L('Adopted by CyberAgent for celebrity deepfake detection — <b>Japan’s first practical deployment</b>; licensed to several Japanese companies', 'サイバーエージェントが著名人のディープフェイク検知に採用 — <b>国内初の実用例</b>。複数の国内企業に有償ライセンス')}</p></li>
+        </ol>
+        <div class="sv-how reveal">
+          <p class="sv-k">${L('What it does', 'できること')}</p>
+          <div class="sv-flow">
+            <div class="sv-in"><span class="sv-thumb r" aria-hidden="true"></span><span class="sv-thumb f" aria-hidden="true"></span><p>${L('Upload a face video<br><em>via Web API</em>', '顔映像をアップロード<br><em>Web API で利用</em>')}</p></div>
+            <span class="sv-arrow" aria-hidden="true"></span>
+            <div class="sv-core"><b>SYNTHETIQ VISION</b><p>${L('deep-learning detector', '深層学習による判定')}</p><span class="sv-scan" aria-hidden="true"></span></div>
+            <span class="sv-arrow" aria-hidden="true"></span>
+            <div class="sv-out"><div class="sv-bars" aria-hidden="true">${[0.08, 0.12, 0.1, 0.62, 0.71, 0.66, 0.74, 0.69].map((v, i) => `<i style="--v:${v};--k:${i}" class="${v > 0.5 ? 'hi' : ''}"></i>`).join('')}</div><p>${L('fake score per frame<br><em>+ frame indices (v2)</em>', 'フレームごとの偽物スコア<br><em>+ フレーム番号（v2）</em>')}</p></div>
+          </div>
+          <ul class="sv-feat">
+            <li>${L('<b>Fully automatic</b> — learned from large data, no human analysis needed', '<b>完全自動</b> — 大量データで学習し、人による分析は不要')}</li>
+            <li>${L('<b>Robust to quality loss</b> — trained on many video qualities, so compressed or down-converted video still gets a reliable verdict', '<b>画質劣化に強い</b> — 様々な画質で学習しており、圧縮・ダウンコンバートした映像でも一定の信頼度で判定')}</li>
+            <li>${L('<b>Internals not disclosed</b> — training data and algorithm are not public', '<b>中身は非公開</b> — 学習データやアルゴリズムは公開されていない')}</li>
+          </ul>
+          <p class="sv-note">${L('Per-frame bars are illustrative', 'フレームごとの棒は説明用の値')}</p>
+        </div>
+      </div>
+      ${takeaway(L('Accurate and practical — but to the operator it returns <b>a score, not a reason</b>.', '高精度で実用的 — しかし運用者に返るのは<b>理由ではなくスコア</b>。'))}`,
+    notes: {
+      en: [
+        'There is already a practical answer, from our co-authors at NII: SYNTHETIQ VISION. The team proposed AI-based automatic detection of fake face videos in 2018, released SYNTHETIQ in 2021, and in 2023 CyberAgent adopted it for celebrity deepfake detection — the first practical deployment in Japan.',
+        'You upload a face video through a Web API; a deep-learning detector — fully automatic and robust to compression — returns a fake score. Version 2, which we use, returns a score for every frame plus the frame indices.',
+        'It is accurate and practical. But its internals are not disclosed — so to the operator, it returns a score, not a reason.'
+      ],
+      ja: [
+        'すでに実用的な解決策があります。共著者である NII のチームの SYNTHETIQ VISION です。チームは2018年に AI によるフェイク顔映像の自動判定を提案し、2021年に SYNTHETIQ を発表、2023年にはサイバーエージェントが著名人のディープフェイク検知に採用しました。国内初の実用例です。',
+        'Web API で顔映像をアップロードすると、完全自動で圧縮にも強い深層学習の判定器が偽物スコアを返します。本研究で使う v2 は、フレームごとのスコアとフレーム番号を返します。',
+        '高精度で実用的です。ただし中身は公開されていないので、運用者に返るのは理由ではなくスコアです。'
+      ]
+    },
+    sources: [
+      paper('NII news release (22 Sep 2021): SYNTHETIQ: Synthetic video detector — nii.ac.jp/news/upload/nii_newsrelease_20210922.pdf', 'NII プレスリリース（2021年9月22日）：SYNTHETIQ: Synthetic video detector を開発 — nii.ac.jp/news/upload/nii_newsrelease_20210922.pdf'),
+      paper('NII news release (13 Jan 2023): SYNTHETIQ VISION adopted for celebrity deepfake detection — nii.ac.jp/news/upload/nii_newsrelease_20230113.pdf', 'NII プレスリリース（2023年1月13日）：SYNTHETIQ VISION をタレントの Deepfake 映像検知に採用 — nii.ac.jp/news/upload/nii_newsrelease_20230113.pdf'),
+      paper('JST A-STEP results (licensing; first practical use) — jst.go.jp/a-step/seika/ind_JPMJTM20LQ.html; JST interview (2018 first proposal) — jst.go.jp/kisoken/aip/jyonetsu/interview/r04/echizen.html', 'JST A-STEP 成果（有償ライセンス、国内初の実用例）— jst.go.jp/a-step/seika/ind_JPMJTM20LQ.html、JST インタビュー（2018年に世界初の提案）— jst.go.jp/kisoken/aip/jyonetsu/interview/r04/echizen.html'),
+      paper('MIC White Paper 2023 (fully automatic; robust to compression / down-conversion) — soumu.go.jp/johotsusintokei/whitepaper/ja/r05/html/nd123510.html; Nazology (Sep 2023: training data and algorithm not public)', '総務省 令和5年版 情報通信白書（完全自動、圧縮・ダウンコンバートに強い）— soumu.go.jp/johotsusintokei/whitepaper/ja/r05/html/nd123510.html、ナゾロジー（2023年9月：学習データとアルゴリズムは非公開）'),
+      paper('WIFS paper §III-A: SV v2 returns per-frame fake scores and frame indices. Other facts on this slide are not from the WIFS paper.', 'WIFS 論文 §III-A：SV v2 はフレームごとの偽物スコアとフレーム番号を返す。このスライドのそれ以外の事実は WIFS 論文の内容ではない。')
+    ]
+  },
+  // 4 ─────────────────────────────────────────────
   {
     title: ['Black-box detectors in identity pipelines', '本人確認で使われるブラックボックス検出器'],
     section: 0,
     minutes: 1,
     html: () => `
-      ${head(L('Motivation', '背景'), L('Deepfake detectors increasingly guard identity verification — as <span class="accent">black boxes</span>',
+      ${head(L('Motivation', '背景'), L('Deepfake detectors increasingly guard identity verification but remain <span class="accent">black boxes</span>',
                                          '本人確認を守るディープフェイク検出器は<span class="accent">ブラックボックス</span>として使われている'))}
       <div class="pipeline-mini anim reveal">
-        <div class="pm-node pm-video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg><span>${L('Enrollment<br>video', '登録用の<br>動画')}</span><span class="df-tag" data-step="1">${L('deepfake · avatar', 'ディープフェイク（アバター）')}</span></div>
-        <span class="pm-arrow" style="--k:0" aria-hidden="true"></span>
+        <div class="pm-node pm-video">
+          <div class="enroll">
+            <video class="ev real" src="${asset('video/real.mp4')}" poster="${asset('video/real-poster.jpg')}" muted loop playsinline autoplay preload="auto" aria-label="${L('Real enrollment video', '本物の登録用動画')}"></video>
+            <video class="ev fake" src="${asset('video/fake-faceswap.mp4')}" poster="${asset('video/fake-faceswap-poster.jpg')}" muted loop playsinline autoplay preload="auto" aria-label="${L('Face-swap deepfake enrollment video', 'フェイススワップの偽の登録用動画')}"></video>
+            <span class="ev-tag real">${L('REAL', '本物')}</span>
+            <span class="ev-tag fake">${L('FAKE · swap', '偽物 · スワップ')}</span>
+          </div>
+          <span class="pm-lab">${L('Enrollment<br>video', '登録用の<br>動画')}</span>
+        </div>
+        <span class="pm-arrow pkt" style="--k:0" aria-hidden="true"></span>
         <div class="pm-node box"><span class="q">?</span><span>${L('Proprietary detector<br><em>internals hidden</em>', '商用の検出器<br><em>内部は非公開</em>')}</span><span class="shimmer" aria-hidden="true"></span></div>
         <span class="pm-arrow" style="--k:1" aria-hidden="true"></span>
-        <div class="pm-node score"><b>${count(0.07, { dec: 2, delay: 1200 })}</b><span>${L('fake-probability<br>score only <em>(τ = 0.13)</em>', '返るのは偽物確率の<br>スコアだけ <em>（τ = 0.13）</em>')}</span><span class="why">${L('“but why?” — no cues, no evidence', '「なぜ？」— 理由も根拠も返らない')}</span></div>
+        <div class="pm-node score"><b class="sc"><span class="sc-real">${count(0.02, { dec: 2, delay: 1200 })}</span><span class="sc-fake" data-step="1">${count(0.07, { dec: 2, delay: 900 })}</span></b><span>${L('fake-probability<br>score only <em>(τ = 0.13)</em>', '返るのは偽物確率の<br>スコアだけ <em>（τ = 0.13）</em>')}</span><span class="why">${L('“but why?” — no cues, no evidence', '「なぜ？」— 理由も根拠も返らない')}</span></div>
         <span class="pm-arrow" style="--k:2" aria-hidden="true"></span>
-        <div class="pm-node"><span class="decide"><span class="ok">${L('✓ accept', '✓ 受理')}</span><span class="bad">${L('✕ fake admitted', '✕ 偽物を通過')}</span></span></div>
+        <div class="pm-node"><span class="decide"><span class="ok">${L('✓ accept · correct', '✓ 受理 · 正しい')}</span><span class="bad">${L('✕ fake admitted', '✕ 偽物を通過')}</span></span></div>
       </div>
+      <p class="pm-cap reveal">${L('Example clips: a real video and a face-swap deepfake (SimSwap) · scores are illustrative, not detector outputs on these clips', '映像の例：本物の動画とフェイススワップのディープフェイク（SimSwap）· スコアは説明用の値で、この映像に対する検出器の実際の出力ではない')}</p>
       <div class="two-col errs" data-step="1">
         <div class="card err">
           <p class="card-k">${L('False alarm <em>(false positive)</em>', '誤警報 <em>（偽陽性）</em>')}</p>
@@ -527,33 +656,33 @@ export const slides = [
     notes: {
       en: [
         'Deepfake detectors are now screening components in identity verification and onboarding.',
-        'In practice the detector is often a third-party component: the operator submits a video and gets back a single fake-probability score — no facial cues, no evidence. Here it is 0.07, below the threshold, so the video is accepted.',
-        '[click] But this enrollment video was actually an avatar deepfake. That is a miss — a deepfake gets through, a security breach. The opposite error is a false alarm: a real person is rejected, which hurts usability and fairness.',
+        'In practice the detector is often a third-party component: the operator submits a video and gets back a single fake-probability score — no facial cues, no evidence. Here a real enrollment video goes in, gets a low score, and is accepted — correctly.',
+        '[click] Now a face-swap deepfake goes in. Its score is also below the threshold, so it is accepted too. That is a miss — a deepfake gets through, a security breach. The opposite error is a false alarm: a real person is rejected, which hurts usability and fairness. (The scores here are illustrative.)',
         '[click] Two properties make this hard. First, you cannot retrain the detector when new generators appear. Second, pooled metrics hide failures: the AUC can look fine while one whole generator family slips under the threshold.'
       ],
       ja: [
         'ディープフェイク検出器は、本人確認やオンボーディングのスクリーニングに組み込まれるようになっています。',
-        '実際には検出器は外部の製品であることが多く、運用者は動画を送って偽物確率のスコアを1つ受け取るだけで、顔のどこを見たのかも、根拠も返ってきません。ここでは 0.07 で閾値を下回るので、受理されます。',
-        '[click] しかしこの登録動画は、実はアバター型のディープフェイクでした。これが「見逃し」で、ディープフェイクが通ってしまうセキュリティ侵害です。逆の誤りは「誤警報」で、本物の人が拒否され、使いやすさと公平性を損ないます。',
+        '実際には検出器は外部の製品であることが多く、運用者は動画を送って偽物確率のスコアを1つ受け取るだけで、顔のどこを見たのかも、根拠も返ってきません。ここでは本物の登録用動画が入力され、低いスコアで受理されます。これは正しい判定です。',
+        '[click] 次にフェイススワップのディープフェイクを入力します。スコアはやはり閾値を下回り、これも受理されてしまいます。これが「見逃し」で、ディープフェイクが通ってしまうセキュリティ侵害です。逆の誤りは「誤警報」で、本物の人が拒否され、使いやすさと公平性を損ないます。（ここでのスコアは説明用の値です。）',
         '[click] 難しさは2つあります。1つは、新しい生成手法が出ても検出器を再学習できないこと。もう1つは、全体の指標が失敗を隠すことで、AUC が良く見えても、ある生成手法ファミリー全体が閾値をすり抜けていることがあります。'
       ]
     },
     sources: [paper('Paper §I Introduction', '論文 §I はじめに')]
   },
 
-  // 4 ─────────────────────────────────────────────
+  // 5 ─────────────────────────────────────────────
   {
     title: ['Research gap and questions', '研究の空白と研究課題'],
     section: 0,
-    minutes: 1,
+    minutes: 0.75,
     html: () => `
       ${head(L('Motivation', '背景'), L('What is missing: <span class="accent">detector-independent evidence</span> attached to a frozen decision',
                                          '足りないもの：固定された判定に添える<span class="accent">検出器に依存しない根拠</span>'))}
       <div class="gap-grid">
         <div class="gap-col">
-          <div class="mini-card no reveal"><span class="mark">✕</span><div><h3>${L('Saliency explanations', '顕著性マップによる説明')}</h3><p>${L('e.g. Grad-CAM — need model internals; unusable on a proprietary detector', 'Grad-CAM など。モデル内部が必要なため、商用の検出器には使えない')}</p></div></div>
-          <div class="mini-card no reveal"><span class="mark">✕</span><div><h3>${L('Face image quality assessment', '顔画像品質評価（FIQA）')}</h3><p>${L('Built to predict <i>recognition utility</i>, not manipulation — one number does not separate fake from real', '目的は<i>認識への有用性</i>の予測で、改ざんの検出ではない。1つの数値では偽物と本物を分けられない')}</p></div></div>
-          <div class="mini-card yes reveal"><span class="mark">✓</span><div><h3>${L('Our idea', '本研究のアイデア')}</h3><p>${L('Use standardized OFIQ measurements as <b>forensic evidence</b> next to the detector score', '標準化された OFIQ の計測値を、検出器のスコアに添える<b>フォレンジックな根拠</b>として使う')}</p></div></div>
+          <div class="mini-card no reveal"><div class="gap-ill">${gapSaliency()}<span class="mark">✕</span></div><div><h3>${L('Saliency explanations', '顕著性マップによる説明')}</h3><p>${L('e.g. Grad-CAM heatmaps — computed from model internals, so impossible on a proprietary detector', 'Grad-CAM などのヒートマップ。モデル内部から計算するため、商用の検出器では作れない')}</p></div></div>
+          <div class="mini-card no reveal"><div class="gap-ill">${gapFiqa()}<span class="mark">✕</span></div><div><h3>${L('Face image quality assessment', '顔画像品質評価（FIQA）')}</h3><p>${L('Built for face recognition, not manipulation — outputs <em class="one">only one quality score</em>, which cannot tell fake from real', '顔認証用で、改ざん検出用ではない。出力は<em class="one">1つの品質スコアだけ</em>で、本物と偽物を分けられない')}</p></div></div>
+          <div class="mini-card yes reveal"><div class="gap-ill">${gapOfiq()}<span class="mark">✓</span></div><div><h3>${L('Our idea', '本研究のアイデア')}</h3><p>${L('Keep all <b>28 standardized OFIQ measurements</b> as forensic evidence next to the detector score — no access to the detector needed', '標準化された <b>OFIQ の28の計測値</b>をすべて、検出器のスコアに添えるフォレンジックな根拠として使う。検出器の内部は不要')}</p></div></div>
         </div>
         <div class="rq-col">
           <p class="rq-start reveal"><span>${L('Starting point', '出発点')}</span>${L('A <b>family-aware audit</b> of a commercial detector', '商用検出器の<b>生成手法ファミリー別の監査</b>')}</p>
@@ -566,20 +695,20 @@ export const slides = [
       </div>`,
     notes: {
       en: [
-        'Saliency methods like Grad-CAM need the model internals, so they do not work on a proprietary detector. Face image quality assessment is detector-independent, but it predicts recognition utility — one quality number does not separate fakes from reals.',
-        'Our idea: attach the full set of standardized quality measurements to the frozen decision.',
+        'Saliency methods like Grad-CAM draw a heatmap of where the model looked — but they compute it from the model internals, so they do not work on a proprietary detector. Face image quality assessment is detector-independent, but it predicts whether a face is usable for recognition — and it squeezes everything into one quality score. One number cannot separate fakes from reals.',
+        'Our idea: keep all 28 standardized OFIQ measurements — a whole profile, not one number — and attach them to the frozen decision. They are computed from the video alone, so we never need to open the detector.',
         'We start with a family-aware audit of a commercial detector, and then ask three questions: can quality explain its failures, can it recover them without retraining, and does that hold for generators never seen in training?'
       ],
       ja: [
-        'Grad-CAM のような顕著性マップはモデル内部が必要なので、商用の検出器には使えません。顔画像品質評価は検出器に依存しませんが、認識への有用性を予測するもので、品質の数値1つでは偽物と本物を分けられません。',
-        '私たちのアイデアは、標準化された品質計測値の一式を、固定された判定に添えることです。',
+        'Grad-CAM のような顕著性マップは、モデルがどこを見たかをヒートマップで示しますが、モデル内部から計算するので、商用の検出器には使えません。顔画像品質評価は検出器に依存しませんが、目的は顔認証に使えるかの判定で、しかも出力はすべてをまとめた1つの品質スコアだけです。数値1つでは偽物と本物を分けられません。',
+        '私たちのアイデアは、標準化された OFIQ の28の計測値をすべて残し、1つの数値ではなくプロファイルとして、固定された判定に添えることです。映像だけから計算できるので、検出器を開ける必要はありません。',
         'まず商用検出器をファミリー別に監査し、そのうえで3つの問いを立てます。品質で失敗を説明できるか、再学習なしで回復できるか、そして学習で見ていない生成手法でもそれが成り立つか、です。'
       ]
     },
     sources: [paper('Paper §I Introduction (contributions C1–C3), §II Related work, §IV-B', '論文 §I はじめに（貢献 C1–C3）、§II 関連研究、§IV-B')]
   },
 
-  // 5 ─────────────────────────────────────────────
+  // 6 ─────────────────────────────────────────────
   {
     title: ['OFIQ — standardized face-quality evidence', 'OFIQ — 標準化された顔画像品質の根拠'],
     section: 1,
@@ -640,7 +769,7 @@ export const slides = [
     ]
   },
 
-  // 6 ─────────────────────────────────────────────
+  // 7 ─────────────────────────────────────────────
   {
     title: ['DeepSpeak v2 dataset', 'DeepSpeak v2 データセット'],
     section: 1,
@@ -684,7 +813,7 @@ export const slides = [
     sources: [paper('Paper §III-A Dataset and pipeline, Table I, §II Related work', '論文 §III-A データセットとパイプライン、Table I、§II 関連研究')]
   },
 
-  // 7 ─────────────────────────────────────────────
+  // 8 ─────────────────────────────────────────────
   {
     title: ['Pipeline and evaluation protocol', 'パイプラインと評価手順'],
     section: 1,
@@ -735,7 +864,7 @@ export const slides = [
     sources: [paper('Paper §III-A, §III-C Baseline and fusion models', '論文 §III-A、§III-C ベースラインと融合モデル')]
   },
 
-  // 8 ─────────────────────────────────────────────
+  // 9 ─────────────────────────────────────────────
   {
     title: ['Two ways to read the quality evidence', '品質の根拠の2つの読み方'],
     section: 1,
@@ -757,7 +886,7 @@ export const slides = [
     sources: [paper('Paper §III-C Baseline and fusion models', '論文 §III-C ベースラインと融合モデル')]
   },
 
-  // 9 ─────────────────────────────────────────────
+  // 10 ────────────────────────────────────────────
   {
     title: ['SV v2 audit: the avatar blind spot', 'SV v2 の監査：アバターの死角'],
     section: 2,
@@ -790,7 +919,7 @@ export const slides = [
     sources: [paper('Paper §IV-A, Fig. 2 (right)', '論文 §IV-A、Fig. 2（右）')]
   },
 
-  // 10 ────────────────────────────────────────────
+  // 11 ────────────────────────────────────────────
   {
     title: ['RQ1 · Can quality explain the failure?', 'RQ1 · 品質で失敗を説明できるか'],
     section: 2,
@@ -807,7 +936,7 @@ export const slides = [
     sources: [paper('Paper §I (C2), §IV-A', '論文 §I（C2）、§IV-A')]
   },
 
-  // 11 ────────────────────────────────────────────
+  // 12 ────────────────────────────────────────────
   {
     title: ['RQ1 · Each family leaves a quality fingerprint', 'RQ1 · ファミリーごとの品質の痕跡'],
     section: 2,
@@ -816,47 +945,34 @@ export const slides = [
       ${head(L('Results · RQ1 Diagnosis', '結果 · RQ1 診断'), L('Missed avatars look <span class="accent">clean</span> and move <span class="accent">too regularly</span>', '見逃されたアバターは<span class="accent">きれいすぎ</span>、動きが<span class="accent">規則的すぎる</span>'))}
       <div class="c2-grid">
         <div class="c2-left">
-          <h3 class="block-title reveal">${L('Each family leaves its own quality fingerprint (vs. real videos)', 'ファミリーごとに固有の品質の痕跡（本物の動画との比較）')}</h3>
+          <h3 class="block-title reveal">${L('Quality change vs. real videos (%)', '本物の動画と比べた品質の変化（%）')}</h3>
           ${heatmap()}
-          <ul class="obs fp reveal">
-            <li>${L('All families: far less <b>temporal geometry variation</b> (−50% to −72%) — stability alone does not separate them', 'すべてのファミリーで<b>顔の幾何の時間変動</b>が大幅に小さい（−50%〜−72%）— 安定性だけでは区別できない')}</li>
-            <li>${fam('Lip-sync')} ${L('a fingerprint around the <b>mouth</b>: mouth openness +27% (avatar only +16%)', '<b>口元</b>に痕跡：口の開きが +27%（アバターは +16% のみ）')}</li>
-            <li>${fam('Face-swap')} ${L('polished <b>too clean</b>: unified quality +64%, sharpness and mouth close to real — identity is not measured', '<b>きれいに整いすぎ</b>：統合品質が +64%、鮮鋭度と口は本物並み — 同一性は計測対象外')}</li>
-          </ul>
         </div>
         <div class="c2-right" data-step="1">
-          <h3 class="block-title">${L('Inside the avatar family, at the threshold', 'アバターの内訳（閾値での判定）')}</h3>
-          <div class="tpfn">
-            <div class="tp"><p class="n">${count(318, { delay: 200 })}</p><p>${L('caught <em>true positives</em>', '検出 <em>真陽性</em>')}</p></div>
-            <div class="fn"><p class="n">${count(395, { delay: 200 })}</p><p>${L('missed <em>false negatives</em>', '見逃し <em>偽陰性</em>')}</p></div>
-          </div>
-          <div class="yaw-card">${yawSchematic()}<p class="yaw-cap">${L('Schematic of head yaw over time — illustration, not measured data', '首振り（ヨー角）の時間変化の模式図 — 説明用で、実測データではない')}</p></div>
-          <ul class="contrast">
-            <li><span class="arr up">▲</span>${L('Sharpness <em>higher</em>', '鮮鋭度 <em>高い</em>')}</li>
-            <li><span class="arr down">▼</span>${L('Inter-eye-dist. variation <em>lower</em>', '目の間隔の変動 <em>小さい</em>')}</li>
-            <li><span class="arr down">▼</span>${L('Head-yaw variation <em>lower</em>', '首振りの変動 <em>小さい</em>')}</li>
-            <li><span class="arr eq">≈</span>${L('Mouth openness <em>equal</em>', '口の開き <em>ほぼ同じ</em>')}</li>
-          </ul>
+          <h3 class="block-title">${L('Real vs. caught vs. missed avatars', '本物・検出・見逃しを比べると')}</h3>
+          ${avatarTrio()}
+          <div class="trio-sum"><span class="ts-k">${L('Missed vs. caught', '見逃し vs 検出')}</span><span><b class="arr up">▲</b>${L('sharper', '鮮鋭度が高い')}</span><span><b class="arr down">▼</b>${L('steadier eyes & head', '目と首の揺れが小さい')}</span></div>
+          <p class="yaw-cap">${L('Faces and traces are schematic, not measured data · the trend is from the paper (§IV-A)', '顔と波形は模式図（実測データではない）· 傾向は論文 §IV-A による')}</p>
         </div>
       </div>`,
     notes: {
       en: [
         'The answer is yes. On the left: each cell is the percent change of an OFIQ summary relative to real videos.',
         'All fake families show much less variation in inter-eye distance and head yaw — so temporal stability alone does not tell them apart. They differ elsewhere: lip-sync raises mouth openness by 27 percent; face-swap keeps capture statistics close to real and even raises the unified quality score by 64 percent — OFIQ simply does not measure identity.',
-        '[click] On the right, caught versus missed avatars at the threshold: 318 versus 395. The missed ones are sharper and have even lower inter-eye-distance and yaw variation, with similar mouth openness. The sketch shows the idea: a real head jitters naturally; a missed avatar moves too regularly.',
+        '[click] On the right, the same idea as three faces. A real head jitters naturally. At the threshold, 318 avatars are caught and 395 are missed. The missed ones are sharper and have even lower inter-eye-distance and yaw variation, with similar mouth openness — they look clean and move too regularly. The faces and traces are a sketch, not measured data.',
         'So the detector misses avatars that look clean and move in a very regular way — exactly what OFIQ variability features can measure.'
       ],
       ja: [
         '答えは「はい」です。左の各マスは、OFIQ の要約値が本物の動画と比べて何%変化したかを示します。',
         'どの偽物ファミリーも、目の間隔と首振りの変動がずっと小さく、時間的な安定性だけでは区別できません。違いは別のところにあり、リップシンクは口の開きが 27% 増え、フェイススワップは撮影条件の統計がほぼ本物のままで、統合品質スコアはむしろ 64% 上がります。OFIQ は人物の同一性を測らないからです。',
-        '[click] 右は、閾値で検出されたアバターと見逃されたアバターの比較で、318 対 395 です。見逃された方は鮮鋭度が高く、目の間隔と首振りの変動がさらに小さく、口の開きはほぼ同じです。模式図のように、本物の頭は自然に揺れますが、見逃されたアバターは規則的すぎる動きをします。',
+        '[click] 右は同じことを3つの顔で示したものです。本物の頭は自然に揺れます。閾値では、アバターのうち 318 本が検出され、395 本が見逃されました。見逃された方は鮮鋭度が高く、目の間隔と首振りの変動がさらに小さく、口の開きはほぼ同じです。つまり、見た目がきれいで、動きが規則的すぎます。顔と波形は模式図で、実測データではありません。',
         'つまり検出器は、見た目がきれいで動きが規則的なアバターを見逃しており、それはまさに OFIQ の変動特徴で測れるものです。'
       ]
     },
     sources: [paper('Paper §IV-A, Fig. 1', '論文 §IV-A、Fig. 1')]
   },
 
-  // 12 ────────────────────────────────────────────
+  // 13 ────────────────────────────────────────────
   {
     title: ['RQ2 · Can quality recover the missed fakes?', 'RQ2 · 品質で見逃しを回復できるか'],
     section: 2,
@@ -873,7 +989,7 @@ export const slides = [
     sources: [paper('Paper §I (C3), §IV-A', '論文 §I（C3）、§IV-A')]
   },
 
-  // 13 ────────────────────────────────────────────
+  // 14 ────────────────────────────────────────────
   {
     title: ['RQ2 · The missed fakes come back', 'RQ2 · 見逃しが戻ってくる'],
     section: 2,
@@ -881,7 +997,7 @@ export const slides = [
     html: () => `
       ${head(L('Results · RQ2 Mitigation', '結果 · RQ2 改善'), L('The missed fakes <span class="accent">come back</span> — without retraining the detector', '見逃しが<span class="accent">戻ってくる</span> — 検出器は再学習なし'))}
       <div class="kpi-row">
-        <div class="kpi-d reveal"><p class="k">ROC AUC</p><p class="d"><span>0.829</span><i>→</i><b>${count(0.896, { dec: 3, from: 0.829, delay: 700 })}</b></p><p class="def">${L('ranking of fakes above reals, threshold-free', '偽物を本物より上に並べる力（閾値に依存しない）')}</p></div>
+        <div class="kpi-d reveal"><p class="k">ROC AUC</p><p class="d"><span>0.829</span><i>→</i><b>${count(0.896, { dec: 3, from: 0.829, delay: 700 })}</b></p><p class="def">${L('ranking of fakes above reals, threshold-free', '閾値によらない、偽物と本物の識別力')}</p></div>
         <div class="kpi-d reveal"><p class="k">${L('Fake recall', '偽物の再現率')}</p><p class="d"><span>66.8%</span><i>→</i><b>${count(81.5, { dec: 1, suffix: '%', from: 66.8, delay: 800 })}</b></p><p class="def">${L('share of fakes flagged as fake', '偽物を偽物と判定できた割合')}</p></div>
         <div class="kpi-d hl reveal"><p class="k">${L('Avatar recall', 'アバターの再現率')}</p><p class="d"><span>44.7%</span><i>→</i><b>${count(72.9, { dec: 1, suffix: '%', from: 44.7, delay: 900 })}</b></p><p class="def">${L('share of avatar fakes flagged as fake', 'アバターの偽物を偽物と判定できた割合')}</p></div>
         <div class="kpi-d cost reveal"><p class="k">${L('Specificity (cost)', '特異度（代償）')}</p><p class="d"><span>84.1%</span><i>→</i><b>${count(81.8, { dec: 1, suffix: '%', from: 84.1, delay: 1000 })}</b></p><p class="def">${L('share of real videos passed as real', '本物を本物と判定できた割合')}</p></div>
@@ -912,11 +1028,11 @@ export const slides = [
     sources: [paper('Paper §IV-A, Table II, Fig. 2', '論文 §IV-A、Table II、Fig. 2')]
   },
 
-  // 14 ────────────────────────────────────────────
+  // 15 ────────────────────────────────────────────
   {
     title: ['Open detector and in-the-wild checks', '公開検出器と実環境での確認'],
     section: 2,
-    minutes: 0.75,
+    minutes: 0.5,
     html: () => `
       ${head(L('Results · Robustness checks', '結果 · 頑健性の確認'), L('The effect is not tied to one proprietary detector', '効果は特定の商用検出器に限らない'))}
       <div class="two-col wide">
@@ -957,7 +1073,7 @@ export const slides = [
     sources: [paper('Paper §IV-C, §IV-D, Tables IV & V', '論文 §IV-C、§IV-D、Table IV・V')]
   },
 
-  // 15 ────────────────────────────────────────────
+  // 16 ────────────────────────────────────────────
   {
     title: ['RQ3 · What about unseen generators?', 'RQ3 · 未知の生成手法ではどうか'],
     section: 2,
@@ -974,7 +1090,7 @@ export const slides = [
     sources: [paper('Paper §IV-B', '論文 §IV-B')]
   },
 
-  // 16 ────────────────────────────────────────────
+  // 17 ────────────────────────────────────────────
   {
     title: ['RQ3 · Seen vs. unseen generators', 'RQ3 · 既知と未知の生成手法'],
     section: 2,
@@ -1031,11 +1147,11 @@ export const slides = [
     sources: [paper('Paper §IV-B, Table III', '論文 §IV-B、Table III')]
   },
 
-  // 17 ────────────────────────────────────────────
+  // 18 ────────────────────────────────────────────
   {
     title: ['Discussion and limitations', '考察と限界'],
     section: 3,
-    minutes: 0.75,
+    minutes: 0.5,
     html: () => `
       ${head(L('Discussion', '考察'), L('Use it as a family-aware review aid — not an automatic gate', '自動の関門ではなく、ファミリーを意識した審査の補助として使う'))}
       <div class="disc-grid">
@@ -1066,7 +1182,7 @@ export const slides = [
     sources: [paper('Paper §V Discussion and limitations', '論文 §V 考察と限界')]
   },
 
-  // 18 ────────────────────────────────────────────
+  // 19 ────────────────────────────────────────────
   {
     title: ['Conclusion', 'まとめ'],
     section: 3,
@@ -1100,7 +1216,7 @@ export const slides = [
     sources: [paper('Paper §V Discussion, §VI Conclusion', '論文 §V 考察、§VI 結論')]
   },
 
-  // 19 ────────────────────────────────────────────
+  // 20 ────────────────────────────────────────────
   {
     title: ['Thank you · Authors', 'ありがとうございました · 著者'],
     section: null,
