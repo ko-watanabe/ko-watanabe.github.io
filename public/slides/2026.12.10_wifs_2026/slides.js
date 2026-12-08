@@ -352,7 +352,6 @@ const rqList = () => [
 const rqChips = (active) => `<div class="rq-chips reveal">${rqList().map((r, i) => `<span class="rq-chip ${i < active ? 'done' : i === active ? 'now' : ''}"><b>${r.k}</b>${r.name}${i < active ? ' ✓' : ''}</span>`).join('')}</div>`;
 const bridge = (recap, active, question) => `
   <div class="bridge-body">
-    <p class="bridge-recap reveal"><span class="tick" aria-hidden="true">✓</span><span>${recap}</span></p>
     <p class="bridge-k reveal">${rqList()[active].k} · ${rqList()[active].name}</p>
     <p class="bridge-q reveal">${question}</p>
     ${rqChips(active)}
@@ -566,7 +565,7 @@ export const slides = [
       <div class="sv-grid">
         <ol class="sv-time">
           <li class="reveal"><span class="sv-y">2018</span><p>${L('The NII team proposes an <b>AI-based method</b> to detect fake face videos automatically', 'NII のチームが、AI でフェイク顔映像を自動判定する手法を提案')}</p></li>
-          <li class="reveal"><span class="sv-y">${L('Sep 2021', '2021年9月')}</span><p>${L('<b>SYNTHETIQ</b> is released by NII’s Global Research Center for Synthetic Media (Echizen, Yamagishi)', 'NII シンセティックメディア国際研究センター（越前・山岸）が <b>SYNTHETIQ</b> を発表')}</p></li>
+          <li class="reveal"><span class="sv-y">${L('Sep 2021', '2021年9月')}</span><p>${L('<b>SYNTHETIQ: Synthetic video detector</b> is released by NII’s Global Research Center for Synthetic Media (Echizen, Yamagishi)', 'NII シンセティックメディア国際研究センター（越前・山岸）が <b>SYNTHETIQ: Synthetic video detector</b> を発表')}</p></li>
           <li class="reveal"><span class="sv-y">${L('Jan 2023', '2023年1月')}</span><p>${L('Adopted by CyberAgent for celebrity deepfake detection — <b>Japan’s first practical deployment</b>; licensed to several Japanese companies', 'サイバーエージェントが著名人のディープフェイク検知に採用 — <b>国内初の実用例</b>。複数の国内企業に有償ライセンス')}</p></li>
         </ol>
         <div class="sv-how reveal">
@@ -628,23 +627,23 @@ export const slides = [
         <span class="pm-arrow pkt" style="--k:0" aria-hidden="true"></span>
         <div class="pm-node box"><span class="q">?</span><span>${L('Proprietary detector<br><em>internals hidden</em>', '商用の検出器<br><em>内部は非公開</em>')}</span><span class="shimmer" aria-hidden="true"></span></div>
         <span class="pm-arrow" style="--k:1" aria-hidden="true"></span>
-        <div class="pm-node score"><b class="sc"><span class="sc-real">${count(0.02, { dec: 2, delay: 1200 })}</span><span class="sc-fake" data-step="1">${count(0.07, { dec: 2, delay: 900 })}</span></b><span>${L('fake-probability<br>score only <em>(τ = 0.13)</em>', '返るのは偽物確率の<br>スコアだけ <em>（τ = 0.13）</em>')}</span><span class="why">${L('“but why?” — no cues, no evidence', '「なぜ？」— 理由も根拠も返らない')}</span></div>
+        <div class="pm-node score"><b class="sc"><span class="sc-real">${count(0.81, { dec: 2, delay: 1200 })}</span><span class="sc-fake" data-step="1">${count(0.07, { dec: 2, delay: 900 })}</span></b><span>${L('fake-probability<br>score only <em>(τ = 0.13)</em>', '返るのは偽物確率の<br>スコアだけ <em>（τ = 0.13）</em>')}</span><span class="why">${L('“but why?” — no cues, no evidence', '「なぜ？」— 理由も根拠も返らない')}</span></div>
         <span class="pm-arrow" style="--k:2" aria-hidden="true"></span>
-        <div class="pm-node"><span class="decide"><span class="ok">${L('✓ accept · correct', '✓ 受理 · 正しい')}</span><span class="bad">${L('✕ fake admitted', '✕ 偽物を通過')}</span></span></div>
+        <div class="pm-node"><span class="decide"><span class="ok">${L('✕ real person rejected', '✕ 本物の人を拒否')}</span><span class="bad">${L('✕ fake admitted', '✕ 偽物を通過')}</span></span></div>
       </div>
       <p class="pm-cap reveal">${L('Example clips: a real video and a face-swap deepfake (SimSwap) · scores are illustrative, not detector outputs on these clips', '映像の例：本物の動画とフェイススワップのディープフェイク（SimSwap）· スコアは説明用の値で、この映像に対する検出器の実際の出力ではない')}</p>
-      <div class="two-col errs" data-step="1">
-        <div class="card err">
+      <div class="two-col errs">
+        <div class="card err fa">
           <p class="card-k">${L('False alarm <em>(false positive)</em>', '誤警報 <em>（偽陽性）</em>')}</p>
           <h3>${L('A real person is rejected', '本物の人が拒否される')}</h3>
           <p class="verdict"><span class="truth real">${L('real video', '本物の動画')}</span><span class="vd-arrow" aria-hidden="true">→</span><span class="judge fake">${L('judged fake', '偽物と判定')}</span></p>
-          <p>${L('Hurts usability and fairness', '使いやすさと公平性を損なう')}</p>
+          <p>${L('Hurts usability and fairness — the first example above', '使いやすさと公平性を損なう — 最初の例')}</p>
         </div>
-        <div class="card err strong">
+        <div class="card err strong" data-step="1">
           <p class="card-k">${L('Miss <em>(false negative)</em>', '見逃し <em>（偽陰性）</em>')}</p>
           <h3>${L('A deepfake gets through', 'ディープフェイクが通過する')}</h3>
           <p class="verdict"><span class="truth fake">${L('fake video', '偽物の動画')}</span><span class="vd-arrow" aria-hidden="true">→</span><span class="judge real">${L('judged real', '本物と判定')}</span></p>
-          <p>${L('Security breach — exactly what just happened above', 'セキュリティ侵害 — まさに上の例')}</p>
+          <p>${L('Security breach — the example above', 'セキュリティ侵害 — いまの例')}</p>
         </div>
       </div>
       <div class="constraints" data-step="2">
@@ -656,14 +655,14 @@ export const slides = [
     notes: {
       en: [
         'Deepfake detectors are now screening components in identity verification and onboarding.',
-        'In practice the detector is often a third-party component: the operator submits a video and gets back a single fake-probability score — no facial cues, no evidence. Here a real enrollment video goes in, gets a low score, and is accepted — correctly.',
-        '[click] Now a face-swap deepfake goes in. Its score is also below the threshold, so it is accepted too. That is a miss — a deepfake gets through, a security breach. The opposite error is a false alarm: a real person is rejected, which hurts usability and fairness. (The scores here are illustrative.)',
+        'In practice the detector is often a third-party component: the operator submits a video and gets back a single fake-probability score — no facial cues, no evidence. Here a real enrollment video goes in, but gets a high score, 0.81, above the threshold — so a real person is rejected. That is a false alarm: it hurts usability and fairness.',
+        '[click] Now a face-swap deepfake goes in. Its score, 0.07, is below the threshold, so it is accepted. That is the opposite error, a miss — a deepfake gets through, a security breach. And in neither case does the operator learn why. (The scores here are illustrative.)',
         '[click] Two properties make this hard. First, you cannot retrain the detector when new generators appear. Second, pooled metrics hide failures: the AUC can look fine while one whole generator family slips under the threshold.'
       ],
       ja: [
         'ディープフェイク検出器は、本人確認やオンボーディングのスクリーニングに組み込まれるようになっています。',
-        '実際には検出器は外部の製品であることが多く、運用者は動画を送って偽物確率のスコアを1つ受け取るだけで、顔のどこを見たのかも、根拠も返ってきません。ここでは本物の登録用動画が入力され、低いスコアで受理されます。これは正しい判定です。',
-        '[click] 次にフェイススワップのディープフェイクを入力します。スコアはやはり閾値を下回り、これも受理されてしまいます。これが「見逃し」で、ディープフェイクが通ってしまうセキュリティ侵害です。逆の誤りは「誤警報」で、本物の人が拒否され、使いやすさと公平性を損ないます。（ここでのスコアは説明用の値です。）',
+        '実際には検出器は外部の製品であることが多く、運用者は動画を送って偽物確率のスコアを1つ受け取るだけで、顔のどこを見たのかも、根拠も返ってきません。ここでは本物の登録用動画が入力されますが、スコアは 0.81 で閾値を上回り、本物の人が拒否されます。これが「誤警報」で、使いやすさと公平性を損ないます。',
+        '[click] 次にフェイススワップのディープフェイクを入力します。スコアは 0.07 で閾値を下回り、受理されてしまいます。これが逆の誤りの「見逃し」で、ディープフェイクが通ってしまうセキュリティ侵害です。どちらの場合も、運用者には理由が分かりません。（ここでのスコアは説明用の値です。）',
         '[click] 難しさは2つあります。1つは、新しい生成手法が出ても検出器を再学習できないこと。もう1つは、全体の指標が失敗を隠すことで、AUC が良く見えても、ある生成手法ファミリー全体が閾値をすり抜けていることがあります。'
       ]
     },
@@ -1056,26 +1055,33 @@ export const slides = [
         </div>
         <div class="panel reveal">
           <p class="panel-k"><span class="rb-no">2</span>${L('In the wild · MNW benchmark', '実環境 · MNW ベンチマーク')}</p>
-          <h3 class="rb-claim">${L('Frozen model: <span class="accent">fewer false alarms</span> on authentic videos', '固定したモデルで、本物の動画への<span class="accent">誤警報が減る</span>')}</h3>
+          <h3 class="rb-claim">${L('<span class="accent">Fewer false alarms</span> on authentic videos', '本物の動画への<span class="accent">誤警報が減る</span>')}</h3>
           <div class="rb-fa">
-            <p class="rb-axis-k">${L('Likely-authentic videos flagged as fake', '本物の可能性が高い動画を「偽物」と判定した数')}</p>
+            <div class="mnw-waffle">
+              <p class="rb-axis-k">${L('The 28 MNW videos (weak labels)', 'MNW の 28 本の内訳（ラベルは弱い）')}</p>
+              <div class="wf-groups">
+                ${[['abs', 10, L('abstained (no face / SV failure)', '保留（顔なし・処理失敗）')], ['man', 11, L('likely manipulated', '改ざんの可能性が高い')], ['auth', 3, L('likely authentic', '本物の可能性が高い')], ['inc', 4, L('inconsistent', '判定が分かれる')]].map(([k, n, t], g) => `
+                <div class="wf-g ${k}"><span class="wf-sq">${'<i></i>'.repeat(n)}</span><span class="wf-t"><b>${n}</b> ${t}</span></div>`).join('')}
+              </div>
+            </div>
+            <p class="rb-axis-k fa-k">${L('↓ Of the <b>3 likely-authentic</b> videos, how many were wrongly flagged as fake?', '↓ <b>本物の可能性が高い 3 本</b>のうち、偽物と誤判定した数')}</p>
             ${[['SV v2', 3], ['OFIQ+SV LightGBM', 1], ['OFIQ+SV GRU', 0]].map(([m, k], r) => `
             <div class="fa-row${k === 0 ? ' zero' : ''}"><span class="fa-m">${m}</span><span class="fa-ppl">${[0, 1, 2].map((j) => `<span class="fa-p ${j < k ? 'alarm' : 'ok'}" style="--j:${r * 3 + j}"><svg viewBox="-20 -20 40 40" aria-hidden="true">${miniFace(0, -3, 0.95)}</svg><em>${j < k ? '✕' : '✓'}</em></span>`).join('')}</span><b>${k}/3</b></div>`).join('')}
           </div>
           <p class="rb-keep">${L('Likely-manipulated videos still flagged: 8/11 → 7/11 (LightGBM) → 6/11 (GRU)', '改ざんの可能性が高い動画の検出は大部分を維持：8/11 → 7/11（LightGBM）→ 6/11（GRU）')}</p>
-          <p class="panel-foot">${L('No retraining, no re-thresholding · 18 of 28 videos usable, abstained on 10 · weak labels → counts, not accuracy', '再学習・閾値変更なし · 28 本中 18 本が評価可能、10 本は判定を保留 · ラベルが弱いため件数で示す')}</p>
+          <p class="panel-foot">${L('Frozen models: no retraining, no re-thresholding · weak labels → counts, not accuracy', '固定したモデル：再学習・閾値変更なし · ラベルが弱いため件数で示す')}</p>
         </div>
       </div>
       ${takeaway(L('Open detector: AUC <b>+0.18</b>. In the wild: false alarms on authentic videos <b>3/3 → 0/3</b>.', '公開検出器でも AUC <b>+0.18</b>。実環境では本物への誤警報が <b>3/3 → 0/3</b>。'))}`,
     notes: {
       en: [
         'Two checks. Because SV is proprietary, we repeated the protocol with the open DeepfakeBench Xception checkpoint. Fusion raised its AUC by 0.18, again mostly on avatars.',
-        'Second, we applied the frozen model, without retraining or changing thresholds, to an in-the-wild subset of the Microsoft–Northwestern–WITNESS benchmark. Labels are weak, so we report counts.',
+        'Second, we applied the frozen model, without retraining or changing thresholds, to an in-the-wild subset of the Microsoft–Northwestern–WITNESS benchmark. Labels are weak, so we report counts. Of the 28 videos, 10 were abstained — no usable face or an SV processing failure. The other 18 split into 11 likely manipulated, 3 likely authentic and 4 inconsistent. So the false-alarm check rests on those 3 likely-authentic videos.',
         'The detector flagged all three likely-authentic videos. LightGBM flagged one, the GRU none — while keeping most manipulated detections. The pipeline also abstained when evidence was missing instead of guessing.'
       ],
       ja: [
         '確認を2つ行いました。SV は商用なので、公開されている DeepfakeBench の Xception モデルで同じ手順を繰り返しました。融合で AUC は 0.18 上がり、ここでも主にアバターで改善しました。',
-        '次に、固定したモデルを再学習も閾値変更もせずに、Microsoft–Northwestern–WITNESS ベンチマークの実環境の動画に適用しました。ラベルが弱いので件数で示します。',
+        '次に、固定したモデルを再学習も閾値変更もせずに、Microsoft–Northwestern–WITNESS ベンチマークの実環境の動画に適用しました。ラベルが弱いので件数で示します。28 本のうち 10 本は、使える顔がない、または SV の処理失敗で判定を保留しました。残る 18 本の内訳は、改ざんの可能性が高いものが 11 本、本物の可能性が高いものが 3 本、判定が分かれるものが 4 本です。誤警報を確かめられるのは、この本物の可能性が高い 3 本です。',
         '検出器は本物の可能性が高い3本すべてを偽物と判定しましたが、LightGBM は1本、GRU は0本で、改ざんの検出の大部分は維持しました。また根拠が欠ける動画では、推測せずに判定を保留しました。'
       ]
     },
