@@ -565,7 +565,7 @@ export const slides = [
       ${head(L('Motivation · A practical answer', '背景 · 実用的な解決策'), L('A practical answer from NII: <span class="accent">SYNTHETIQ VISION</span>', 'NII による実用的な解決策：<span class="accent">SYNTHETIQ VISION</span>'))}
       <div class="sv-grid">
         <ol class="sv-time">
-          <li class="reveal"><span class="sv-y">2018</span><p>${L('The NII team proposes the <b>first AI-based method</b> to detect fake face videos automatically', 'NII のチームが、AI でフェイク顔映像を自動判定する手法を<b>世界で初めて</b>提案')}</p></li>
+          <li class="reveal"><span class="sv-y">2018</span><p>${L('The NII team proposes an <b>AI-based method</b> to detect fake face videos automatically', 'NII のチームが、AI でフェイク顔映像を自動判定する手法を提案')}</p></li>
           <li class="reveal"><span class="sv-y">${L('Sep 2021', '2021年9月')}</span><p>${L('<b>SYNTHETIQ</b> is released by NII’s Global Research Center for Synthetic Media (Echizen, Yamagishi)', 'NII シンセティックメディア国際研究センター（越前・山岸）が <b>SYNTHETIQ</b> を発表')}</p></li>
           <li class="reveal"><span class="sv-y">${L('Jan 2023', '2023年1月')}</span><p>${L('Adopted by CyberAgent for celebrity deepfake detection — <b>Japan’s first practical deployment</b>; licensed to several Japanese companies', 'サイバーエージェントが著名人のディープフェイク検知に採用 — <b>国内初の実用例</b>。複数の国内企業に有償ライセンス')}</p></li>
         </ol>
@@ -602,7 +602,7 @@ export const slides = [
     sources: [
       paper('NII news release (22 Sep 2021): SYNTHETIQ: Synthetic video detector — nii.ac.jp/news/upload/nii_newsrelease_20210922.pdf', 'NII プレスリリース（2021年9月22日）：SYNTHETIQ: Synthetic video detector を開発 — nii.ac.jp/news/upload/nii_newsrelease_20210922.pdf'),
       paper('NII news release (13 Jan 2023): SYNTHETIQ VISION adopted for celebrity deepfake detection — nii.ac.jp/news/upload/nii_newsrelease_20230113.pdf', 'NII プレスリリース（2023年1月13日）：SYNTHETIQ VISION をタレントの Deepfake 映像検知に採用 — nii.ac.jp/news/upload/nii_newsrelease_20230113.pdf'),
-      paper('JST A-STEP results (licensing; first practical use) — jst.go.jp/a-step/seika/ind_JPMJTM20LQ.html; JST interview (2018 first proposal) — jst.go.jp/kisoken/aip/jyonetsu/interview/r04/echizen.html', 'JST A-STEP 成果（有償ライセンス、国内初の実用例）— jst.go.jp/a-step/seika/ind_JPMJTM20LQ.html、JST インタビュー（2018年に世界初の提案）— jst.go.jp/kisoken/aip/jyonetsu/interview/r04/echizen.html'),
+      paper('JST A-STEP results (licensing; first practical use) — jst.go.jp/a-step/seika/ind_JPMJTM20LQ.html; JST interview (2018 proposal) — jst.go.jp/kisoken/aip/jyonetsu/interview/r04/echizen.html', 'JST A-STEP 成果（有償ライセンス、国内初の実用例）— jst.go.jp/a-step/seika/ind_JPMJTM20LQ.html、JST インタビュー（2018年の提案）— jst.go.jp/kisoken/aip/jyonetsu/interview/r04/echizen.html'),
       paper('MIC White Paper 2023 (fully automatic; robust to compression / down-conversion) — soumu.go.jp/johotsusintokei/whitepaper/ja/r05/html/nd123510.html; Nazology (Sep 2023: training data and algorithm not public)', '総務省 令和5年版 情報通信白書（完全自動、圧縮・ダウンコンバートに強い）— soumu.go.jp/johotsusintokei/whitepaper/ja/r05/html/nd123510.html、ナゾロジー（2023年9月：学習データとアルゴリズムは非公開）'),
       paper('WIFS paper §III-A: SV v2 returns per-frame fake scores and frame indices. Other facts on this slide are not from the WIFS paper.', 'WIFS 論文 §III-A：SV v2 はフレームごとの偽物スコアとフレーム番号を返す。このスライドのそれ以外の事実は WIFS 論文の内容ではない。')
     ]
@@ -687,9 +687,9 @@ export const slides = [
         <div class="rq-col">
           <p class="rq-start reveal"><span>${L('Starting point', '出発点')}</span>${L('A <b>family-aware audit</b> of a commercial detector', '商用検出器の<b>生成手法ファミリー別の監査</b>')}</p>
           <ol class="contrib rq">
-            <li class="reveal"><span class="c">RQ1</span><div><h3>${L('Diagnosis', '診断')}</h3><p>${L('Can face-quality measurements explain <b>why</b> the detector catches lip-sync but misses avatars?', '顔画像品質の計測値で、検出器がリップシンクは捉えるのにアバターを見逃す<b>理由</b>を説明できるか？')}</p></div></li>
-            <li class="reveal"><span class="c">RQ2</span><div><h3>${L('Mitigation', '改善')}</h3><p>${L('Fused with the detector score, can this evidence <b>recover the missed fakes</b> — without retraining?', '検出器のスコアと融合すれば、再学習なしで<b>見逃しを回復</b>できるか？')}</p></div></li>
-            <li class="reveal"><span class="c">RQ3</span><div><h3>${L('Generalization', '汎化')}</h3><p>${L('Does the gain hold for <b>generators never seen</b> in training?', '学習で<b>見ていない生成手法</b>でも効果は保たれるか？')}</p></div></li>
+            <li class="reveal"><span class="c">RQ1</span><div><p>${L('Can face-quality measurements explain <b>why</b> the detector catches lip-sync but misses avatars?', '顔画像品質の計測値で、検出器がリップシンクは捉えるのにアバターを見逃す<b>理由</b>を説明できるか？')}</p></div></li>
+            <li class="reveal"><span class="c">RQ2</span><div><p>${L('Fused with the detector score, can this evidence <b>recover the missed fakes</b> — without retraining?', '検出器のスコアと融合すれば、再学習なしで<b>見逃しを回復</b>できるか？')}</p></div></li>
+            <li class="reveal"><span class="c">RQ3</span><div><p>${L('Does the gain hold for <b>generators never seen</b> in training?', '学習で<b>見ていない生成手法</b>でも効果は保たれるか？')}</p></div></li>
           </ol>
         </div>
       </div>`,
@@ -1034,30 +1034,39 @@ export const slides = [
     section: 2,
     minutes: 0.5,
     html: () => `
-      ${head(L('Results · Robustness checks', '結果 · 頑健性の確認'), L('The effect is not tied to one proprietary detector', '効果は特定の商用検出器に限らない'))}
-      <div class="two-col wide">
+      ${head(L('Results · Robustness checks', '結果 · 頑健性の確認'), L('The effect is <span class="accent">not tied to one proprietary detector</span>', '効果は<span class="accent">特定の商用検出器に限らない</span>'))}
+      <div class="two-col rb">
         <div class="panel reveal">
-          <p class="panel-k">${L('Open detector · DeepfakeBench Xception', '公開検出器 · DeepfakeBench Xception')}</p>
-          <h3>${L('Same protocol, open checkpoint', '同じ手順を公開モデルで')}</h3>
-          <table class="mini-table">
-            <thead><tr><th>${L('Model', 'モデル')}</th><th>AUC</th><th>${L('Recall', '再現率')}</th><th>${L('TNR', '特異度')}</th></tr></thead>
-            <tbody>
-              <tr><td>Xception</td><td>0.658</td><td>0.436</td><td>0.832</td></tr>
-              <tr class="best"><td>OFIQ+Xception LightGBM</td><td><b>0.839</b></td><td><b>0.708</b></td><td>0.786</td></tr>
-              <tr><td>OFIQ+Xception GRU</td><td>0.797</td><td>0.647</td><td>0.789</td></tr>
-            </tbody>
-          </table>
-          <p class="panel-foot">${L('AUC <b>+0.18</b> · biggest gains again on avatars, smallest on FaceFusion', 'AUC <b>+0.18</b> · 今回も改善が最も大きいのはアバター、最も小さいのは FaceFusion')}</p>
+          <p class="panel-k"><span class="rb-no">1</span>${L('Open detector · DeepfakeBench Xception', '公開検出器 · DeepfakeBench Xception')}</p>
+          <h3 class="rb-claim">${L('Same recipe, an open detector <span class="accent">improves too</span>', '同じ手順で、公開の検出器も<span class="accent">改善する</span>')}</h3>
+          <div class="rb-bars">
+            <p class="rb-axis-k">ROC AUC</p>
+            <div class="rb-bar base"><span class="rb-lab">${L('Xception alone', 'Xception 単体')}</span><span class="rb-track"><i style="--v:${(0.658 - 0.5) / 0.5}"></i></span><b>0.658</b></div>
+            <div class="rb-bar best"><span class="rb-lab">${L('+ OFIQ evidence', '+ OFIQ の根拠')}</span><span class="rb-track"><i style="--v:${(0.839 - 0.5) / 0.5}"></i></span><b>${count(0.839, { dec: 3, from: 0.658, delay: 900 })}</b></div>
+            <div class="rb-scale"><span>0.5</span><span>0.75</span><span>1.0</span></div>
+          </div>
+          <div class="rb-bars rec">
+            <p class="rb-axis-k">${L('Fake recall', '偽物の再現率')}</p>
+            <div class="rb-bar base"><span class="rb-lab">${L('Xception alone', 'Xception 単体')}</span><span class="rb-track"><i style="--v:0.436"></i></span><b>0.436</b></div>
+            <div class="rb-bar best"><span class="rb-lab">${L('+ OFIQ evidence', '+ OFIQ の根拠')}</span><span class="rb-track"><i style="--v:0.708"></i></span><b>${count(0.708, { dec: 3, from: 0.436, delay: 1100 })}</b></div>
+            <div class="rb-scale"><span>0</span><span>0.5</span><span>1.0</span></div>
+          </div>
+          <div class="rb-delta"><b>+0.18</b><span>${L('AUC gain · largest on avatars, as with SV v2', 'AUC の改善 · SV v2 と同じく最大はアバター')}</span></div>
+          <p class="panel-foot">${L('LightGBM fusion · cost: specificity 0.832 → 0.786 · GRU: AUC 0.797', 'LightGBM で融合 · 代償：特異度 0.832 → 0.786 · GRU は AUC 0.797')}</p>
         </div>
         <div class="panel reveal">
-          <p class="panel-k">${L('In the wild · MNW benchmark', '実環境 · MNW ベンチマーク')}</p>
-          <h3>${L('Frozen model, no retraining or re-thresholding', '固定したモデルをそのまま適用（再学習・閾値変更なし）')}</h3>
-          ${mnwMatrix()}
-          <p class="panel-foot">${L('● predicted fake · 18 of 28 videos usable; abstained on 10 (no usable face / SV failure) · weak labels → counts, not accuracy',
-                                    '● 偽物と判定 · 28 本中 18 本が評価可能。10 本は判定を保留（使える顔なし / SV の処理失敗）· ラベルが弱いため、正解率ではなく件数で示す')}</p>
+          <p class="panel-k"><span class="rb-no">2</span>${L('In the wild · MNW benchmark', '実環境 · MNW ベンチマーク')}</p>
+          <h3 class="rb-claim">${L('Frozen model: <span class="accent">fewer false alarms</span> on authentic videos', '固定したモデルで、本物の動画への<span class="accent">誤警報が減る</span>')}</h3>
+          <div class="rb-fa">
+            <p class="rb-axis-k">${L('Likely-authentic videos flagged as fake', '本物の可能性が高い動画を「偽物」と判定した数')}</p>
+            ${[['SV v2', 3], ['OFIQ+SV LightGBM', 1], ['OFIQ+SV GRU', 0]].map(([m, k], r) => `
+            <div class="fa-row${k === 0 ? ' zero' : ''}"><span class="fa-m">${m}</span><span class="fa-ppl">${[0, 1, 2].map((j) => `<span class="fa-p ${j < k ? 'alarm' : 'ok'}" style="--j:${r * 3 + j}"><svg viewBox="-20 -20 40 40" aria-hidden="true">${miniFace(0, -3, 0.95)}</svg><em>${j < k ? '✕' : '✓'}</em></span>`).join('')}</span><b>${k}/3</b></div>`).join('')}
+          </div>
+          <p class="rb-keep">${L('Likely-manipulated videos still flagged: 8/11 → 7/11 (LightGBM) → 6/11 (GRU)', '改ざんの可能性が高い動画の検出は大部分を維持：8/11 → 7/11（LightGBM）→ 6/11（GRU）')}</p>
+          <p class="panel-foot">${L('No retraining, no re-thresholding · 18 of 28 videos usable, abstained on 10 · weak labels → counts, not accuracy', '再学習・閾値変更なし · 28 本中 18 本が評価可能、10 本は判定を保留 · ラベルが弱いため件数で示す')}</p>
         </div>
       </div>
-      ${takeaway(L('In the wild, quality evidence mainly cut the detector\'s false alarms on authentic videos.', '実環境では、品質の根拠は主に本物の動画への誤警報を減らした。'))}`,
+      ${takeaway(L('Open detector: AUC <b>+0.18</b>. In the wild: false alarms on authentic videos <b>3/3 → 0/3</b>.', '公開検出器でも AUC <b>+0.18</b>。実環境では本物への誤警報が <b>3/3 → 0/3</b>。'))}`,
     notes: {
       en: [
         'Two checks. Because SV is proprietary, we repeated the protocol with the open DeepfakeBench Xception checkpoint. Fusion raised its AUC by 0.18, again mostly on avatars.',
@@ -1153,29 +1162,39 @@ export const slides = [
     section: 3,
     minutes: 0.5,
     html: () => `
-      ${head(L('Discussion', '考察'), L('Use it as a family-aware review aid — not an automatic gate', '自動の関門ではなく、ファミリーを意識した審査の補助として使う'))}
-      <div class="disc-grid">
-        <div class="disc reveal"><span class="ic" aria-hidden="true">⇄</span><h3>${L('What the recovery costs', '回復の代償')}</h3><p>${L('Recall ↑, specificity ↓ — a deliberate trade. The operating point is a choice: Youden weights both errors equally; deployment needs a <b>cost-aware threshold</b>.', '再現率 ↑、特異度 ↓ — 意図したトレードオフ。動作点は選択であり、Youden は2種類の誤りを同じ重みで扱うため、実運用には<b>コストを考慮した閾値</b>が必要。')}</p></div>
-        <div class="disc reveal"><span class="ic" aria-hidden="true">≋</span><h3>${L('A second-order cue', '二次的な手がかり')}</h3><p>${L('Abnormal temporal stability is a weakness of current generators; injected jitter could defeat it.', '不自然な時間的安定性は今の生成手法の弱点にすぎず、揺れを加えれば回避されうる。')}</p></div>
-        <div class="disc reveal"><span class="ic" aria-hidden="true">◎</span><h3>${L('Human in the loop', '人による確認')}</h3><p>${L('Route disagreements between detector and fusion model to <b>human review</b>.', '検出器と融合モデルの判定が食い違ったら<b>人の審査</b>に回す。')}</p></div>
+      ${head(L('Discussion', '考察'), L('Use it as a <span class="accent">family-aware review aid</span> — not an automatic gate', '自動の関門ではなく、<span class="accent">ファミリーを意識した審査の補助</span>として使う'))}
+      <div class="aid reveal">
+        <div class="aid-node vid"><svg viewBox="0 0 40 30" aria-hidden="true"><rect x="1" y="3" width="30" height="24" rx="4"/><path d="M31 11l8-5v18l-8-5z"/></svg><span>${L('Video', '動画')}</span></div>
+        <span class="aid-arr" aria-hidden="true"></span>
+        <div class="aid-pair">
+          <div class="aid-node det"><b>${L('Detector', '検出器')}</b><small>${L('fake score', '偽物スコア')}</small></div>
+          <div class="aid-node fus"><b>${L('OFIQ + score', 'OFIQ + スコア')}</b><small>${L('fusion model', '融合モデル')}</small></div>
+        </div>
+        <span class="aid-arr" aria-hidden="true"></span>
+        <div class="aid-q"><span>${L('Do they<br>agree?', '判定は<br>一致？')}</span></div>
+        <div class="aid-out">
+          <div class="aid-br agree"><span class="br-k">${L('agree', '一致')}</span><span class="aid-arr short" aria-hidden="true"></span><div class="aid-node auto"><b>${L('Decide as usual', 'そのまま判定')}</b></div></div>
+          <div class="aid-br disagree"><span class="br-k">${L('disagree', '食い違い')}</span><span class="aid-arr short hot" aria-hidden="true"></span><div class="aid-node human"><svg viewBox="-20 -20 40 40" aria-hidden="true">${miniFace(0, -3, 0.95)}</svg><div><b>${L('Human review', '人が審査')}</b><small>${L('with the family-level OFIQ evidence', 'ファミリー別の OFIQ の根拠を見て判断')}</small></div></div></div>
+        </div>
       </div>
-      <div class="limits reveal">
-        <h3>${L('Limitations', '限界')}</h3>
-        <ul>${L(
-          ['One dataset and domain (talking-head, webcam-like)', 'Small, weakly labeled in-the-wild set', 'Demographic effects of lower specificity not assessed', 'No identity signals — identity swap out of scope', 'Fusion still consumes detector scores'],
-          ['データセットとドメインが1つだけ（話者動画、Webカメラ風）', '実環境のデータは少なく、ラベルも弱い', '特異度低下の属性別の影響は未評価', '人物の同一性の信号はなし — 人物の入れ替えは対象外', '融合は依然として検出器のスコアを使う']).map((t) => `<li>${t}</li>`).join('')}</ul>
-      </div>`,
+      <div class="caveat-row">
+        <div class="caveat reveal"><span class="cv-ic" aria-hidden="true">⇄</span><div><h3>${L('Recovery has a cost', '回復には代償がある')}</h3><p>${L('Recall ↑ but specificity 84.1% → 81.8% — pick a <b>cost-aware threshold</b> for deployment', '再現率 ↑ の一方、特異度は 84.1% → 81.8%。運用では<b>コストに応じて閾値</b>を選ぶ')}</p></div></div>
+        <div class="caveat reveal"><span class="cv-ic" aria-hidden="true">≋</span><div><h3>${L('The cue may not last', '手がかりは今だけかもしれない')}</h3><p>${L('Too-regular motion is a weakness of <b>today\'s</b> generators; injected jitter could defeat it', '規則的すぎる動きは<b>今の</b>生成手法の弱点。揺れを加えれば回避されうる')}</p></div></div>
+      </div>
+      <p class="limit-line reveal"><b>${L('Limitations', '限界')}</b>${L(
+        ['one dataset (talking-head)', 'small, weakly labeled in-the-wild set', 'demographic effects not assessed', 'no identity signals', 'still uses detector scores'],
+        ['データセットは1つ（話者動画）', '実環境データは少数・弱ラベル', '属性別の影響は未評価', '同一性は対象外', '検出器のスコアに依存']).map((t) => `<span>${t}</span>`).join('')}</p>`,
     notes: {
       en: [
-        'Three points for practice. First, the gain is an operating-point shift: more recall, less specificity. Our Youden thresholds weight both errors equally, which is fair for comparison but not a deployment policy.',
-        'Second, the avatar cue — unnatural stability — is a weakness of today\'s generators, not a permanent property. Injected jitter could defeat it.',
-        'So we see this as an assistive review tool: when the detector and the fusion model disagree, send the case to a human.',
+        'How should this be used? Not as an automatic gate. Run the detector and the fusion model side by side. When they agree, decide as usual; when they disagree, send the case to a human reviewer, who can look at the family-level OFIQ evidence.',
+        'Two cautions. First, recovery has a cost: recall goes up, specificity drops from 84.1 to 81.8 percent. Our Youden thresholds weight both errors equally — fair for comparison, but deployment needs a cost-aware threshold.',
+        'Second, the avatar cue — too-regular motion — is a weakness of today\'s generators, not a permanent property. Injected jitter could defeat it.',
         'Limitations: one dataset and domain, a small weakly labeled in-the-wild set, no demographic analysis of the specificity loss, and no identity signals.'
       ],
       ja: [
-        '実務上のポイントは3つです。1つ目に、改善は動作点の移動で、再現率が上がる代わりに特異度が下がります。Youden 閾値は2種類の誤りを同じ重みで扱うので、比較には公平ですが運用ポリシーではありません。',
-        '2つ目に、アバターの手がかりである不自然な安定性は、今の生成手法の弱点であって永続的な性質ではありません。揺れを加えれば回避されえます。',
-        'そのため、これは審査の補助ツールと考えています。検出器と融合モデルの判定が食い違ったら、人に回します。',
+        'どう使うべきか。自動の関門としてではありません。検出器と融合モデルを並べて動かし、判定が一致すればそのまま判定し、食い違ったら人の審査に回します。審査する人は、ファミリー別の OFIQ の根拠を見て判断できます。',
+        '注意点は2つです。1つ目に、回復には代償があり、再現率が上がる一方で特異度は 84.1% から 81.8% に下がります。Youden 閾値は2種類の誤りを同じ重みで扱うので、比較には公平ですが、運用ではコストに応じた閾値が必要です。',
+        '2つ目に、アバターの手がかりである規則的すぎる動きは、今の生成手法の弱点であって永続的な性質ではありません。揺れを加えれば回避されえます。',
         '限界は、データセットとドメインが1つであること、実環境のデータが少なくラベルが弱いこと、特異度低下の属性別の分析をしていないこと、そして人物の同一性の信号がないことです。'
       ]
     },
