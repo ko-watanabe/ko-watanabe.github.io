@@ -254,6 +254,27 @@ const chatSVG = () => `<svg class="chat-svg" viewBox="48 0 152 150" aria-hidden=
   <text class="euro" x="170" y="60" style="--t:4">€</text><text class="euro" x="182" y="88" style="--t:5">€</text><text class="euro" x="168" y="114" style="--t:6">€</text>
 </svg>`;
 
+
+const hireSVG = () => `<svg class="hire-svg" viewBox="0 0 220 150" aria-hidden="true">
+  <rect class="cv" x="16" y="10" width="92" height="124" rx="8"/>
+  <rect class="cv-photo" x="26" y="20" width="40" height="46" rx="5"/>
+  ${miniFace(46, 40, 0.62)}
+  <rect class="ai-tag" x="48" y="58" width="24" height="12" rx="3"/><text class="ai-txt" x="52" y="67.5">AI</text>
+  <rect class="cv-line" x="26" y="78" width="70" height="6" rx="3"/><rect class="cv-line" x="26" y="92" width="56" height="6" rx="3"/><rect class="cv-line" x="26" y="106" width="64" height="6" rx="3"/>
+  <g class="laptop"><rect class="lt-screen" x="124" y="46" width="78" height="54" rx="5"/><path class="lt-base" d="M116 104h94l-6 10h-82z"/>
+    <path class="warn" d="M163 58l14 26h-28z"/><text class="warn-x" x="160.5" y="80">!</text></g>
+  <g class="checks"><circle cx="134" cy="22" r="7"/><circle cx="152" cy="22" r="7"/><circle cx="170" cy="22" r="7"/><circle cx="188" cy="22" r="7"/>
+    <path d="M130.5 22l2.5 2.5 4.5-5M148.5 22l2.5 2.5 4.5-5M166.5 22l2.5 2.5 4.5-5M184.5 22l2.5 2.5 4.5-5"/></g>
+</svg>`;
+const courtSVG = () => `<svg class="court-svg" viewBox="0 0 220 150" aria-hidden="true">
+  <rect class="tv" x="14" y="14" width="128" height="88" rx="8"/>
+  ${miniFace(78, 52, 1.05, 'jitter')}
+  <g class="stamp"><rect x="30" y="76" width="96" height="18" rx="3"/><text x="78" y="89" text-anchor="middle">DEEPFAKE</text></g>
+  <rect class="exh" x="14" y="108" width="62" height="16" rx="3"/><text class="exh-t" x="20" y="120">EXHIBIT</text>
+  <rect class="g-base" x="150" y="126" width="60" height="10" rx="3"/>
+  <g class="gavel"><g transform="translate(10 8) rotate(-40 182 104)"><rect class="g-handle" x="178" y="58" width="8" height="58" rx="4"/><rect class="g-head" x="160" y="42" width="44" height="22" rx="6"/><rect class="g-band" x="166" y="42" width="5" height="22"/><rect class="g-band" x="193" y="42" width="5" height="22"/></g></g>
+</svg>`;
+
 /* ── Research-question bridges (answer → next question) ─────────────── */
 const rqList = () => [
   { k: 'RQ1', name: L('Diagnosis', '診断') },
@@ -357,7 +378,7 @@ export const slides = [
     className: 'cover',
     html: () => `
       <a class="cover-qr reveal" href="https://ko-watanabe.github.io/slides/2026.12.10_wifs_2026/index.html" target="_blank" rel="noopener noreferrer">
-        <img src="${asset('qr-slides.svg')}" alt="${L('QR code: open these slides', 'QR コード：このスライドを開く')}" width="132" height="132">
+        <img src="${asset('qr-slides.svg')}" alt="${L('QR code: open these slides', 'QR コード：このスライドを開く')}" width="200" height="200">
         <span class="qr-k">${L('Slides', 'スライド')}</span>
         <span class="qr-url">ko-watanabe.github.io/slides</span>
       </a>
@@ -368,7 +389,7 @@ export const slides = [
       </div>
       <span class="rule wide reveal" aria-hidden="true"></span>
       <h1 class="reveal">${L(`<span class="accent">Face-Quality Evidence</span> for Diagnosing and Recovering Black-Box Deepfake Detector Failures`,
-                              `<span class="accent">顔画像品質エビデンス</span>による<br>ブラックボックス型ディープフェイク検出器の<br>失敗の診断と回復`)}</h1>
+                              `<span class="accent">顔画像品質エビデンス</span>による<br>ブラックボックス型ディープフェイク<br>検出器の失敗の診断と回復`)}</h1>
       ${L('', `<p class="cover-orig reveal">${titleEn}</p>`)}
       <p class="cover-authors reveal">${authors.map((a) => `<span class="${a.presenter ? 'presenter' : ''}">${authorName(a)}<sup>${a.aff.join(',')}</sup></span>`).join(L(', ', '、'))}</p>
       <ol class="cover-affils reveal">${affiliations().map((a, i) => `<li><sup>${i + 1}</sup> ${a}</li>`).join('')}</ol>
@@ -394,58 +415,78 @@ export const slides = [
   {
     title: ['Real cases: why explainability matters', '実際の事件：なぜ説明性が重要か'],
     section: 0,
-    minutes: 0.75,
+    minutes: 1,
     html: () => `
       ${head(L('Motivation', '背景'), L('Deepfakes cost real money — a bare score cannot say <span class="accent">why</span>', 'ディープフェイクの実害 — スコアだけでは<span class="accent">理由</span>が分からない'))}
-      <div class="cases">
+      <div class="cases four">
         <article class="case reveal">
           <div class="case-art">${callSVG()}</div>
           <div class="case-text">
-            <p class="case-when">${L('Jan 2024 · Hong Kong', '2024年1月 · 香港')}</p>
+            <p class="case-when"><span class="case-tag">${L('Video meeting', 'ビデオ会議')}</span>${L('Jan 2024 · Hong Kong', '2024年1月 · 香港')}</p>
             <h3><span class="case-amt">${L('US$25.6M', '約 US$2,560万')}</span>${L(' wired after one video call', 'を1回のビデオ会議の後に送金')}</h3>
-            <p>${L('An Arup finance employee joined a video conference in which the CFO and every colleague on screen were deepfakes. He made 15 transfers (HK$200M) to five accounts — the fraud surfaced only when he checked with head office.',
-                   'Arup の経理担当者が参加したビデオ会議では、CFO も画面上の同僚も全員がディープフェイクだった。15回にわたり計 HK$2億を5口座に送金し、本社に確認して初めて発覚した。')}</p>
-            <p class="case-src">${L('Hong Kong Police (Feb 2024); confirmed by Arup (May 2024) · SCMP, CNN', '香港警察（2024年2月）、Arup が被害を確認（2024年5月）· SCMP、CNN')}</p>
+            <p>${L('The CFO and every colleague on an Arup video call were deepfakes; an employee made 15 transfers (HK$200M) before checking with head office.',
+                   'Arup のビデオ会議で、CFO も同僚も全員がディープフェイクだった。社員は本社に確認するまでに 15回、計 HK$2億を送金した。')}</p>
+            <p class="case-src">${L('Hong Kong Police (Feb 2024); confirmed by Arup (May 2024) · SCMP, CNN', '香港警察（2024年2月）、Arup が確認（2024年5月）· SCMP、CNN')}</p>
           </div>
         </article>
         <article class="case reveal">
           <div class="case-art">${chatSVG()}</div>
           <div class="case-text">
-            <p class="case-when">${L('Jan 2025 · France', '2025年1月 · フランス')}</p>
+            <p class="case-when"><span class="case-tag">${L('Online identity', 'なりすまし')}</span>${L('Jan 2025 · France', '2025年1月 · フランス')}</p>
             <h3><span class="case-amt">€830,000</span>${L(' lost over about 18 months', 'を約1年半でだまし取られる')}</h3>
-            <p>${L('Scammers posing as Brad Pitt sent a 53-year-old woman AI-generated photos and video — including the actor “in a hospital bed” needing money for treatment.',
-                   'ブラッド・ピットを装った詐欺グループが、53歳の女性に AI 生成の写真や動画を送り続けた。「入院中で治療費が必要」な姿の画像も含まれていた。')}</p>
+            <p>${L('Scammers posing as Brad Pitt used AI-generated photos and video — the actor “in a hospital bed” — to deceive a 53-year-old woman.',
+                   'ブラッド・ピットを装った詐欺グループが、「入院中」の姿を含む AI 生成の写真や動画で53歳の女性をだました。')}</p>
             <p class="case-src">${L('TF1 “Sept à Huit” (Jan 2025) · Euronews, Fortune', 'TF1「Sept à Huit」（2025年1月）· Euronews、Fortune')}</p>
           </div>
         </article>
-      </div>
-      <div class="stakes reveal">
-        <span class="stakes-k">${L('Where a wrong verdict costs', '誤った判定が損害につながる場面')}</span>
-        <span class="stake">${L('Remote onboarding & account access', 'リモートでの本人確認・アカウント認証')}</span>
-        <span class="stake">${L('Remote hiring & video meetings', 'リモート採用・ビデオ会議')}</span>
-        <span class="stake">${L('Contested video, in public and in court', '公の場や法廷で真偽が争われる動画')}</span>
+        <article class="case reveal">
+          <div class="case-art">${hireSVG()}</div>
+          <div class="case-text">
+            <p class="case-when"><span class="case-tag">${L('Remote hiring', 'リモート採用')}</span>${L('Jul 2024 · USA', '2024年7月 · 米国')}</p>
+            <h3>${L('A fake engineer passed <span class="case-amt">four video interviews</span>', '偽の技術者が<span class="case-amt">4回のビデオ面接</span>を通過')}</h3>
+            <p>${L('KnowBe4 hired a North Korean operative using a stolen US identity and an AI-enhanced photo; it surfaced only when his new laptop began loading malware.',
+                   'KnowBe4 が、盗んだ米国人の身元と AI で加工した写真を使う北朝鮮の工作員を採用。支給 PC でマルウェアを動かし始めて初めて発覚した。')}</p>
+            <p class="case-src">${L('KnowBe4 incident report (23 Jul 2024) · Axios · FBI IC3 warning on deepfake job interviews (Jun 2022)', 'KnowBe4 のインシデント報告（2024年7月23日）· Axios · FBI IC3 の注意喚起（2022年6月）')}</p>
+          </div>
+        </article>
+        <article class="case reveal">
+          <div class="case-art">${courtSVG()}</div>
+          <div class="case-text">
+            <p class="case-when"><span class="case-tag">${L('Contested video', '争われる動画')}</span>${L('In public and in court', '公の場と法廷')}</p>
+            <ul class="case-list">
+              <li><b>${L('Mar 2022 · Ukraine', '2022年3月 · ウクライナ')}</b>${L('A deepfake of President Zelensky telling troops to lay down arms appeared on a hacked TV news site; he publicly denied it.', 'ゼレンスキー大統領が兵士に投降を呼びかける偽動画が、ハッキングされたテレビ局のサイトに掲載。本人が否定した。')}</li>
+              <li><b>${L('Sep 2025 · California', '2025年9月 · カリフォルニア')}</b>${L('A judge threw out a lawsuit over deepfake video testimony — a fuzzy face that twitched and repeated its expressions.', '裁判官が、証言動画をディープフェイクと認定して訴えを却下。顔はぼやけ、ぴくっと動いては同じ表情を繰り返していた。')}</li>
+            </ul>
+            <p class="case-src">${L('NPR, Euronews (Mar 2022) · Mendones v. Cushman &amp; Wakefield (Cal. Super. Ct., 9 Sep 2025); NBC News', 'NPR、Euronews（2022年3月）· Mendones v. Cushman &amp; Wakefield（カリフォルニア州上位裁判所、2025年9月9日）、NBC News')}</p>
+          </div>
+        </article>
       </div>
       ${takeaway(L('When a verdict moves money or trust, a reviewer must be able to ask <b>why</b> a video was flagged — a bare fake score answers nothing.', '判定がお金や信頼を左右する場面では、<b>なぜ</b>その動画が疑わしいのかを確かめられる必要がある — 偽物スコアだけでは何も答えられない。'))}`,
     notes: {
       en: [
-        'Why does this matter? Two real cases. In January 2024, a finance employee at Arup in Hong Kong joined a video call in which the CFO and every colleague on screen were deepfakes. He wired 25.6 million US dollars.',
-        'In France, scammers posing as Brad Pitt used AI-generated photos and video to take 830,000 euros from a woman over about a year and a half.',
-        'Onboarding, remote hiring, contested evidence: wherever a verdict moves money or trust, someone has to be able to ask why a video was flagged. A bare score cannot answer that.'
+        'Why does this matter? Four real cases. In Hong Kong, everyone on an Arup video call except one employee was a deepfake — 25.6 million US dollars were wired. In France, scammers posing as Brad Pitt took 830,000 euros with AI-generated photos and video.',
+        'In remote hiring, KnowBe4 hired a North Korean operative who had passed four video interviews with a stolen identity and an AI-enhanced photo.',
+        'And video itself is contested: a fake Zelensky surrender video in 2022, and in 2025 a California judge threw out a case over deepfake video testimony — a face that twitched and repeated its expressions.',
+        'Wherever a verdict moves money or trust, someone has to be able to ask why a video was flagged. A bare score cannot answer that.'
       ],
       ja: [
-        'なぜこれが重要なのか。実際の事件を2つ紹介します。2024年1月、香港の Arup の経理担当者が、CFO も同僚も全員ディープフェイクだったビデオ会議に参加し、2,560万米ドルを送金しました。',
-        'フランスでは、ブラッド・ピットを装った詐欺グループが AI 生成の写真や動画を使い、約1年半で女性から 83万ユーロをだまし取りました。',
-        '本人確認、リモート採用、争いのある証拠動画など、判定がお金や信頼を左右する場面では、なぜその動画が疑わしいのかを確かめられる必要があります。スコアだけではそれに答えられません。'
+        'なぜこれが重要なのか。実際の事件を4つ紹介します。香港では、Arup のビデオ会議で社員1人以外の全員がディープフェイクで、2,560万米ドルが送金されました。フランスでは、ブラッド・ピットを装った詐欺グループが AI 生成の写真や動画で 83万ユーロをだまし取りました。',
+        'リモート採用では、KnowBe4 が、盗んだ身元と AI で加工した写真で4回のビデオ面接を通過した北朝鮮の工作員を採用してしまいました。',
+        'そして動画そのものの真偽も争われます。2022年のゼレンスキー大統領の偽の投降動画、そして2025年にはカリフォルニアの裁判官が、証言動画をディープフェイクと認定して訴えを却下しました。その顔はぴくっと動いては同じ表情を繰り返していました。',
+        '判定がお金や信頼を左右する場面では、なぜその動画が疑わしいのかを確かめられる必要があります。スコアだけではそれに答えられません。'
       ]
     },
     sources: [
       paper('SCMP (17 May 2024): Arup confirmed as victim of HK$200 million deepfake scam — scmp.com/news/hong-kong/law-and-crime/article/3263151', 'SCMP（2024年5月17日）：Arup が HK$2億のディープフェイク詐欺の被害を確認 — scmp.com/news/hong-kong/law-and-crime/article/3263151'),
-      paper('CNN (Feb 2024) via AI Incident Database #634 — incidentdatabase.ai/reports/3622', 'CNN（2024年2月）、AI Incident Database #634 経由 — incidentdatabase.ai/reports/3622'),
       paper('Euronews (15 Jan 2025): French woman duped by AI Brad Pitt — euronews.com/2025/01/15/viral-scam-french-woman-duped-by-ai-brad-pitt-love-scheme-faces-cyberbullying', 'Euronews（2025年1月15日）：AI のブラッド・ピットにだまされたフランス人女性 — euronews.com/2025/01/15/viral-scam-french-woman-duped-by-ai-brad-pitt-love-scheme-faces-cyberbullying'),
-      paper('Fortune (16 Jan 2025) — fortune.com/2025/01/16/brad-pitt-ai-scam-fake-relationship-french-woman', 'Fortune（2025年1月16日）— fortune.com/2025/01/16/brad-pitt-ai-scam-fake-relationship-french-woman'),
-      paper('Note: not from the WIFS paper — added as motivation.', '注：WIFS 論文の内容ではなく、動機づけとして追加したもの。')
+      paper('KnowBe4 (23 Jul 2024): How a North Korean fake IT worker tried to infiltrate us — blog.knowbe4.com/how-a-north-korean-fake-it-worker-tried-to-infiltrate-us; Axios (26 Jul 2024)', 'KnowBe4（2024年7月23日）：北朝鮮の偽 IT 技術者による侵入の試み — blog.knowbe4.com/how-a-north-korean-fake-it-worker-tried-to-infiltrate-us、Axios（2024年7月26日）'),
+      paper('FBI IC3 PSA (28 Jun 2022): Deepfakes and stolen PII used to apply for remote work positions — ic3.gov/psa/2022/psa220628', 'FBI IC3 注意喚起（2022年6月28日）：ディープフェイクと盗んだ個人情報によるリモート職への応募 — ic3.gov/psa/2022/psa220628'),
+      paper('NPR (16 Mar 2022): Deepfake video of Zelenskyy — npr.org/2022/03/16/1087062648', 'NPR（2022年3月16日）：ゼレンスキー大統領のディープフェイク動画 — npr.org/2022/03/16/1087062648'),
+      paper('Mendones v. Cushman & Wakefield, Inc. (Cal. Super. Ct. Alameda County, 9 Sep 2025; reconsideration denied 6 Nov 2025) — reason.com/volokh/2025/09/25/…; NBC News', 'Mendones v. Cushman & Wakefield, Inc.（カリフォルニア州アラメダ郡上位裁判所、2025年9月9日。11月6日に再考請求を却下）— reason.com/volokh/2025/09/25/…、NBC News'),
+      paper('Note: not from the WIFS paper — added as motivation. No photos of real people are used; illustrations are original.', '注：WIFS 論文の内容ではなく、動機づけとして追加したもの。実在の人物の写真は使っておらず、図はオリジナル。')
     ]
   },
+
   // 3 ─────────────────────────────────────────────
   {
     title: ['Black-box detectors in identity pipelines', '本人確認で使われるブラックボックス検出器'],

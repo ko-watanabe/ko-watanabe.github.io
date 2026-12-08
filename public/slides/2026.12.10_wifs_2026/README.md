@@ -35,7 +35,7 @@ The talk is organized around three research questions with short **bridge slides
 9 family-aware audit ("strong on lip-sync, blind on avatars") · 10 bridge → RQ1 · 11 RQ1 fingerprints · 12 bridge → RQ2 · 13 RQ2 "the missed fakes come back" · 14 Xception / MNW ·
 15 bridge → RQ3 · 16 RQ3 "transfers within a family, reverses on an unseen family" · 17 discussion · 18 conclusion + what still needs to be done · 19 authors.
 
-Only content from the WIFS paper is used, **except slide 2** (added on request): two real fraud cases, checked against news reports —
+Only content from the WIFS paper is used, **except slide 2** (added on request): four real cases, checked against news reports — Arup video call (Hong Kong, 2024), the fake-Brad-Pitt scam (France, 2025), KnowBe4's North Korean fake IT hire (USA, Jul 2024; plus FBI IC3 warning, Jun 2022), and contested video: the fake Zelensky surrender video (Mar 2022) and Mendones v. Cushman & Wakefield (Cal. Super. Ct., 9 Sep 2025; deepfake video testimony, case dismissed). Earlier details —
 Arup, Hong Kong (Jan 2024 call; HK$200M ≈ US$25.6M in 15 transfers to five accounts; reported by Hong Kong Police Feb 2024, confirmed by Arup May 2024; SCMP, CNN) and
 the fake-Brad-Pitt romance scam, France (€830,000 over ~18 months with AI-generated photos/video; TF1 “Sept à Huit”, Jan 2025; Euronews, Fortune). Sources are listed in the slide's notes.
 Illustrations there are original drawings (no photos of real people).

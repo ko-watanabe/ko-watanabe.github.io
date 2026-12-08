@@ -880,3 +880,53 @@ html[lang="ja"] .fam-head { letter-spacing: .04em; }
 .cover-qr .qr-url { font-family: var(--mono); font-size: 11px; color: var(--muted); }
 .cover h1 { max-width: 1180px; }
 .cover-head { padding-right: 200px; }
+
+/* larger cover QR */
+.cover-qr { top: 44px; right: 88px; padding: 14px 14px 12px; gap: 6px; }
+.cover-qr img { width: 200px; height: 200px; }
+.cover-qr .qr-k { font-size: 15px; }
+.cover-qr .qr-url { font-size: 13px; }
+.cover h1 { max-width: 1120px; }
+.cover-head { padding-right: 270px; }
+
+/* slide 2: four cases in a 2 × 2 grid */
+.cases.four { grid-template-columns: 1fr 1fr; gap: 16px; }
+.cases.four .case { grid-template-columns: 150px 1fr; gap: 18px; padding: 14px 20px; }
+.cases.four .case-art svg { width: 150px; }
+.cases.four .case h3 { font-size: 21px; margin-top: 4px; }
+.cases.four .case-text > p:not(.case-when):not(.case-src) { margin-top: 6px; font-size: 16px; line-height: 1.42; }
+.cases.four .case-src { margin-top: 6px; font-size: 12px; }
+.case-when { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px !important; }
+.case-tag { padding: 2px 10px; border-radius: 999px; background: var(--accent); color: #fff; letter-spacing: .04em; font-size: 12px; }
+.case-list { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.case-list li { font-size: 15px; line-height: 1.4; color: var(--ink-2); }
+.case-list b { display: block; font-size: 13px; color: var(--accent); letter-spacing: .03em; }
+/* hiring illustration */
+.hire-svg .cv { fill: #fff; stroke: #c6cbd3; stroke-width: 2; }
+.hire-svg .cv-photo { fill: #eef2f7; }
+.hire-svg .cv-line { fill: #e3e7ec; }
+.hire-svg .lt-screen { fill: #2d3036; } .hire-svg .lt-base { fill: #8d99ae; }
+.hire-svg .warn { fill: var(--accent); } .hire-svg .warn-x { font-family: var(--font); font-weight: 800; font-size: 16px; fill: #fff; }
+.hire-svg .checks circle { fill: #e8f4ec; stroke: #6fbf8f; stroke-width: 1.5; }
+.hire-svg .checks path { fill: none; stroke: #2f7d4f; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.slide.active .hire-svg .checks circle, .slide.active .hire-svg .checks path { animation: fadeIn .4s ease both; }
+.slide.active .hire-svg .checks circle:nth-child(1), .slide.active .hire-svg .checks path { animation-delay: 1s; }
+.slide.active .hire-svg .checks circle:nth-child(2) { animation-delay: 1.3s; } .slide.active .hire-svg .checks circle:nth-child(3) { animation-delay: 1.6s; } .slide.active .hire-svg .checks circle:nth-child(4) { animation-delay: 1.9s; }
+.slide.active .hire-svg .warn, .slide.active .hire-svg .warn-x { animation: warnBlink 1.6s ease-in-out infinite 2.6s; }
+@keyframes warnBlink { 50% { opacity: .25; } }
+/* court illustration */
+.court-svg .tv { fill: #2d3036; }
+.court-svg .stamp rect { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.court-svg .stamp text { font-family: var(--mono); font-size: 13px; font-weight: 500; fill: var(--accent); letter-spacing: .08em; }
+.court-svg .stamp { transform-box: fill-box; transform-origin: center; }
+.slide.active .court-svg .stamp { animation: stampIn .45s cubic-bezier(.3, 1.6, .5, 1) both 1.6s; }
+@keyframes stampIn { from { opacity: 0; transform: scale(1.6) rotate(-8deg); } to { transform: rotate(-6deg); } }
+.court-svg .stamp { transform: rotate(-6deg); }
+.court-svg .exh { fill: #fdebd3; } .court-svg .exh-t { font-family: var(--mono); font-size: 10px; fill: var(--avatar-ink); }
+.court-svg .g-head, .court-svg .g-handle { fill: #8a5a3c; } .court-svg .g-base { fill: #6b4630; }
+.court-svg .gavel { transform-box: view-box; transform-origin: 182px 112px; }
+.court-svg .g-band { fill: #6b4630; }
+.slide.active .court-svg .gavel { animation: gavel 2.8s ease-in-out infinite 2.2s; }
+@keyframes gavel { 0%, 70%, 100% { transform: rotate(0); } 80% { transform: rotate(-16deg); } 88% { transform: rotate(4deg); } }
+.slide.active .mface.jitter { animation: jitter 1.6s steps(1) infinite 1s; }
+@keyframes jitter { 0%, 100% { transform: translate(78px, 52px) scale(1.05); } 30% { transform: translate(79.5px, 51px) scale(1.05); } 60% { transform: translate(78px, 52px) scale(1.05); } 80% { transform: translate(76.8px, 52.6px) scale(1.05); } }
