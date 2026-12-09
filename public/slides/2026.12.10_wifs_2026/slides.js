@@ -584,8 +584,7 @@ export const slides = [
           </figure>
           <div class="sv-foot"><a class="sv-link" href="https://www.synthetiq.org/v4.0.0/" target="_blank" rel="noopener"><span aria-hidden="true">↗</span>synthetiq.org/v4.0.0</a><p class="sv-note">${L('Example from the API User Guide · the paper uses v2, which returns per-frame fake scores and frame indices', 'API ユーザーガイドの例 · 本研究で使う v2 はフレームごとの偽物スコアとフレーム番号を返す')}</p></div>
         </div>
-      </div>
-      ${takeaway(L('Accurate and practical — but to the operator it returns <b>a score, not a reason</b>.', '高精度で実用的 — しかし運用者に返るのは<b>理由ではなくスコア</b>。'))}`,
+      </div>`,
     notes: {
       en: [
         'There is already a practical answer, from our co-authors at NII: SYNTHETIQ VISION. The team proposed AI-based automatic detection of fake face videos in 2018, released SYNTHETIQ in 2021, and in 2023 CyberAgent adopted it for celebrity deepfake detection — the first practical deployment in Japan.',
@@ -890,17 +889,17 @@ export const slides = [
 
   // 11 ────────────────────────────────────────────
   {
-    title: ['RQ1 · Can quality explain the failure?', 'RQ1 · 品質で失敗を説明できるか'],
+    title: ['RQ1 · Can face quality explain why?', 'RQ1 · 顔画像品質で理由を説明できるか'],
     section: 2,
     minutes: 0.25,
     className: 'bridge',
     html: () => bridge(
       L('A pooled AUC of 0.829 hides an <b>avatar blind spot</b>: avatar recall is only 44.7%.', '全体の AUC 0.829 の陰に<b>アバターの死角</b>がある：アバターの再現率はわずか 44.7%。'),
       0,
-      L('Can face-quality measurements explain <span class="accent">why</span> the detector catches lip-sync but misses avatars?', '顔画像品質の計測値で、検出器がリップシンクは捉えるのにアバターを見逃す<span class="accent">理由</span>を説明できるか？')),
+      L('Can face-quality measurements explain <span class="accent">why</span> the detector catches — or misses — deepfakes?', '顔画像品質の計測値で、検出器がディープフェイクを捉える・見逃す<span class="accent">理由</span>を説明できるか？')),
     notes: {
-      en: ['So, the first question: can face-quality measurements explain why the detector catches lip-sync but misses avatars?'],
-      ja: ['そこで最初の問いです。顔画像品質の計測値で、検出器がリップシンクは捉えるのにアバターを見逃す理由を説明できるでしょうか。']
+      en: ['So, the first question: can face-quality measurements explain why the detector catches — or misses — deepfakes? Here: why it catches lip-sync but misses avatars.'],
+      ja: ['そこで最初の問いです。顔画像品質の計測値で、検出器がディープフェイクを捉える・見逃す理由を説明できるでしょうか。ここでは、なぜリップシンクは捉えてアバターは見逃すのか、です。']
     },
     sources: [paper('Paper §I (C2), §IV-A', '論文 §I（C2）、§IV-A')]
   },
@@ -943,17 +942,17 @@ export const slides = [
 
   // 13 ────────────────────────────────────────────
   {
-    title: ['RQ2 · Can quality recover the missed fakes?', 'RQ2 · 品質で見逃しを回復できるか'],
+    title: ['RQ2 · Can the evidence improve the detector?', 'RQ2 · 根拠で検出器を改善できるか'],
     section: 2,
     minutes: 0.25,
     className: 'bridge',
     html: () => bridge(
       L('Each family leaves its own quality fingerprint; missed avatars look <b>clean</b> and move <b>too regularly</b>.', 'ファミリーごとに固有の品質の痕跡があり、見逃されたアバターは<b>きれいすぎ</b>、動きが<b>規則的すぎる</b>。'),
       1,
-      L('Fused with the detector\'s score, can this evidence <span class="accent">recover the missed fakes</span> — without retraining?', 'この根拠を検出器のスコアと融合すれば、再学習なしで<span class="accent">見逃しを回復</span>できるか？')),
+      L('Can this evidence <span class="accent">improve</span> a black-box detector without retraining it?', 'この根拠で、ブラックボックスの検出器を再学習なしで<span class="accent">改善</span>できるか？')),
     notes: {
-      en: ['Second question: if we fuse this evidence with the detector\'s score, can we recover the missed fakes — without retraining?'],
-      ja: ['2つ目の問いです。この根拠を検出器のスコアと融合すれば、再学習なしで見逃しを回復できるでしょうか。']
+      en: ['Second question: can this evidence improve a black-box detector without retraining it? Concretely: fused with the detector\'s score, does it recover the missed fakes?'],
+      ja: ['2つ目の問いです。この根拠で、ブラックボックスの検出器を再学習なしで改善できるでしょうか。具体的には、検出器のスコアと融合して見逃しを回復できるか、です。']
     },
     sources: [paper('Paper §I (C3), §IV-A', '論文 §I（C3）、§IV-A')]
   },
@@ -1060,17 +1059,17 @@ export const slides = [
 
   // 16 ────────────────────────────────────────────
   {
-    title: ['RQ3 · What about unseen generators?', 'RQ3 · 未知の生成手法ではどうか'],
+    title: ['RQ3 · Does it generalize?', 'RQ3 · 汎化するか'],
     section: 2,
     minutes: 0.25,
     className: 'bridge',
     html: () => bridge(
       L('Fusion recovers the blind spot: avatar recall 44.7% → 72.9%, AUC 0.829 → 0.896. But <b>every generator was seen in training</b>.', '融合で死角は回復した：アバターの再現率 44.7% → 72.9%、AUC 0.829 → 0.896。ただし<b>どの生成手法も学習で見ている</b>。'),
       2,
-      L('What happens with generators the models have <span class="accent">never seen</span>?', '学習で<span class="accent">見ていない</span>生成手法ではどうなるか？')),
+      L('Does the improvement <span class="accent">generalize</span> to unseen generators?', 'その改善は、未知の生成手法にも<span class="accent">汎化</span>するか？')),
     notes: {
-      en: ['But every generator was seen during training. Third question: what happens with generators the models have never seen?'],
-      ja: ['ただし、どの生成手法も学習で見ています。3つ目の問いです。モデルが見たことのない生成手法ではどうなるでしょうか。']
+      en: ['But every generator was seen during training. Third question: does the improvement generalize to generators the models have never seen?'],
+      ja: ['ただし、どの生成手法も学習で見ています。3つ目の問いです。その改善は、モデルが見たことのない生成手法にも汎化するでしょうか。']
     },
     sources: [paper('Paper §IV-B', '論文 §IV-B')]
   },
