@@ -675,36 +675,11 @@ export const slides = [
 
   // 6 ─────────────────────────────────────────────
   {
-    title: ['Research questions', '研究課題'],
-    section: 0,
-    minutes: 0.5,
-    html: () => `
-      ${head(L('Motivation · Research questions', '背景 · 研究課題'), L('Three questions about a <span class="accent">black-box detector</span>', '<span class="accent">ブラックボックスの検出器</span>に対する3つの問い'))}
-      <div class="rq-page">
-          <ol class="contrib rq">
-            <li class="reveal"><span class="c">RQ1</span><div><p>${L('Can face-quality measurements explain <b>why</b> the detector catches — or misses — deepfakes?', '顔画像品質の計測値で、検出器がディープフェイクを捉える・見逃す<b>理由</b>を説明できるか？')}</p></div></li>
-            <li class="reveal"><span class="c">RQ2</span><div><p>${L('Can this evidence <b>improve</b> a black-box detector without retraining it?', 'この根拠で、ブラックボックスの検出器を再学習なしで<b>改善</b>できるか？')}</p></div></li>
-            <li class="reveal"><span class="c">RQ3</span><div><p>${L('Does the improvement <b>generalize</b> to unseen generators?', 'その改善は、未知の生成手法にも<b>汎化</b>するか？')}</p></div></li>
-          </ol>
-      </div>`,
-    notes: {
-      en: [
-        'We ask three questions about the black-box detector. Can face quality explain why it catches or misses deepfakes? Can this evidence improve it without retraining? And does that improvement generalize to unseen generators?'
-      ],
-      ja: [
-        'ブラックボックスの検出器について、3つの問いを立てます。顔画像品質で、ディープフェイクを捉える・見逃す理由を説明できるか。その根拠で、再学習なしに検出器を改善できるか。そしてその改善は、未知の生成手法にも汎化するか。'
-      ]
-    },
-    sources: [paper('Paper §I Introduction (research questions, contributions C1–C3)', '論文 §I はじめに（研究課題、貢献 C1–C3）')]
-  },
-
-  // 7 ─────────────────────────────────────────────
-  {
     title: ['OFIQ — standardized face-quality evidence', 'OFIQ — 標準化された顔画像品質の根拠'],
-    section: 1,
+    section: 0,
     minutes: 0.75,
     html: () => `
-      ${head(L('Method · Evidence', '手法 · 根拠'), L('OFIQ: the ISO/IEC 29794-5 reference implementation', 'OFIQ：ISO/IEC 29794-5 の参照実装'))}
+      ${head(L('Motivation · Evidence', '背景 · 根拠'), L('OFIQ: the ISO/IEC 29794-5 reference implementation', 'OFIQ：ISO/IEC 29794-5 の参照実装'))}
       <div class="ofiq">
         <div class="scan-card reveal">
           ${scanSVG()}
@@ -757,6 +732,31 @@ export const slides = [
       paper('eu-LISA OFIQ FAQ (use case 1: reference samples for ID documents) — eulisa.europa.eu/sites/default/files/documents/ofiq-faq.pdf', 'eu-LISA OFIQ FAQ（用途1：身分証の基準画像）— eulisa.europa.eu/sites/default/files/documents/ofiq-faq.pdf'),
       paper('Note: provenance facts are not from the WIFS paper. BSI does not state that OFIQ is deployed in German passport offices or in the EES — the slide only says “designed for” and “follows the requirements”.', '注：OFIQ の来歴は WIFS 論文の内容ではない。BSI は、ドイツの旅券窓口や EES で OFIQ が導入済みとは述べていないため、スライドでは「向けに設計」「要件に準拠」とだけ表現している。')
     ]
+  },
+
+  // 7 ─────────────────────────────────────────────
+  {
+    title: ['Research questions', '研究課題'],
+    section: 0,
+    minutes: 0.5,
+    html: () => `
+      ${head(L('Motivation · Research questions', '背景 · 研究課題'), L('Three questions about a <span class="accent">black-box detector</span>', '<span class="accent">ブラックボックスの検出器</span>に対する3つの問い'))}
+      <div class="rq-page">
+          <ol class="contrib rq">
+            <li class="reveal"><span class="c">RQ1</span><div><p>${L('Can face-quality measurements explain <b>why</b> the detector catches — or misses — deepfakes?', '顔画像品質の計測値で、検出器がディープフェイクを捉える・見逃す<b>理由</b>を説明できるか？')}</p></div></li>
+            <li class="reveal"><span class="c">RQ2</span><div><p>${L('Can this evidence <b>improve</b> a black-box detector without retraining it?', 'この根拠で、ブラックボックスの検出器を再学習なしで<b>改善</b>できるか？')}</p></div></li>
+            <li class="reveal"><span class="c">RQ3</span><div><p>${L('Does the improvement <b>generalize</b> to unseen generators?', 'その改善は、未知の生成手法にも<b>汎化</b>するか？')}</p></div></li>
+          </ol>
+      </div>`,
+    notes: {
+      en: [
+        'We ask three questions about the black-box detector. Can face quality explain why it catches or misses deepfakes? Can this evidence improve it without retraining? And does that improvement generalize to unseen generators?'
+      ],
+      ja: [
+        'ブラックボックスの検出器について、3つの問いを立てます。顔画像品質で、ディープフェイクを捉える・見逃す理由を説明できるか。その根拠で、再学習なしに検出器を改善できるか。そしてその改善は、未知の生成手法にも汎化するか。'
+      ]
+    },
+    sources: [paper('Paper §I Introduction (research questions, contributions C1–C3)', '論文 §I はじめに（研究課題、貢献 C1–C3）')]
   },
 
   // 8 ─────────────────────────────────────────────
@@ -1182,35 +1182,46 @@ export const slides = [
     section: 3,
     minutes: 0.5,
     html: () => `
-      ${head(L('Conclusion', 'まとめ'), L('Standardized face-quality evidence makes black-box failures <span class="accent">visible</span> — and partly fixable', '標準化された顔画像品質の根拠で、ブラックボックスの失敗が<span class="accent">見える</span>ようになり、一部は直せる'))}
-      <ol class="concl">
-        <li class="reveal"><span class="c">1</span><p>${L('The detector\'s failures are structured: an <b>avatar blind spot</b> (recall 44.7%) behind a pooled AUC of 0.829.', '検出器の失敗には構造がある：全体の AUC 0.829 の陰に<b>アバターの死角</b>（再現率 44.7%）。')}</p></li>
-        <li class="reveal"><span class="c">2</span><p>${L('OFIQ shows what the misses look like: <b>clean faces that move unusually regularly</b>.', 'OFIQ で見逃しの姿が分かる：<b>きれいで、不自然なほど規則的に動く顔</b>。')}</p></li>
-        <li class="reveal"><span class="c">3</span><p>${L('Fused with the score, without retraining: avatar recall <b>44.7% → 72.9%</b>, AUC <b>0.829 → 0.896</b>, specificity 84.1% → 81.8%.', '再学習なしでスコアと融合：アバターの再現率 <b>44.7% → 72.9%</b>、AUC <b>0.829 → 0.896</b>、特異度 84.1% → 81.8%。')}</p></li>
-        <li class="reveal limit"><span class="c">4</span><p>${L('Not zero-shot: transfers within seen families, <b>reverses on unseen ones</b>.', 'ゼロショットではない：既知のファミリー内では引き継がれ、<b>未知のファミリーでは逆転</b>する。')}</p></li>
-      </ol>
-      <div class="next-row reveal">
-        <p class="next-k">${L('What still needs to be done', '残された課題')}</p>
-        <div class="next"><span>01</span>${L('Set the operating point from <b>real costs</b> of false accepts and false rejects', '誤受理と誤拒否の<b>実際のコスト</b>から動作点を決める')}</div>
-        <div class="next"><span>02</span>${L('Deploy as <b>assistive review</b>, not an automatic gate', '自動の関門ではなく<b>審査の補助</b>として運用する')}</div>
-        <div class="next"><span>03</span>${L('Validate on more detectors, capture and compression conditions — and the <b>fairness</b> of the trade-off', '検出器や撮影・圧縮条件を広げて検証し、トレードオフの<b>公平性</b>を評価する')}</div>
+      ${head(L('Conclusion', 'まとめ'), L('Face quality <span class="accent">explains</span> black-box failures — and partly fixes them', '顔画像品質でブラックボックスの失敗を<span class="accent">説明</span>し、一部を直せる'))}
+      <div class="findings">
+        <div class="fd reveal"><p class="fd-k">RQ1 · ${L('Explain', '説明')}</p><p class="fd-big">${L('Too clean,<br>too regular', 'きれいすぎ、<br>規則的すぎ')}</p><p class="fd-sub">${L('what the missed avatars look like', '見逃されたアバターの特徴')}</p></div>
+        <div class="fd reveal"><p class="fd-k">RQ2 · ${L('Improve', '改善')}</p><p class="fd-big"><span class="fd-from">44.7%</span> → ${count(72.9, { dec: 1, from: 44.7, suffix: '%', delay: 900 })}</p><p class="fd-sub">${L('avatar recall, without retraining', 'アバターの再現率（再学習なし）')}</p></div>
+        <div class="fd limit reveal"><p class="fd-k">RQ3 · ${L('Generalize', '汎化')}</p><p class="fd-big"><span class="ok">${L('Seen ✓', '既知 ✓')}</span> <span class="ng">${L('Unseen ✕', '未知 ✕')}</span></p><p class="fd-sub">${L('transfers within known families, reverses on new ones', '既知のファミリー内では有効、未知のファミリーでは逆転')}</p></div>
       </div>`,
     notes: {
       en: [
-        'To conclude: the detector\'s failures are structured — an avatar blind spot hidden behind a good pooled AUC. OFIQ shows what the misses look like: clean faces that move unusually regularly.',
-        'Fused with the score, without retraining, avatar recall goes from 45 to 73 percent. But it is not zero-shot: it transfers within seen families and reverses on unseen ones.',
-        'Next: set the operating point from real costs, deploy it as assistive review, and validate it more broadly, including fairness.'
+        'To conclude, in three lines. RQ1: face quality explains the failure — the missed avatars are too clean and move too regularly, hidden behind a pooled AUC of 0.829.',
+        'RQ2: fused with the score, without retraining, avatar recall goes from 44.7 to 72.9 percent, AUC from 0.829 to 0.896, at a small cost in specificity, 84.1 to 81.8 percent.',
+        'RQ3: it is not zero-shot — it transfers within families the models have seen, and reverses on unseen ones.'
       ],
       ja: [
-        'まとめます。検出器の失敗には構造があり、良好な全体の AUC の陰にアバターの死角がありました。OFIQ で見逃しの姿が分かります。きれいで、不自然なほど規則的に動く顔です。',
-        '再学習なしでスコアと融合すると、アバターの再現率は 45% から 73% に上がります。ただしゼロショットではなく、既知のファミリー内では引き継がれ、未知のファミリーでは逆転します。',
-        '今後は、実際のコストから動作点を決め、審査の補助として運用し、公平性を含めてより広く検証することです。'
+        '3行でまとめます。RQ1：顔画像品質で失敗を説明できます。見逃されたアバターは、きれいすぎ、動きが規則的すぎます。これが全体の AUC 0.829 の陰に隠れていました。',
+        'RQ2：再学習なしでスコアと融合すると、アバターの再現率は 44.7% から 72.9%、AUC は 0.829 から 0.896 に上がります。代償として特異度は 84.1% から 81.8% にわずかに下がります。',
+        'RQ3：ゼロショットではありません。モデルが見たファミリー内では有効ですが、未知のファミリーでは逆転します。'
       ]
     },
-    sources: [paper('Paper §V Discussion, §VI Conclusion', '論文 §V 考察、§VI 結論')]
+    sources: [paper('Paper §IV, §VI Conclusion', '論文 §IV、§VI 結論')]
   },
 
   // 20 ────────────────────────────────────────────
+  {
+    title: ['What still needs to be done', '残された課題'],
+    section: 3,
+    minutes: 0.25,
+    html: () => `
+      ${head(L('Future work', '今後の課題'), L('What still needs to be done', '残された課題'))}
+      <div class="next-list">
+        <div class="next reveal"><span>01</span><p>${L('Set the operating point from <b>real costs</b> of false accepts and false rejects', '誤受理と誤拒否の<b>実際のコスト</b>から動作点を決める')}</p></div>
+        <div class="next reveal"><span>02</span><p>${L('Deploy as <b>assistive review</b>, not an automatic gate', '自動の関門ではなく<b>審査の補助</b>として運用する')}</p></div>
+        <div class="next reveal"><span>03</span><p>${L('Validate on more detectors, capture and compression conditions — and the <b>fairness</b> of the trade‑off', '検出器や撮影・圧縮条件を広げて検証し、トレードオフの<b>公平性</b>を評価する')}</p></div>
+      </div>`,
+    notes: {
+      en: ['What still needs to be done: set the operating point from real costs, deploy it as assistive review rather than an automatic gate, and validate it more broadly — more detectors, capture and compression conditions — including fairness.'],
+      ja: ['残された課題です。実際のコストから動作点を決めること、自動の関門ではなく審査の補助として運用すること、そして検出器や撮影・圧縮条件を広げ、公平性も含めてより広く検証することです。']
+    },
+    sources: [paper('Paper §V Discussion, §VI Conclusion', '論文 §V 考察、§VI 結論')]
+  },
+  // 21 ────────────────────────────────────────────
   {
     title: ['Thank you · Authors', 'ありがとうございました · 著者'],
     section: null,
@@ -1250,7 +1261,7 @@ export const slides = [
     sources: [paper('Author list and affiliations', '著者と所属')]
   },
 
-  // 21 ────────────────────────────────────────────
+  // 22 ────────────────────────────────────────────
   {
     title: ['Appendix · Two ways to read the quality evidence', '付録 · 品質の根拠の2つの読み方'],
     section: null,
