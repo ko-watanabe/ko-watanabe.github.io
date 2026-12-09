@@ -401,18 +401,18 @@ const modelViz = () => `
 /* ── Authors (cover + closing slide) ────────────────────────────────── */
 // Photos go in assets/authors/. A missing photo falls back to initials (see deck.js).
 export const authors = [
-  { name: 'Tenzin Tridhe Naga', short: 'TN', aff: [2], org: 'RPTU', photo: 'authors/tenzin.jpg' },
-  { name: 'Andrey Guzhov', short: 'AG', aff: [1], org: 'DFKI', photo: 'authors/guzhov.jpg' },
-  { name: 'Ko Watanabe', nameJa: '渡邉 洸', short: 'KW', aff: [1], org: 'DFKI', photo: 'authors/watanabe.jpg', presenter: true },
-  { name: 'Andreas Dengel', short: 'AD', aff: [1, 2], org: 'DFKI · RPTU', photo: 'authors/dengel.jpg' },
+  { name: 'Tenzin Tridhe Naga', short: 'TN', aff: [1], org: 'RPTU', photo: 'authors/tenzin.jpg' },
+  { name: 'Andrey Guzhov', short: 'AG', aff: [2], org: 'DFKI', photo: 'authors/guzhov.jpg' },
+  { name: 'Ko Watanabe', nameJa: '渡邉 洸', short: 'KW', aff: [2], org: 'DFKI', photo: 'authors/watanabe.jpg', presenter: true },
+  { name: 'Andreas Dengel', short: 'AD', aff: [1, 2], org: 'RPTU · DFKI', photo: 'authors/dengel.jpg' },
   { name: 'Isao Echizen', nameJa: '越前 功', short: 'IE', aff: [3], org: 'NII', photo: 'authors/echizen.jpg' },
   { name: 'Junichi Yamagishi', nameJa: '山岸 順一', short: 'JY', aff: [3], org: 'NII', photo: 'authors/yamagishi.jpg' },
-  { name: 'Christoph Tobias Wirth', short: 'CTW', aff: [1], org: 'DFKI', photo: 'authors/wirth.jpg' }
+  { name: 'Christoph Tobias Wirth', short: 'CTW', aff: [2], org: 'DFKI', photo: 'authors/wirth.jpg' }
 ];
 const authorName = (a) => L(a.name, a.nameJa || a.name);
 const affiliations = () => L(
-  ['German Research Center for Artificial Intelligence (DFKI), Germany', 'RPTU Kaiserslautern-Landau, Germany', 'National Institute of Informatics (NII), Japan'],
-  ['ドイツ人工知能研究センター（DFKI）, ドイツ', 'RPTU カイザースラウテルン＝ランダウ, ドイツ', '国立情報学研究所（NII）, 日本']
+  ['RPTU Kaiserslautern-Landau, Germany', 'German Research Center for Artificial Intelligence (DFKI), Germany', 'National Institute of Informatics (NII), Japan'],
+  ['RPTU カイザースラウテルン＝ランダウ, ドイツ', 'ドイツ人工知能研究センター（DFKI）, ドイツ', '国立情報学研究所（NII）, 日本']
 );
 
 const titleEn = 'Face-Quality Evidence for Diagnosing and Recovering Black-Box Deepfake Detector Failures';
@@ -872,8 +872,7 @@ export const slides = [
           ${barChart({ groups: generators, bands: familyBands(), w: 1060, h: 450, series: [{ label: 'SV v2', cls: 'sv', values: recall.sv }] })}
           <p class="chart-cap">${L('Per-generator recall of SV v2 at its calibrated threshold (τ = 0.130)', '生成手法ごとの SV v2 の再現率（決定済みの閾値 τ = 0.130）')}</p>
         </div>
-      </div>
-      ${takeawayAt(1, L('A pooled AUC averages away a blind spot that is not evenly distributed — report detectors per generator family.', '全体の AUC は、偏って存在する死角を平均で消してしまう — 検出器は生成手法ファミリーごとに評価・報告すべき。'))}`,
+      </div>`,
     notes: {
       en: [
         'First result. The commercial detector reaches a pooled ROC AUC of 0.83 — it looks reasonable. But broken down by generator: lip-sync is caught almost perfectly, face-swap at 0.78, and the three avatar generators only at 0.45, 0.40 and 0.49.',
@@ -979,8 +978,7 @@ export const slides = [
             { label: 'LightGBM', cls: 'lgbm', values: recall.lgbm },
             { label: 'GRU', cls: 'gru', values: recall.gru }] })}
         </div>
-      </div>
-      ${takeawayAt(1, L('The diagnosis pointed at avatars — and that is where the gain appeared. Lip-sync and face-swap move by at most one point.', '診断が指したアバターに、改善が現れた。リップシンクとフェイススワップの変化は最大 1 ポイント。'))}`,
+      </div>`,
     notes: {
       en: [
         'The answer to the second question is yes. Adding OFIQ to the detector score, LightGBM raises ROC AUC from 0.83 to 0.90 — the whole ROC curve lifts — and fake recall from 67 to 82 percent.',
@@ -998,67 +996,6 @@ export const slides = [
 
   // 15 ────────────────────────────────────────────
   {
-    title: ['Open detector and in-the-wild checks', '公開検出器と実環境での確認'],
-    section: 2,
-    minutes: 0.5,
-    html: () => `
-      ${head(L('Results · Robustness checks', '結果 · 頑健性の確認'), L('The effect is <span class="accent">not tied to one proprietary detector</span>', '効果は<span class="accent">特定の商用検出器に限らない</span>'))}
-      <div class="two-col rb">
-        <div class="panel reveal">
-          <p class="panel-k"><span class="rb-no">1</span>${L('Open detector · DeepfakeBench Xception', '公開検出器 · DeepfakeBench Xception')}</p>
-          <h3 class="rb-claim">${L('Same recipe, an open detector <span class="accent">improves too</span>', '同じ手順で、公開の検出器も<span class="accent">改善する</span>')}</h3>
-          <div class="rb-bars">
-            <p class="rb-axis-k">ROC AUC</p>
-            <div class="rb-bar base"><span class="rb-lab">${L('Xception alone', 'Xception 単体')}</span><span class="rb-track"><i style="--v:${(0.658 - 0.5) / 0.5}"></i></span><b>0.658</b></div>
-            <div class="rb-bar best"><span class="rb-lab">${L('+ OFIQ evidence', '+ OFIQ の根拠')}</span><span class="rb-track"><i style="--v:${(0.839 - 0.5) / 0.5}"></i></span><b>${count(0.839, { dec: 3, from: 0.658, delay: 900 })}</b></div>
-            <div class="rb-scale"><span>0.5</span><span>0.75</span><span>1.0</span></div>
-          </div>
-          <div class="rb-bars rec">
-            <p class="rb-axis-k">${L('Fake recall', '偽物の再現率')}</p>
-            <div class="rb-bar base"><span class="rb-lab">${L('Xception alone', 'Xception 単体')}</span><span class="rb-track"><i style="--v:0.436"></i></span><b>0.436</b></div>
-            <div class="rb-bar best"><span class="rb-lab">${L('+ OFIQ evidence', '+ OFIQ の根拠')}</span><span class="rb-track"><i style="--v:0.708"></i></span><b>${count(0.708, { dec: 3, from: 0.436, delay: 1100 })}</b></div>
-            <div class="rb-scale"><span>0</span><span>0.5</span><span>1.0</span></div>
-          </div>
-          <div class="rb-delta"><b>+0.18</b><span>${L('AUC gain · largest on avatars, as with SV v2', 'AUC の改善 · SV v2 と同じく最大はアバター')}</span></div>
-          <p class="panel-foot">${L('LightGBM fusion · cost: specificity 0.832 → 0.786 · GRU: AUC 0.797', 'LightGBM で融合 · 代償：特異度 0.832 → 0.786 · GRU は AUC 0.797')}</p>
-        </div>
-        <div class="panel reveal">
-          <p class="panel-k"><span class="rb-no">2</span>${L('In the wild · MNW benchmark', '実環境 · MNW ベンチマーク')}</p>
-          <h3 class="rb-claim">${L('<span class="accent">Fewer false alarms</span> on authentic videos', '本物の動画への<span class="accent">誤警報が減る</span>')}</h3>
-          <div class="rb-fa">
-            <div class="mnw-waffle">
-              <p class="rb-axis-k">${L('The 28 MNW videos (weak labels)', 'MNW の 28 本の内訳（ラベルは弱い）')}</p>
-              <div class="wf-groups">
-                ${[['abs', 10, L('abstained (no face / SV failure)', '保留（顔なし・処理失敗）')], ['man', 11, L('likely manipulated', '改ざんの可能性が高い')], ['auth', 3, L('likely authentic', '本物の可能性が高い')], ['inc', 4, L('inconsistent', '判定が分かれる')]].map(([k, n, t], g) => `
-                <div class="wf-g ${k}"><span class="wf-sq">${'<i></i>'.repeat(n)}</span><span class="wf-t"><b>${n}</b> ${t}</span></div>`).join('')}
-              </div>
-            </div>
-            <p class="rb-axis-k fa-k">${L('↓ Of the <b>3 likely-authentic</b> videos, how many were wrongly flagged as fake?', '↓ <b>本物の可能性が高い 3 本</b>のうち、偽物と誤判定した数')}</p>
-            ${[['SV v2', 3], ['OFIQ+SV LightGBM', 1], ['OFIQ+SV GRU', 0]].map(([m, k], r) => `
-            <div class="fa-row${k === 0 ? ' zero' : ''}"><span class="fa-m">${m}</span><span class="fa-ppl">${[0, 1, 2].map((j) => `<span class="fa-p ${j < k ? 'alarm' : 'ok'}" style="--j:${r * 3 + j}"><svg viewBox="-20 -20 40 40" aria-hidden="true">${miniFace(0, -3, 0.95)}</svg><em>${j < k ? '✕' : '✓'}</em></span>`).join('')}</span><b>${k}/3</b></div>`).join('')}
-          </div>
-          <p class="rb-keep">${L('Likely-manipulated videos still flagged: 8/11 → 7/11 (LightGBM) → 6/11 (GRU)', '改ざんの可能性が高い動画の検出は大部分を維持：8/11 → 7/11（LightGBM）→ 6/11（GRU）')}</p>
-          <p class="panel-foot">${L('Frozen models: no retraining, no re-thresholding · weak labels → counts, not accuracy', '固定したモデル：再学習・閾値変更なし · ラベルが弱いため件数で示す')}</p>
-        </div>
-      </div>
-      ${takeaway(L('Open detector: AUC <b>+0.18</b>. In the wild: false alarms on authentic videos <b>3/3 → 0/3</b>.', '公開検出器でも AUC <b>+0.18</b>。実環境では本物への誤警報が <b>3/3 → 0/3</b>。'))}`,
-    notes: {
-      en: [
-        'Two checks. Because SV is proprietary, we repeated the protocol with the open DeepfakeBench Xception checkpoint. Fusion raised its AUC by 0.18, again mostly on avatars.',
-        'Second, we applied the frozen model, without retraining or changing thresholds, to an in-the-wild subset of the Microsoft–Northwestern–WITNESS benchmark. Labels are weak, so we report counts. Of the 28 videos, 10 were abstained — no usable face or an SV processing failure. The other 18 split into 11 likely manipulated, 3 likely authentic and 4 inconsistent. So the false-alarm check rests on those 3 likely-authentic videos.',
-        'The detector flagged all three likely-authentic videos. LightGBM flagged one, the GRU none — while keeping most manipulated detections. The pipeline also abstained when evidence was missing instead of guessing.'
-      ],
-      ja: [
-        '確認を2つ行いました。SV は商用なので、公開されている DeepfakeBench の Xception モデルで同じ手順を繰り返しました。融合で AUC は 0.18 上がり、ここでも主にアバターで改善しました。',
-        '次に、固定したモデルを再学習も閾値変更もせずに、Microsoft–Northwestern–WITNESS ベンチマークの実環境の動画に適用しました。ラベルが弱いので件数で示します。28 本のうち 10 本は、使える顔がない、または SV の処理失敗で判定を保留しました。残る 18 本の内訳は、改ざんの可能性が高いものが 11 本、本物の可能性が高いものが 3 本、判定が分かれるものが 4 本です。誤警報を確かめられるのは、この本物の可能性が高い 3 本です。',
-        '検出器は本物の可能性が高い3本すべてを偽物と判定しましたが、LightGBM は1本、GRU は0本で、改ざんの検出の大部分は維持しました。また根拠が欠ける動画では、推測せずに判定を保留しました。'
-      ]
-    },
-    sources: [paper('Paper §IV-C, §IV-D, Tables IV & V', '論文 §IV-C、§IV-D、Table IV・V')]
-  },
-
-  // 16 ────────────────────────────────────────────
-  {
     title: ['RQ3 · Does it generalize?', 'RQ3 · 汎化するか'],
     section: 2,
     minutes: 0.25,
@@ -1074,7 +1011,7 @@ export const slides = [
     sources: [paper('Paper §IV-B', '論文 §IV-B')]
   },
 
-  // 17 ────────────────────────────────────────────
+  // 16 ────────────────────────────────────────────
   {
     title: ['RQ3 · Seen vs. unseen generators', 'RQ3 · 既知と未知の生成手法'],
     section: 2,
@@ -1131,7 +1068,7 @@ export const slides = [
     sources: [paper('Paper §IV-B, Table III', '論文 §IV-B、Table III')]
   },
 
-  // 18 ────────────────────────────────────────────
+  // 17 ────────────────────────────────────────────
   {
     title: ['Discussion and limitations', '考察と限界'],
     section: 3,
@@ -1176,7 +1113,7 @@ export const slides = [
     sources: [paper('Paper §V Discussion and limitations', '論文 §V 考察と限界')]
   },
 
-  // 19 ────────────────────────────────────────────
+  // 18 ────────────────────────────────────────────
   {
     title: ['Conclusion', 'まとめ'],
     section: 3,
@@ -1203,25 +1140,7 @@ export const slides = [
     sources: [paper('Paper §IV, §VI Conclusion', '論文 §IV、§VI 結論')]
   },
 
-  // 20 ────────────────────────────────────────────
-  {
-    title: ['What still needs to be done', '残された課題'],
-    section: 3,
-    minutes: 0.25,
-    html: () => `
-      ${head(L('Future work', '今後の課題'), L('What still needs to be done', '残された課題'))}
-      <div class="next-list">
-        <div class="next reveal"><span>01</span><p>${L('Set the operating point from <b>real costs</b> of false accepts and false rejects', '誤受理と誤拒否の<b>実際のコスト</b>から動作点を決める')}</p></div>
-        <div class="next reveal"><span>02</span><p>${L('Deploy as <b>assistive review</b>, not an automatic gate', '自動の関門ではなく<b>審査の補助</b>として運用する')}</p></div>
-        <div class="next reveal"><span>03</span><p>${L('Validate on more detectors, capture and compression conditions — and the <b>fairness</b> of the trade‑off', '検出器や撮影・圧縮条件を広げて検証し、トレードオフの<b>公平性</b>を評価する')}</p></div>
-      </div>`,
-    notes: {
-      en: ['What still needs to be done: set the operating point from real costs, deploy it as assistive review rather than an automatic gate, and validate it more broadly — more detectors, capture and compression conditions — including fairness.'],
-      ja: ['残された課題です。実際のコストから動作点を決めること、自動の関門ではなく審査の補助として運用すること、そして検出器や撮影・圧縮条件を広げ、公平性も含めてより広く検証することです。']
-    },
-    sources: [paper('Paper §V Discussion, §VI Conclusion', '論文 §V 考察、§VI 結論')]
-  },
-  // 21 ────────────────────────────────────────────
+  // 19 ────────────────────────────────────────────
   {
     title: ['Thank you · Authors', 'ありがとうございました · 著者'],
     section: null,
@@ -1261,7 +1180,7 @@ export const slides = [
     sources: [paper('Author list and affiliations', '著者と所属')]
   },
 
-  // 22 ────────────────────────────────────────────
+  // 20 ────────────────────────────────────────────
   {
     title: ['Appendix · Two ways to read the quality evidence', '付録 · 品質の根拠の2つの読み方'],
     section: null,
@@ -1281,5 +1200,85 @@ export const slides = [
       ]
     },
     sources: [paper('Paper §III-C Baseline and fusion models', '論文 §III-C ベースラインと融合モデル')]
+  },
+
+  // 21 ────────────────────────────────────────────
+  {
+    title: ['Appendix · Open detector and in-the-wild checks', '付録 · 公開検出器と実環境での確認'],
+    section: null,
+    minutes: 0,
+    html: () => `
+      ${head(L('Appendix · Robustness checks', '付録 · 頑健性の確認'), L('The effect is <span class="accent">not tied to one proprietary detector</span>', '効果は<span class="accent">特定の商用検出器に限らない</span>'))}
+      <div class="two-col rb">
+        <div class="panel reveal">
+          <p class="panel-k"><span class="rb-no">1</span>${L('Open detector · DeepfakeBench Xception', '公開検出器 · DeepfakeBench Xception')}</p>
+          <h3 class="rb-claim">${L('Same recipe, an open detector <span class="accent">improves too</span>', '同じ手順で、公開の検出器も<span class="accent">改善する</span>')}</h3>
+          <div class="rb-bars">
+            <p class="rb-axis-k">ROC AUC</p>
+            <div class="rb-bar base"><span class="rb-lab">${L('Xception alone', 'Xception 単体')}</span><span class="rb-track"><i style="--v:${(0.658 - 0.5) / 0.5}"></i></span><b>0.658</b></div>
+            <div class="rb-bar best"><span class="rb-lab">${L('+ OFIQ evidence', '+ OFIQ の根拠')}</span><span class="rb-track"><i style="--v:${(0.839 - 0.5) / 0.5}"></i></span><b>${count(0.839, { dec: 3, from: 0.658, delay: 900 })}</b></div>
+            <div class="rb-scale"><span>0.5</span><span>0.75</span><span>1.0</span></div>
+          </div>
+          <div class="rb-bars rec">
+            <p class="rb-axis-k">${L('Fake recall', '偽物の再現率')}</p>
+            <div class="rb-bar base"><span class="rb-lab">${L('Xception alone', 'Xception 単体')}</span><span class="rb-track"><i style="--v:0.436"></i></span><b>0.436</b></div>
+            <div class="rb-bar best"><span class="rb-lab">${L('+ OFIQ evidence', '+ OFIQ の根拠')}</span><span class="rb-track"><i style="--v:0.708"></i></span><b>${count(0.708, { dec: 3, from: 0.436, delay: 1100 })}</b></div>
+            <div class="rb-scale"><span>0</span><span>0.5</span><span>1.0</span></div>
+          </div>
+          <div class="rb-delta"><b>+0.18</b><span>${L('AUC gain · largest on avatars, as with SV v2', 'AUC の改善 · SV v2 と同じく最大はアバター')}</span></div>
+          <p class="panel-foot">${L('LightGBM fusion · cost: specificity 0.832 → 0.786 · GRU: AUC 0.797', 'LightGBM で融合 · 代償：特異度 0.832 → 0.786 · GRU は AUC 0.797')}</p>
+        </div>
+        <div class="panel reveal">
+          <p class="panel-k"><span class="rb-no">2</span>${L('In the wild · MNW benchmark', '実環境 · MNW ベンチマーク')}</p>
+          <h3 class="rb-claim">${L('<span class="accent">Fewer false alarms</span> on authentic videos', '本物の動画への<span class="accent">誤警報が減る</span>')}</h3>
+          <div class="rb-fa">
+            <div class="mnw-waffle">
+              <p class="rb-axis-k">${L('The 28 MNW videos (weak labels)', 'MNW の 28 本の内訳（ラベルは弱い）')}</p>
+              <div class="wf-groups">
+                ${[['abs', 10, L('abstained (no face / SV failure)', '保留（顔なし・処理失敗）')], ['man', 11, L('likely manipulated', '改ざんの可能性が高い')], ['auth', 3, L('likely authentic', '本物の可能性が高い')], ['inc', 4, L('inconsistent', '判定が分かれる')]].map(([k, n, t], g) => `
+                <div class="wf-g ${k}"><span class="wf-sq">${'<i></i>'.repeat(n)}</span><span class="wf-t"><b>${n}</b> ${t}</span></div>`).join('')}
+              </div>
+            </div>
+            <p class="rb-axis-k fa-k">${L('↓ Of the <b>3 likely-authentic</b> videos, how many were wrongly flagged as fake?', '↓ <b>本物の可能性が高い 3 本</b>のうち、偽物と誤判定した数')}</p>
+            ${[['SV v2', 3], ['OFIQ+SV LightGBM', 1], ['OFIQ+SV GRU', 0]].map(([m, k], r) => `
+            <div class="fa-row${k === 0 ? ' zero' : ''}"><span class="fa-m">${m}</span><span class="fa-ppl">${[0, 1, 2].map((j) => `<span class="fa-p ${j < k ? 'alarm' : 'ok'}" style="--j:${r * 3 + j}"><svg viewBox="-20 -20 40 40" aria-hidden="true">${miniFace(0, -3, 0.95)}</svg><em>${j < k ? '✕' : '✓'}</em></span>`).join('')}</span><b>${k}/3</b></div>`).join('')}
+          </div>
+          <p class="rb-keep">${L('Likely-manipulated videos still flagged: 8/11 → 7/11 (LightGBM) → 6/11 (GRU)', '改ざんの可能性が高い動画の検出は大部分を維持：8/11 → 7/11（LightGBM）→ 6/11（GRU）')}</p>
+          <p class="panel-foot">${L('Frozen models: no retraining, no re-thresholding · weak labels → counts, not accuracy', '固定したモデル：再学習・閾値変更なし · ラベルが弱いため件数で示す')}</p>
+        </div>
+      </div>
+      ${takeaway(L('Open detector: AUC <b>+0.18</b>. In the wild: false alarms on authentic videos <b>3/3 → 0/3</b>.', '公開検出器でも AUC <b>+0.18</b>。実環境では本物への誤警報が <b>3/3 → 0/3</b>。'))}`,
+    notes: {
+      en: [
+        'Two checks. Because SV is proprietary, we repeated the protocol with the open DeepfakeBench Xception checkpoint. Fusion raised its AUC by 0.18, again mostly on avatars.',
+        'Second, we applied the frozen model, without retraining or changing thresholds, to an in-the-wild subset of the Microsoft–Northwestern–WITNESS benchmark. Labels are weak, so we report counts. Of the 28 videos, 10 were abstained — no usable face or an SV processing failure. The other 18 split into 11 likely manipulated, 3 likely authentic and 4 inconsistent. So the false-alarm check rests on those 3 likely-authentic videos.',
+        'The detector flagged all three likely-authentic videos. LightGBM flagged one, the GRU none — while keeping most manipulated detections. The pipeline also abstained when evidence was missing instead of guessing.'
+      ],
+      ja: [
+        '確認を2つ行いました。SV は商用なので、公開されている DeepfakeBench の Xception モデルで同じ手順を繰り返しました。融合で AUC は 0.18 上がり、ここでも主にアバターで改善しました。',
+        '次に、固定したモデルを再学習も閾値変更もせずに、Microsoft–Northwestern–WITNESS ベンチマークの実環境の動画に適用しました。ラベルが弱いので件数で示します。28 本のうち 10 本は、使える顔がない、または SV の処理失敗で判定を保留しました。残る 18 本の内訳は、改ざんの可能性が高いものが 11 本、本物の可能性が高いものが 3 本、判定が分かれるものが 4 本です。誤警報を確かめられるのは、この本物の可能性が高い 3 本です。',
+        '検出器は本物の可能性が高い3本すべてを偽物と判定しましたが、LightGBM は1本、GRU は0本で、改ざんの検出の大部分は維持しました。また根拠が欠ける動画では、推測せずに判定を保留しました。'
+      ]
+    },
+    sources: [paper('Paper §IV-C, §IV-D, Tables IV & V', '論文 §IV-C、§IV-D、Table IV・V')]
+  },
+
+  // 22 ────────────────────────────────────────────
+  {
+    title: ['Appendix · What still needs to be done', '付録 · 残された課題'],
+    section: null,
+    minutes: 0,
+    html: () => `
+      ${head(L('Appendix · Future work', '付録 · 今後の課題'), L('What still needs to be done', '残された課題'))}
+      <div class="next-list">
+        <div class="next reveal"><span>01</span><p>${L('Set the operating point from <b>real costs</b> of false accepts and false rejects', '誤受理と誤拒否の<b>実際のコスト</b>から動作点を決める')}</p></div>
+        <div class="next reveal"><span>02</span><p>${L('Deploy as <b>assistive review</b>, not an automatic gate', '自動の関門ではなく<b>審査の補助</b>として運用する')}</p></div>
+        <div class="next reveal"><span>03</span><p>${L('Validate on more detectors, capture and compression conditions — and the <b>fairness</b> of the trade‑off', '検出器や撮影・圧縮条件を広げて検証し、トレードオフの<b>公平性</b>を評価する')}</p></div>
+      </div>`,
+    notes: {
+      en: ['What still needs to be done: set the operating point from real costs, deploy it as assistive review rather than an automatic gate, and validate it more broadly — more detectors, capture and compression conditions — including fairness.'],
+      ja: ['残された課題です。実際のコストから動作点を決めること、自動の関門ではなく審査の補助として運用すること、そして検出器や撮影・圧縮条件を広げ、公平性も含めてより広く検証することです。']
+    },
+    sources: [paper('Paper §V Discussion, §VI Conclusion', '論文 §V 考察、§VI 結論')]
   }
 ];
