@@ -485,72 +485,79 @@ export const slides = [
     minutes: 0.75,
     html: () => `
       ${head(L('Motivation', '背景'), L('Deepfakes cost real money — a bare score cannot say <span class="accent">why</span>', 'ディープフェイクの実害 — スコアだけでは<span class="accent">理由</span>が分からない'))}
-      <div class="cases four">
-        <article class="case reveal">
-          <div class="case-art">${callSVG()}</div>
+      <div class="case-stage">
+      <div class="case-hero">
+        <figure class="hero-img"><img src="${asset('case-mint-pitt.jpg')}" alt="${L('AI-generated images of a fake “Brad Pitt” in a hospital bed, as reported by Mint', 'Mint が報じた、病院のベッドにいる偽の「ブラッド・ピット」の AI 生成画像')}"><figcaption>${L('Image: Mint (livemint.com)', '画像：Mint（livemint.com）')}</figcaption></figure>
+        <div class="hero-text">
+          <p class="case-when"><span class="case-tag">${L('Impersonation', 'なりすまし')}</span>${L('2025 · France', '2025年 · フランス')}</p>
+          <h3><span class="case-amt">€830,000</span>${L(' lost to a fake “Brad Pitt”', 'を偽の「ブラッド・ピット」にだまし取られる')}</h3>
+          <p class="case-cite">${L('Source', '出典')}: <a href="https://www.bbc.com/news/articles/ckgnz8rw1xgo" target="_blank" rel="noopener">BBC News, L. Gozzi, 15 Jan 2025</a></p>
+        </div>
+      </div>
+      <div class="cases four brief" data-step="1">
+        <article class="case shot reveal">
+          <a class="case-art case-shot" href="https://edition.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk" target="_blank" rel="noopener"><img src="${asset('case-cnn-arup.jpg')}" alt="${L('CNN article: Finance worker pays out $25 million after video call with deepfake chief financial officer', 'CNN の記事：ディープフェイクの「CFO」とのビデオ会議の後、財務担当者が 2,500 万ドルを支払う')}"></a>
           <div class="case-text">
-            <p class="case-when"><span class="case-tag">${L('Video meeting', 'ビデオ会議')}</span>${L('Jan 2024 · Hong Kong', '2024年1月 · 香港')}</p>
-            <h3><span class="case-amt">${L('US$25.6M', '約 US$2,560万')}</span>${L(' wired after one video call', 'を1回のビデオ会議の後に送金')}</h3>
-            <p>${L('The CFO and every colleague on an Arup video call were deepfakes; an employee made 15 transfers (HK$200M) before checking with head office.',
-                   'Arup のビデオ会議で、CFO も同僚も全員がディープフェイクだった。社員は本社に確認するまでに 15回、計 HK$2億を送金した。')}</p>
-            <p class="case-src">${L('Hong Kong Police (Feb 2024); confirmed by Arup (May 2024) · SCMP, CNN', '香港警察（2024年2月）、Arup が確認（2024年5月）· SCMP、CNN')}</p>
+            <p class="case-when"><span class="case-tag">${L('Video meeting', 'ビデオ会議')}</span>${L('2024 · Hong Kong', '2024年 · 香港')}</p>
+            <h3><span class="case-amt">${L('US$25.6M', '約 US$2,560万')}</span>${L(' wired — everyone on the call was fake', 'を送金 — 会議の相手は全員偽物')}</h3>
+            <p class="case-cite">${L('Source', '出典')}: <a href="https://edition.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk" target="_blank" rel="noopener">CNN, H. Chen &amp; K. Magramo, 4 Feb 2024</a></p>
           </div>
         </article>
-        <article class="case reveal">
-          <div class="case-art">${chatSVG()}</div>
+        <article class="case shot reveal">
+          <a class="case-art case-shot" href="https://www.bbc.com/news/articles/ckgnz8rw1xgo" target="_blank" rel="noopener"><img src="${asset('case-bbc-pitt.jpg')}" alt="${L('BBC News article: AI Brad Pitt dupes French woman out of €830,000', 'BBC News の記事：AI のブラッド・ピットがフランス人女性から €830,000 をだまし取る')}"></a>
           <div class="case-text">
-            <p class="case-when"><span class="case-tag">${L('Online identity', 'なりすまし')}</span>${L('Jan 2025 · France', '2025年1月 · フランス')}</p>
-            <h3><span class="case-amt">€830,000</span>${L(' lost over about 18 months', 'を約1年半でだまし取られる')}</h3>
-            <p>${L('Scammers posing as Brad Pitt used AI-generated photos and video — the actor “in a hospital bed” — to deceive a 53-year-old woman.',
-                   'ブラッド・ピットを装った詐欺グループが、「入院中」の姿を含む AI 生成の写真や動画で53歳の女性をだました。')}</p>
-            <p class="case-src">${L('TF1 “Sept à Huit” (Jan 2025) · Euronews, Fortune', 'TF1「Sept à Huit」（2025年1月）· Euronews、Fortune')}</p>
+            <p class="case-when"><span class="case-tag">${L('Impersonation', 'なりすまし')}</span>${L('2025 · France', '2025年 · フランス')}</p>
+            <h3><span class="case-amt">€830,000</span>${L(' lost to a fake “Brad Pitt”', 'を偽の「ブラッド・ピット」にだまし取られる')}</h3>
+            <p class="case-cite">${L('Source', '出典')}: <a href="https://www.bbc.com/news/articles/ckgnz8rw1xgo" target="_blank" rel="noopener">BBC News, L. Gozzi, 15 Jan 2025</a></p>
           </div>
         </article>
         <article class="case reveal">
           <div class="case-art">${hireSVG()}</div>
           <div class="case-text">
-            <p class="case-when"><span class="case-tag">${L('Remote hiring', 'リモート採用')}</span>${L('Jul 2024 · USA', '2024年7月 · 米国')}</p>
-            <h3>${L('A fake engineer passed <span class="case-amt">four video interviews</span>', '偽の技術者が<span class="case-amt">4回のビデオ面接</span>を通過')}</h3>
-            <p>${L('KnowBe4 hired a North Korean operative using a stolen US identity and an AI-enhanced photo; it surfaced only when his new laptop began loading malware.',
-                   'KnowBe4 が、盗んだ米国人の身元と AI で加工した写真を使う北朝鮮の工作員を採用。支給 PC でマルウェアを動かし始めて初めて発覚した。')}</p>
-            <p class="case-src">${L('KnowBe4 incident report (23 Jul 2024) · Axios · FBI IC3 warning on deepfake job interviews (Jun 2022)', 'KnowBe4 のインシデント報告（2024年7月23日）· Axios · FBI IC3 の注意喚起（2022年6月）')}</p>
+            <p class="case-when"><span class="case-tag">${L('Remote hiring', 'リモート採用')}</span>${L('2025 · USA', '2025年 · 米国')}</p>
+            <h3>${L('Deepfake candidates in video interviews — <span class="case-amt">1 in 4</span> applicants may be fake by 2028', 'ビデオ面接にディープフェイクの応募者 — 2028年には<span class="case-amt">4人に1人</span>が偽物に')}</h3>
+            <p class="case-cite">${L('Source', '出典')}: <a href="https://www.cnbc.com/2025/04/08/fake-job-seekers-use-ai-to-interview-for-remote-jobs-tech-ceos-say.html" target="_blank" rel="noopener">CNBC, H. Son, 8 Apr 2025</a></p>
           </div>
         </article>
-        <article class="case reveal">
-          <div class="case-art">${courtSVG()}</div>
+        <article class="case shot reveal">
+          <a class="case-art case-shot" href="https://www.nbcnews.com/tech/tech-news/ai-generated-evidence-deepfake-use-law-judges-object-rcna235976" target="_blank" rel="noopener"><img src="${asset('case-nbc-court.jpg')}" alt="${L('NBC News article: AI-generated evidence is showing up in court. Judges say they’re not ready.', 'NBC News の記事：AI 生成の証拠が法廷に現れ、裁判官は備えができていないと語る')}"></a>
           <div class="case-text">
-            <p class="case-when"><span class="case-tag">${L('Contested video', '争われる動画')}</span>${L('In public and in court', '公の場と法廷')}</p>
-            <ul class="case-list">
-              <li><b>${L('Mar 2022 · Ukraine', '2022年3月 · ウクライナ')}</b>${L('A deepfake of President Zelensky telling troops to lay down arms appeared on a hacked TV news site; he publicly denied it.', 'ゼレンスキー大統領が兵士に投降を呼びかける偽動画が、ハッキングされたテレビ局のサイトに掲載。本人が否定した。')}</li>
-              <li><b>${L('Sep 2025 · California', '2025年9月 · カリフォルニア')}</b>${L('A judge threw out a lawsuit over deepfake video testimony — a fuzzy face that twitched and repeated its expressions.', '裁判官が、証言動画をディープフェイクと認定して訴えを却下。顔はぼやけ、ぴくっと動いては同じ表情を繰り返していた。')}</li>
-            </ul>
-            <p class="case-src">${L('NPR, Euronews (Mar 2022) · Mendones v. Cushman &amp; Wakefield (Cal. Super. Ct., 9 Sep 2025); NBC News', 'NPR、Euronews（2022年3月）· Mendones v. Cushman &amp; Wakefield（カリフォルニア州上位裁判所、2025年9月9日）、NBC News')}</p>
+            <p class="case-when"><span class="case-tag">${L('Contested video', '争われる動画')}</span>${L('2022 · 2025', '2022年 · 2025年')}</p>
+            <h3>${L('Fake videos in the news and <span class="case-amt">in court</span>', '偽動画がニュースにも<span class="case-amt">法廷</span>にも')}</h3>
+            <p class="case-cite">${L('Source', '出典')}: <a href="https://www.nbcnews.com/tech/tech-news/ai-generated-evidence-deepfake-use-law-judges-object-rcna235976" target="_blank" rel="noopener">NBC News, 2025</a></p>
           </div>
         </article>
       </div>
-      ${takeaway(L('When a verdict moves money or trust, a reviewer must be able to ask <b>why</b> a video was flagged — a bare fake score answers nothing.', '判定がお金や信頼を左右する場面では、<b>なぜ</b>その動画が疑わしいのかを確かめられる必要がある — 偽物スコアだけでは何も答えられない。'))}`,
+      </div>`,
     notes: {
       en: [
-        'Why does this matter? Four real cases. In Hong Kong, everyone on an Arup video call except one employee was a deepfake — 25.6 million US dollars were wired. In France, scammers posing as Brad Pitt took 830,000 euros with AI-generated photos and video.',
-        'In remote hiring, KnowBe4 hired a North Korean operative who had passed four video interviews with a stolen identity and an AI-enhanced photo.',
+        'Why does this matter? Start with one case. In France, scammers posing as Brad Pitt took 830,000 euros from a woman — convinced by AI-generated photos of the actor “in a hospital bed”, like these.',
+        '[click] And it is not an isolated case. In Hong Kong, everyone on an Arup video call except one employee was a deepfake — 25.6 million US dollars were wired.',
+        'In remote hiring, CNBC reports fake job seekers using deepfake faces and voices in video interviews — the security firm Pindrop caught one it calls “Ivan X” applying for an engineering role — and Gartner expects one in four job candidates to be fake by 2028.',
         'And video itself is contested: a fake Zelensky surrender video in 2022, and in 2025 a California judge threw out a case over deepfake video testimony — a face that twitched and repeated its expressions.',
-        'Wherever a verdict moves money or trust, someone has to be able to ask why a video was flagged. A bare score cannot answer that.'
+        'In every case, people could not tell by looking. Deepfake threats have to be detected automatically, by machine.'
       ],
       ja: [
-        'なぜこれが重要なのか。実際の事件を4つ紹介します。香港では、Arup のビデオ会議で社員1人以外の全員がディープフェイクで、2,560万米ドルが送金されました。フランスでは、ブラッド・ピットを装った詐欺グループが AI 生成の写真や動画で 83万ユーロをだまし取りました。',
-        'リモート採用では、KnowBe4 が、盗んだ身元と AI で加工した写真で4回のビデオ面接を通過した北朝鮮の工作員を採用してしまいました。',
+        'なぜこれが重要なのか。まず1つの事件から。フランスでは、ブラッド・ピットを装った詐欺グループが、このような「入院中」の俳優の AI 生成写真で女性を信じ込ませ、83万ユーロをだまし取りました。',
+        '[click] これは特別な例ではありません。香港では、Arup のビデオ会議で社員1人以外の全員がディープフェイクで、2,560万米ドルが送金されました。',
+        'リモート採用では、ディープフェイクの顔や声でビデオ面接を受ける偽の応募者が増えていると CNBC が報じています。セキュリティ企業 Pindrop は、技術職に応募した「Ivan X」と呼ぶ偽の候補者を見抜きました。Gartner は、2028年には応募者の4人に1人が偽物になると予測しています。',
         'そして動画そのものの真偽も争われます。2022年のゼレンスキー大統領の偽の投降動画、そして2025年にはカリフォルニアの裁判官が、証言動画をディープフェイクと認定して訴えを却下しました。その顔はぴくっと動いては同じ表情を繰り返していました。',
-        '判定がお金や信頼を左右する場面では、なぜその動画が疑わしいのかを確かめられる必要があります。スコアだけではそれに答えられません。'
+        'どの事件でも、人は見ただけでは見抜けませんでした。ディープフェイクの脅威は、機械で自動的に検出する必要があります。'
       ]
     },
     sources: [
+      paper('CNN (H. Chen, K. Magramo, 4 Feb 2024): Finance worker pays out $25 million after video call with deepfake ‘chief financial officer’ — edition.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk; screenshot on the slide provided by Ko', 'CNN（H. Chen、K. Magramo、2024年2月4日）：Finance worker pays out $25 million after video call with deepfake ‘chief financial officer’ — edition.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk、スライドのスクリーンショットは渡邉より提供'),
       paper('SCMP (17 May 2024): Arup confirmed as victim of HK$200 million deepfake scam — scmp.com/news/hong-kong/law-and-crime/article/3263151', 'SCMP（2024年5月17日）：Arup が HK$2億のディープフェイク詐欺の被害を確認 — scmp.com/news/hong-kong/law-and-crime/article/3263151'),
+      paper('Mint (livemint.com): “‘Brad Pitt’ scams French woman of ₹7.37 crore from ‘hospital bed’” — image of the AI-generated photos sent by the scammer, shown on the slide; provided by Ko', 'Mint（livemint.com）：「‘Brad Pitt’ scams French woman of ₹7.37 crore from ‘hospital bed’」— 詐欺犯が送った AI 生成写真の画像、スライドに掲載、渡邉より提供'),
+      paper('BBC News (L. Gozzi, 15 Jan 2025): AI Brad Pitt dupes French woman out of €830,000 — bbc.com/news/articles/ckgnz8rw1xgo; screenshot on the slide provided by Ko', 'BBC News（L. Gozzi、2025年1月15日）：AI Brad Pitt dupes French woman out of €830,000 — bbc.com/news/articles/ckgnz8rw1xgo、スライドのスクリーンショットは渡邉より提供'),
       paper('Euronews (15 Jan 2025): French woman duped by AI Brad Pitt — euronews.com/2025/01/15/viral-scam-french-woman-duped-by-ai-brad-pitt-love-scheme-faces-cyberbullying', 'Euronews（2025年1月15日）：AI のブラッド・ピットにだまされたフランス人女性 — euronews.com/2025/01/15/viral-scam-french-woman-duped-by-ai-brad-pitt-love-scheme-faces-cyberbullying'),
-      paper('KnowBe4 (23 Jul 2024): How a North Korean fake IT worker tried to infiltrate us — blog.knowbe4.com/how-a-north-korean-fake-it-worker-tried-to-infiltrate-us; Axios (26 Jul 2024)', 'KnowBe4（2024年7月23日）：北朝鮮の偽 IT 技術者による侵入の試み — blog.knowbe4.com/how-a-north-korean-fake-it-worker-tried-to-infiltrate-us、Axios（2024年7月26日）'),
+      paper('CNBC (H. Son, 8 Apr 2025): Fake job seekers are flooding U.S. companies that are hiring for remote positions, tech CEOs say — cnbc.com/2025/04/08/fake-job-seekers-use-ai-to-interview-for-remote-jobs-tech-ceos-say.html (Pindrop “Ivan X”; Gartner: 1 in 4 candidates fake by 2028)', 'CNBC（H. Son、2025年4月8日）：Fake job seekers are flooding U.S. companies that are hiring for remote positions, tech CEOs say — cnbc.com/2025/04/08/fake-job-seekers-use-ai-to-interview-for-remote-jobs-tech-ceos-say.html（Pindrop の「Ivan X」、Gartner：2028年に応募者の4人に1人が偽物）'),
+      paper('Background — KnowBe4 (23 Jul 2024): How a North Korean fake IT worker tried to infiltrate us — blog.knowbe4.com/how-a-north-korean-fake-it-worker-tried-to-infiltrate-us; Axios (26 Jul 2024)', 'KnowBe4（2024年7月23日）：北朝鮮の偽 IT 技術者による侵入の試み — blog.knowbe4.com/how-a-north-korean-fake-it-worker-tried-to-infiltrate-us、Axios（2024年7月26日）'),
       paper('FBI IC3 PSA (28 Jun 2022): Deepfakes and stolen PII used to apply for remote work positions — ic3.gov/psa/2022/psa220628', 'FBI IC3 注意喚起（2022年6月28日）：ディープフェイクと盗んだ個人情報によるリモート職への応募 — ic3.gov/psa/2022/psa220628'),
       paper('NPR (16 Mar 2022): Deepfake video of Zelenskyy — npr.org/2022/03/16/1087062648', 'NPR（2022年3月16日）：ゼレンスキー大統領のディープフェイク動画 — npr.org/2022/03/16/1087062648'),
+      paper('NBC News (2025): AI-generated evidence is showing up in court. Judges say they’re not ready. — nbcnews.com/tech/tech-news/ai-generated-evidence-deepfake-use-law-judges-object-rcna235976; screenshot on the slide provided by Ko', 'NBC News（2025年）：AI-generated evidence is showing up in court. Judges say they’re not ready. — nbcnews.com/tech/tech-news/ai-generated-evidence-deepfake-use-law-judges-object-rcna235976、スライドのスクリーンショットは渡邉より提供'),
       paper('Mendones v. Cushman & Wakefield, Inc. (Cal. Super. Ct. Alameda County, 9 Sep 2025; reconsideration denied 6 Nov 2025) — reason.com/volokh/2025/09/25/…; NBC News', 'Mendones v. Cushman & Wakefield, Inc.（カリフォルニア州アラメダ郡上位裁判所、2025年9月9日。11月6日に再考請求を却下）— reason.com/volokh/2025/09/25/…、NBC News'),
-      paper('Note: not from the WIFS paper — added as motivation. No photos of real people are used; illustrations are original.', '注：WIFS 論文の内容ではなく、動機づけとして追加したもの。実在の人物の写真は使っておらず、図はオリジナル。')
+      paper('Note: not from the WIFS paper — added as motivation. Illustrations are original; the CNN, BBC and NBC News screenshots (slide 2) were provided by Ko and are cited on the slide.', '注：WIFS 論文の内容ではなく、動機づけとして追加したもの。イラストはオリジナル。CNN・BBC・NBC News のスクリーンショット（スライド 2）は渡邉より提供で、スライド上に出典を明記。実在の人物の写真はこれ以外使っておらず、図はオリジナル。')
     ]
   },
 
@@ -565,36 +572,29 @@ export const slides = [
       <div class="sv-grid">
         <ol class="sv-time">
           <li class="reveal"><span class="sv-y">2018</span><p>${L('The NII team proposes an <b>AI-based method</b> to detect fake face videos automatically', 'NII のチームが、AI でフェイク顔映像を自動判定する手法を提案')}</p></li>
-          <li class="reveal"><span class="sv-y">${L('Sep 2021', '2021年9月')}</span><p>${L('<b>SYNTHETIQ: Synthetic video detector</b> is released by NII’s Global Research Center for Synthetic Media (Echizen, Yamagishi)', 'NII シンセティックメディア国際研究センター（越前・山岸）が <b>SYNTHETIQ: Synthetic video detector</b> を発表')}</p></li>
-          <li class="reveal"><span class="sv-y">${L('Jan 2023', '2023年1月')}</span><p>${L('Adopted by CyberAgent for celebrity deepfake detection — <b>Japan’s first practical deployment</b>; licensed to several Japanese companies', 'サイバーエージェントが著名人のディープフェイク検知に採用 — <b>国内初の実用例</b>。複数の国内企業に有償ライセンス')}</p></li>
+          <li class="reveal"><div class="sv-yrow"><span class="sv-y">${L('Sep 2021', '2021年9月')}</span><img class="sv-logo nii" src="${asset('nii-logo.png')}" alt="NII"></div><p>${L('<b>SYNTHETIQ: Synthetic video detector</b> is released by NII’s Global Research Center for Synthetic Media (Echizen, Yamagishi)', 'NII シンセティックメディア国際研究センター（越前・山岸）が <b>SYNTHETIQ: Synthetic video detector</b> を発表')}</p></li>
+          <li class="reveal"><div class="sv-yrow"><span class="sv-y">${L('Jan 2023', '2023年1月')}</span><img class="sv-logo ca" src="${asset('cyberagent-logo.png')}" alt="CyberAgent"></div><p>${L('Adopted by CyberAgent for celebrity deepfake detection — <b>Japan’s first practical deployment</b>; licensed to several Japanese companies', 'サイバーエージェントが著名人のディープフェイク検知に採用 — <b>国内初の実用例</b>。複数の国内企業に有償ライセンス')}</p></li>
         </ol>
-        <div class="sv-how reveal">
+        <div class="sv-how guide reveal">
           <p class="sv-k">${L('What it does', 'できること')}</p>
-          <div class="sv-flow">
-            <div class="sv-in"><span class="sv-thumb r" aria-hidden="true"></span><span class="sv-thumb f" aria-hidden="true"></span><p>${L('Upload a face video<br><em>via Web API</em>', '顔映像をアップロード<br><em>Web API で利用</em>')}</p></div>
-            <span class="sv-arrow" aria-hidden="true"></span>
-            <div class="sv-core"><b>SYNTHETIQ VISION</b><p>${L('deep-learning detector', '深層学習による判定')}</p><span class="sv-scan" aria-hidden="true"></span></div>
-            <span class="sv-arrow" aria-hidden="true"></span>
-            <div class="sv-out"><div class="sv-bars" aria-hidden="true">${[0.08, 0.12, 0.1, 0.62, 0.71, 0.66, 0.74, 0.69].map((v, i) => `<i style="--v:${v};--k:${i}" class="${v > 0.5 ? 'hi' : ''}"></i>`).join('')}</div><p>${L('fake score per frame<br><em>+ frame indices (v2)</em>', 'フレームごとの偽物スコア<br><em>+ フレーム番号（v2）</em>')}</p></div>
-          </div>
-          <ul class="sv-feat">
-            <li>${L('<b>Fully automatic</b> — learned from large data, no human analysis needed', '<b>完全自動</b> — 大量データで学習し、人による分析は不要')}</li>
-            <li>${L('<b>Robust to quality loss</b> — trained on many video qualities, so compressed or down-converted video still gets a reliable verdict', '<b>画質劣化に強い</b> — 様々な画質で学習しており、圧縮・ダウンコンバートした映像でも一定の信頼度で判定')}</li>
-            <li>${L('<b>Internals not disclosed</b> — training data and algorithm are not public', '<b>中身は非公開</b> — 学習データやアルゴリズムは公開されていない')}</li>
-          </ul>
-          <p class="sv-note">${L('Per-frame bars are illustrative', 'フレームごとの棒は説明用の値')}</p>
+          <p class="sv-desc">${L('Decides whether <b>face videos, face images and general images</b> were generated by AI — per face region for faces, over the whole image otherwise', '<b>顔映像・顔画像・一般画像</b>が AI などで生成されたものかを判定 — 顔は顔領域ごとに、一般画像は画像全体で判定')}</p>
+          <figure class="sv-shot">
+            <img src="${asset('sv-guide-example.jpg')}" alt="${L('SYNTHETIQ VISION output: a real face in a green box and a fake face in a red box', 'SYNTHETIQ VISION の出力例：本物の顔は緑の枠、偽物の顔は赤の枠')}">
+            <span class="sv-lab real">${L('real', '本物')}</span><span class="sv-lab fake">${L('fake', '偽物')}</span>
+          </figure>
+          <div class="sv-foot"><a class="sv-link" href="https://www.synthetiq.org/v4.0.0/" target="_blank" rel="noopener"><span aria-hidden="true">↗</span>synthetiq.org/v4.0.0</a><p class="sv-note">${L('Example from the API User Guide · the paper uses v2, which returns per-frame fake scores and frame indices', 'API ユーザーガイドの例 · 本研究で使う v2 はフレームごとの偽物スコアとフレーム番号を返す')}</p></div>
         </div>
       </div>
       ${takeaway(L('Accurate and practical — but to the operator it returns <b>a score, not a reason</b>.', '高精度で実用的 — しかし運用者に返るのは<b>理由ではなくスコア</b>。'))}`,
     notes: {
       en: [
         'There is already a practical answer, from our co-authors at NII: SYNTHETIQ VISION. The team proposed AI-based automatic detection of fake face videos in 2018, released SYNTHETIQ in 2021, and in 2023 CyberAgent adopted it for celebrity deepfake detection — the first practical deployment in Japan.',
-        'You upload a face video through a Web API; a deep-learning detector — fully automatic and robust to compression — returns a fake score. Version 2, which we use, returns a score for every frame plus the frame indices.',
+        'Through a Web API it decides whether face videos, face images or general images were generated by AI — per face region for faces. Here is the example from its user guide: the real face gets a green box, the fake one a red box. It is fully automatic and robust to compression. Version 2, which we use, returns a fake score for every frame plus the frame indices.',
         'It is accurate and practical. But its internals are not disclosed — so to the operator, it returns a score, not a reason.'
       ],
       ja: [
         'すでに実用的な解決策があります。共著者である NII のチームの SYNTHETIQ VISION です。チームは2018年に AI によるフェイク顔映像の自動判定を提案し、2021年に SYNTHETIQ を発表、2023年にはサイバーエージェントが著名人のディープフェイク検知に採用しました。国内初の実用例です。',
-        'Web API で顔映像をアップロードすると、完全自動で圧縮にも強い深層学習の判定器が偽物スコアを返します。本研究で使う v2 は、フレームごとのスコアとフレーム番号を返します。',
+        'Web API で、顔映像・顔画像・一般画像が AI で生成されたものかを判定します。顔は顔領域ごとに判定します。これはユーザーガイドの例で、本物の顔は緑の枠、偽物の顔は赤の枠で示されます。完全自動で、圧縮にも強い判定器です。本研究で使う v2 は、フレームごとの偽物スコアとフレーム番号を返します。',
         '高精度で実用的です。ただし中身は公開されていないので、運用者に返るのは理由ではなくスコアです。'
       ]
     },
@@ -603,6 +603,7 @@ export const slides = [
       paper('NII news release (13 Jan 2023): SYNTHETIQ VISION adopted for celebrity deepfake detection — nii.ac.jp/news/upload/nii_newsrelease_20230113.pdf', 'NII プレスリリース（2023年1月13日）：SYNTHETIQ VISION をタレントの Deepfake 映像検知に採用 — nii.ac.jp/news/upload/nii_newsrelease_20230113.pdf'),
       paper('JST A-STEP results (licensing; first practical use) — jst.go.jp/a-step/seika/ind_JPMJTM20LQ.html; JST interview (2018 proposal) — jst.go.jp/kisoken/aip/jyonetsu/interview/r04/echizen.html', 'JST A-STEP 成果（有償ライセンス、国内初の実用例）— jst.go.jp/a-step/seika/ind_JPMJTM20LQ.html、JST インタビュー（2018年の提案）— jst.go.jp/kisoken/aip/jyonetsu/interview/r04/echizen.html'),
       paper('MIC White Paper 2023 (fully automatic; robust to compression / down-conversion) — soumu.go.jp/johotsusintokei/whitepaper/ja/r05/html/nd123510.html; Nazology (Sep 2023: training data and algorithm not public)', '総務省 令和5年版 情報通信白書（完全自動、圧縮・ダウンコンバートに強い）— soumu.go.jp/johotsusintokei/whitepaper/ja/r05/html/nd123510.html、ナゾロジー（2023年9月：学習データとアルゴリズムは非公開）'),
+      paper('SYNTHETIQ VISION API User Guide — synthetiq.org/v4.0.0 (v4.0.0, released 30 Sep 2026): supported media and per-face-region detection; example image provided by Ko.', 'SYNTHETIQ VISION API ユーザーガイド — synthetiq.org/v4.0.0（v4.0.0、2026年9月30日公開）：対応メディアと顔領域ごとの判定、例の画像は渡邉より提供。'),
       paper('WIFS paper §III-A: SV v2 returns per-frame fake scores and frame indices. Other facts on this slide are not from the WIFS paper.', 'WIFS 論文 §III-A：SV v2 はフレームごとの偽物スコアとフレーム番号を返す。このスライドのそれ以外の事実は WIFS 論文の内容ではない。')
     ]
   },
@@ -612,58 +613,34 @@ export const slides = [
     section: 0,
     minutes: 1,
     html: () => `
-      ${head(L('Motivation', '背景'), L('Deepfake detectors increasingly guard identity verification but remain <span class="accent">black boxes</span>',
-                                         '本人確認を守るディープフェイク検出器は<span class="accent">ブラックボックス</span>として使われている'))}
+      ${head(L('Motivation', '背景'), L('SYNTHETIQ VISION is a very nice solution but remains a <span class="accent">black box</span>',
+                                         'SYNTHETIQ VISION は優れた解決策だが、<span class="accent">ブラックボックス</span>のまま'))}
       <div class="pipeline-mini anim reveal">
         <div class="pm-node pm-video">
-          <div class="enroll">
-            <video class="ev real" src="${asset('video/real.mp4')}" poster="${asset('video/real-poster.jpg')}" muted loop playsinline autoplay preload="auto" aria-label="${L('Real enrollment video', '本物の登録用動画')}"></video>
+          <div class="enroll only">
             <video class="ev fake" src="${asset('video/fake-faceswap.mp4')}" poster="${asset('video/fake-faceswap-poster.jpg')}" muted loop playsinline autoplay preload="auto" aria-label="${L('Face-swap deepfake enrollment video', 'フェイススワップの偽の登録用動画')}"></video>
-            <span class="ev-tag real">${L('REAL', '本物')}</span>
             <span class="ev-tag fake">${L('FAKE · swap', '偽物 · スワップ')}</span>
           </div>
-          <span class="pm-lab">${L('Enrollment<br>video', '登録用の<br>動画')}</span>
+          <span class="pm-lab">${L('Enrollment video', '登録用の動画')}</span>
         </div>
-        <span class="pm-arrow pkt" style="--k:0" aria-hidden="true"></span>
+        <span class="pm-arrow pkt fake" style="--k:0" aria-hidden="true"></span>
         <div class="pm-node box"><span class="q">?</span><span>${L('Proprietary detector<br><em>internals hidden</em>', '商用の検出器<br><em>内部は非公開</em>')}</span><span class="shimmer" aria-hidden="true"></span></div>
         <span class="pm-arrow" style="--k:1" aria-hidden="true"></span>
-        <div class="pm-node score"><b class="sc"><span class="sc-real">${count(0.81, { dec: 2, delay: 1200 })}</span><span class="sc-fake" data-step="1">${count(0.07, { dec: 2, delay: 900 })}</span></b><span>${L('fake-probability<br>score only <em>(τ = 0.13)</em>', '返るのは偽物確率の<br>スコアだけ <em>（τ = 0.13）</em>')}</span><span class="why">${L('“but why?” — no cues, no evidence', '「なぜ？」— 理由も根拠も返らない')}</span></div>
-        <span class="pm-arrow" style="--k:2" aria-hidden="true"></span>
-        <div class="pm-node"><span class="decide"><span class="ok">${L('✕ real person rejected', '✕ 本物の人を拒否')}</span><span class="bad">${L('✕ fake admitted', '✕ 偽物を通過')}</span></span></div>
+        <div class="pm-node score"><b class="sc">${count(0.98, { dec: 2, delay: 1200 })}</b><span>${L('fake-probability<br>score only <em>(τ = 0.13)</em>', '返るのは偽物確率の<br>スコアだけ <em>（τ = 0.13）</em>')}</span><span class="why">${L('“but why?” — no cues, no evidence', '「なぜ？」— 理由も根拠も返らない')}</span></div>
       </div>
-      <p class="pm-cap reveal">${L('Example clips: a real video and a face-swap deepfake (SimSwap) · scores are illustrative, not detector outputs on these clips', '映像の例：本物の動画とフェイススワップのディープフェイク（SimSwap）· スコアは説明用の値で、この映像に対する検出器の実際の出力ではない')}</p>
-      <div class="two-col errs">
-        <div class="card err fa">
-          <p class="card-k">${L('False alarm <em>(false positive)</em>', '誤警報 <em>（偽陽性）</em>')}</p>
-          <h3>${L('A real person is rejected', '本物の人が拒否される')}</h3>
-          <p class="verdict"><span class="truth real">${L('real video', '本物の動画')}</span><span class="vd-arrow" aria-hidden="true">→</span><span class="judge fake">${L('judged fake', '偽物と判定')}</span></p>
-          <p>${L('Hurts usability and fairness — the first example above', '使いやすさと公平性を損なう — 最初の例')}</p>
-        </div>
-        <div class="card err strong" data-step="1">
-          <p class="card-k">${L('Miss <em>(false negative)</em>', '見逃し <em>（偽陰性）</em>')}</p>
-          <h3>${L('A deepfake gets through', 'ディープフェイクが通過する')}</h3>
-          <p class="verdict"><span class="truth fake">${L('fake video', '偽物の動画')}</span><span class="vd-arrow" aria-hidden="true">→</span><span class="judge real">${L('judged real', '本物と判定')}</span></p>
-          <p>${L('Security breach — the example above', 'セキュリティ侵害 — いまの例')}</p>
-        </div>
-      </div>
-      <div class="constraints" data-step="2">
-        <div><span class="num">1</span><p>${L('<b>Cannot be retrained on demand.</b> New generators appear; the operator has no access to the model.',
-                                            '<b>必要なときに再学習できない。</b>新しい生成手法が次々に現れても、運用者はモデルに手を出せない。')}</p></div>
-        <div><span class="num">2</span><p>${L('<b>Pooled metrics hide failures.</b> A high ROC AUC can coexist with one generator family scoring below threshold.',
-                                            '<b>全体の指標が失敗を隠す。</b>ROC AUC が高くても、特定の生成手法ファミリーだけが閾値を下回っていることがある。')}</p></div>
-      </div>`,
+      <p class="pm-cap reveal">${L('Example clip: a face-swap deepfake (SimSwap) · the score is illustrative, not the detector’s output on this clip', '映像の例：フェイススワップのディープフェイク（SimSwap）· スコアは説明用の値で、この映像に対する検出器の実際の出力ではない')}</p>`,
     notes: {
       en: [
-        'Deepfake detectors are now screening components in identity verification and onboarding.',
-        'In practice the detector is often a third-party component: the operator submits a video and gets back a single fake-probability score — no facial cues, no evidence. Here a real enrollment video goes in, but gets a high score, 0.81, above the threshold — so a real person is rejected. That is a false alarm: it hurts usability and fairness.',
-        '[click] Now a face-swap deepfake goes in. Its score, 0.07, is below the threshold, so it is accepted. That is the opposite error, a miss — a deepfake gets through, a security breach. And in neither case does the operator learn why. (The scores here are illustrative.)',
-        '[click] Two properties make this hard. First, you cannot retrain the detector when new generators appear. Second, pooled metrics hide failures: the AUC can look fine while one whole generator family slips under the threshold.'
+        'SYNTHETIQ VISION works well — but look at what the operator actually gets.',
+        'A face-swap deepfake goes in as an enrollment video. The detector is a third-party component, its internals hidden. What comes back is a single fake-probability score: 0.98, far above the threshold — the fake is caught with high confidence.',
+        'But that is all. No facial cues, no evidence: the operator cannot say why the video is fake, and when a fake slips through, cannot say why it was missed. (The score here is illustrative.)',
+        'Two properties make this hard. First, you cannot retrain the detector when new generators appear. Second, pooled metrics hide failures: the AUC can look fine while one whole generator family slips under the threshold.'
       ],
       ja: [
-        'ディープフェイク検出器は、本人確認やオンボーディングのスクリーニングに組み込まれるようになっています。',
-        '実際には検出器は外部の製品であることが多く、運用者は動画を送って偽物確率のスコアを1つ受け取るだけで、顔のどこを見たのかも、根拠も返ってきません。ここでは本物の登録用動画が入力されますが、スコアは 0.81 で閾値を上回り、本物の人が拒否されます。これが「誤警報」で、使いやすさと公平性を損ないます。',
-        '[click] 次にフェイススワップのディープフェイクを入力します。スコアは 0.07 で閾値を下回り、受理されてしまいます。これが逆の誤りの「見逃し」で、ディープフェイクが通ってしまうセキュリティ侵害です。どちらの場合も、運用者には理由が分かりません。（ここでのスコアは説明用の値です。）',
-        '[click] 難しさは2つあります。1つは、新しい生成手法が出ても検出器を再学習できないこと。もう1つは、全体の指標が失敗を隠すことで、AUC が良く見えても、ある生成手法ファミリー全体が閾値をすり抜けていることがあります。'
+        'SYNTHETIQ VISION はよく機能します。ただ、運用者が実際に受け取るものを見てください。',
+        'フェイススワップのディープフェイクを登録用動画として入力します。検出器は外部の製品で、内部は非公開です。返ってくるのは偽物確率のスコア 1 つだけで、0.98 と閾値を大きく上回り、偽物を高い確信度で検出できています。',
+        'しかし、それだけです。顔のどこを見たのかも根拠も返ってこないので、運用者はなぜ偽物なのかを説明できず、見逃したときにもその理由が分かりません。（ここでのスコアは説明用の値です。）',
+        '難しさは2つあります。1つは、新しい生成手法が出ても検出器を再学習できないこと。もう1つは、全体の指標が失敗を隠すことで、AUC が良く見えても、ある生成手法ファミリー全体が閾値をすり抜けていることがあります。'
       ]
     },
     sources: [paper('Paper §I Introduction', '論文 §I はじめに')]
@@ -671,43 +648,58 @@ export const slides = [
 
   // 5 ─────────────────────────────────────────────
   {
-    title: ['Research gap and questions', '研究の空白と研究課題'],
+    title: ['Research gap', '研究の空白'],
     section: 0,
-    minutes: 0.75,
+    minutes: 0.5,
     html: () => `
       ${head(L('Motivation', '背景'), L('What is missing: <span class="accent">detector-independent evidence</span> attached to a frozen decision',
                                          '足りないもの：固定された判定に添える<span class="accent">検出器に依存しない根拠</span>'))}
-      <div class="gap-grid">
+      <div class="gap-grid solo">
         <div class="gap-col">
           <div class="mini-card no reveal"><div class="gap-ill">${gapSaliency()}<span class="mark">✕</span></div><div><h3>${L('Saliency explanations', '顕著性マップによる説明')}</h3><p>${L('e.g. Grad-CAM heatmaps — computed from model internals, so impossible on a proprietary detector', 'Grad-CAM などのヒートマップ。モデル内部から計算するため、商用の検出器では作れない')}</p></div></div>
           <div class="mini-card no reveal"><div class="gap-ill">${gapFiqa()}<span class="mark">✕</span></div><div><h3>${L('Face image quality assessment', '顔画像品質評価（FIQA）')} <span class="h3-eg">${L('e.g. SER-FIQ', '例：SER-FIQ')}</span></h3><p>${L('Built for face recognition, not manipulation — outputs <em class="one">only one quality score</em>, which cannot tell fake from real', '顔認証用で、改ざん検出用ではない。出力は<em class="one">1つの品質スコアだけ</em>で、本物と偽物を分けられない')}</p></div></div>
           <div class="mini-card yes reveal"><div class="gap-ill">${gapOfiq()}<span class="mark">✓</span></div><div><h3>${L('Our idea', '本研究のアイデア')}</h3><p>${L('Keep all <b>28 standardized OFIQ measurements</b> as forensic evidence next to the detector score — no access to the detector needed', '標準化された <b>OFIQ の28の計測値</b>をすべて、検出器のスコアに添えるフォレンジックな根拠として使う。検出器の内部は不要')}</p></div></div>
         </div>
-        <div class="rq-col">
-          <p class="rq-start reveal"><span>${L('Starting point', '出発点')}</span>${L('A <b>family-aware audit</b> of a commercial detector', '商用検出器の<b>生成手法ファミリー別の監査</b>')}</p>
-          <ol class="contrib rq">
-            <li class="reveal"><span class="c">RQ1</span><div><p>${L('Can face-quality measurements explain <b>why</b> the detector catches lip-sync but misses avatars?', '顔画像品質の計測値で、検出器がリップシンクは捉えるのにアバターを見逃す<b>理由</b>を説明できるか？')}</p></div></li>
-            <li class="reveal"><span class="c">RQ2</span><div><p>${L('Fused with the detector score, can this evidence <b>recover the missed fakes</b> — without retraining?', '検出器のスコアと融合すれば、再学習なしで<b>見逃しを回復</b>できるか？')}</p></div></li>
-            <li class="reveal"><span class="c">RQ3</span><div><p>${L('Does the gain hold for <b>generators never seen</b> in training?', '学習で<b>見ていない生成手法</b>でも効果は保たれるか？')}</p></div></li>
-          </ol>
-        </div>
       </div>`,
     notes: {
       en: [
         'Saliency methods like Grad-CAM draw a heatmap of where the model looked — but they compute it from the model internals, so they do not work on a proprietary detector. Face image quality assessment — for example SER-FIQ — is detector-independent, but it predicts whether a face is usable for recognition — and it squeezes everything into one quality score. One number cannot separate fakes from reals.',
-        'Our idea: keep all 28 standardized OFIQ measurements — a whole profile, not one number — and attach them to the frozen decision. They are computed from the video alone, so we never need to open the detector.',
-        'We start with a family-aware audit of a commercial detector, and then ask three questions: can quality explain its failures, can it recover them without retraining, and does that hold for generators never seen in training?'
+        'Our idea: keep all 28 standardized OFIQ measurements — a whole profile, not one number — and attach them to the frozen decision. They are computed from the video alone, so we never need to open the detector.'
       ],
       ja: [
         'Grad-CAM のような顕著性マップは、モデルがどこを見たかをヒートマップで示しますが、モデル内部から計算するので、商用の検出器には使えません。SER-FIQ などの顔画像品質評価は検出器に依存しませんが、目的は顔認証に使えるかの判定で、しかも出力はすべてをまとめた1つの品質スコアだけです。数値1つでは偽物と本物を分けられません。',
-        '私たちのアイデアは、標準化された OFIQ の28の計測値をすべて残し、1つの数値ではなくプロファイルとして、固定された判定に添えることです。映像だけから計算できるので、検出器を開ける必要はありません。',
-        'まず商用検出器をファミリー別に監査し、そのうえで3つの問いを立てます。品質で失敗を説明できるか、再学習なしで回復できるか、そして学習で見ていない生成手法でもそれが成り立つか、です。'
+        '私たちのアイデアは、標準化された OFIQ の28の計測値をすべて残し、1つの数値ではなくプロファイルとして、固定された判定に添えることです。映像だけから計算できるので、検出器を開ける必要はありません。'
       ]
     },
-    sources: [paper('Paper §I Introduction (contributions C1–C3), §II Related work, §IV-B', '論文 §I はじめに（貢献 C1–C3）、§II 関連研究、§IV-B')]
+    sources: [paper('Paper §II Related work, §IV-B', '論文 §II 関連研究、§IV-B')]
   },
 
   // 6 ─────────────────────────────────────────────
+  {
+    title: ['Research questions', '研究課題'],
+    section: 0,
+    minutes: 0.5,
+    html: () => `
+      ${head(L('Motivation · Research questions', '背景 · 研究課題'), L('Three questions about a <span class="accent">black-box detector</span>', '<span class="accent">ブラックボックスの検出器</span>に対する3つの問い'))}
+      <div class="rq-page">
+          <ol class="contrib rq">
+            <li class="reveal"><span class="c">RQ1</span><div><p>${L('Can face-quality measurements explain <b>why</b> the detector catches — or misses — deepfakes?', '顔画像品質の計測値で、検出器がディープフェイクを捉える・見逃す<b>理由</b>を説明できるか？')}</p></div></li>
+            <li class="reveal"><span class="c">RQ2</span><div><p>${L('Can this evidence <b>improve</b> a black-box detector without retraining it?', 'この根拠で、ブラックボックスの検出器を再学習なしで<b>改善</b>できるか？')}</p></div></li>
+            <li class="reveal"><span class="c">RQ3</span><div><p>${L('Does the improvement <b>generalize</b> to unseen generators?', 'その改善は、未知の生成手法にも<b>汎化</b>するか？')}</p></div></li>
+          </ol>
+      </div>`,
+    notes: {
+      en: [
+        'We ask three questions about the black-box detector. Can face quality explain why it catches or misses deepfakes? Can this evidence improve it without retraining? And does that improvement generalize to unseen generators?'
+      ],
+      ja: [
+        'ブラックボックスの検出器について、3つの問いを立てます。顔画像品質で、ディープフェイクを捉える・見逃す理由を説明できるか。その根拠で、再学習なしに検出器を改善できるか。そしてその改善は、未知の生成手法にも汎化するか。'
+      ]
+    },
+    sources: [paper('Paper §I Introduction (research questions, contributions C1–C3)', '論文 §I はじめに（研究課題、貢献 C1–C3）')]
+  },
+
+  // 7 ─────────────────────────────────────────────
   {
     title: ['OFIQ — standardized face-quality evidence', 'OFIQ — 標準化された顔画像品質の根拠'],
     section: 1,
@@ -768,13 +760,13 @@ export const slides = [
     ]
   },
 
-  // 7 ─────────────────────────────────────────────
+  // 8 ─────────────────────────────────────────────
   {
     title: ['DeepSpeak v2 dataset', 'DeepSpeak v2 データセット'],
     section: 1,
     minutes: 0.75,
     html: () => `
-      ${head(L('Method · Data', '手法 · データ'), L('DeepSpeak v2: talking-head videos from three generator families', 'DeepSpeak v2：3つの生成手法ファミリーによる話者動画'))}
+      ${head(L('Method · Data', '手法 · データ'), L('Dataset Comparison: Real, Lip-sync, Avatar, Face-swap', 'データセットの比較：本物・リップシンク・アバター・フェイススワップ'))}
       <div class="data-grid">
         <table class="data-table reveal">
           <thead><tr><th>${L('Family', 'ファミリー')}</th><th>${L('Generator', '生成手法')}</th><th class="r">${L('Videos', '動画数')}</th><th aria-label="Share"></th></tr></thead>
@@ -812,7 +804,7 @@ export const slides = [
     sources: [paper('Paper §III-A Dataset and pipeline, Table I, §II Related work', '論文 §III-A データセットとパイプライン、Table I、§II 関連研究')]
   },
 
-  // 8 ─────────────────────────────────────────────
+  // 9 ─────────────────────────────────────────────
   {
     title: ['Pipeline and evaluation protocol', 'パイプラインと評価手順'],
     section: 1,
@@ -861,28 +853,6 @@ export const slides = [
       ]
     },
     sources: [paper('Paper §III-A, §III-C Baseline and fusion models', '論文 §III-A、§III-C ベースラインと融合モデル')]
-  },
-
-  // 9 ─────────────────────────────────────────────
-  {
-    title: ['Two ways to read the quality evidence', '品質の根拠の2つの読み方'],
-    section: 1,
-    minutes: 1,
-    html: () => `
-      ${head(L('Method · Fusion models', '手法 · 融合モデル'), L('Two ways to read the quality evidence: <span class="accent">a profile</span> or <span class="accent">a sequence</span>', '品質の根拠の2つの読み方：<span class="accent">プロファイル</span>か<span class="accent">系列</span>か'))}
-      ${modelViz()}
-      ${takeaway(L('Both models only add inputs next to the frozen score — the detector itself is never modified.', 'どちらのモデルも、固定されたスコアの横に入力を足すだけ — 検出器そのものには手を加えない。'))}`,
-    notes: {
-      en: [
-        'Two ways to read the evidence. LightGBM summarizes each video into one quality profile: the average of each of the 28 measures, how much it fluctuates, plus the detector\'s score — 57 features. It had the best held-out AUC among four tree models.',
-        'The GRU keeps the frames in order and reads how quality changes over time, not just how much. Either way, the detector itself is never modified.'
-      ],
-      ja: [
-        '根拠の読み方は2通りです。LightGBM は各動画を1つの品質プロファイルに要約します。28 計測値それぞれの平均、どれだけ揺れるか、そして検出器のスコアで 57 特徴です。4種類の木モデルの中で検証 AUC が最良でした。',
-        'GRU はフレームの順番を保ったまま、品質の量だけでなく、どう変化するかを読みます。どちらの場合も、検出器そのものには手を加えません。'
-      ]
-    },
-    sources: [paper('Paper §III-C Baseline and fusion models', '論文 §III-C ベースラインと融合モデル')]
   },
 
   // 10 ────────────────────────────────────────────
@@ -1279,5 +1249,27 @@ export const slides = [
       ]
     },
     sources: [paper('Author list and affiliations', '著者と所属')]
+  },
+
+  // 21 ────────────────────────────────────────────
+  {
+    title: ['Appendix · Two ways to read the quality evidence', '付録 · 品質の根拠の2つの読み方'],
+    section: null,
+    minutes: 0,
+    html: () => `
+      ${head(L('Appendix · Fusion models', '付録 · 融合モデル'), L('Two ways to read the quality evidence: <span class="accent">a profile</span> or <span class="accent">a sequence</span>', '品質の根拠の2つの読み方：<span class="accent">プロファイル</span>か<span class="accent">系列</span>か'))}
+      ${modelViz()}
+      ${takeaway(L('Both models only add inputs next to the frozen score — the detector itself is never modified.', 'どちらのモデルも、固定されたスコアの横に入力を足すだけ — 検出器そのものには手を加えない。'))}`,
+    notes: {
+      en: [
+        'Two ways to read the evidence. LightGBM summarizes each video into one quality profile: the average of each of the 28 measures, how much it fluctuates, plus the detector\'s score — 57 features. It had the best held-out AUC among four tree models.',
+        'The GRU keeps the frames in order and reads how quality changes over time, not just how much. Either way, the detector itself is never modified.'
+      ],
+      ja: [
+        '根拠の読み方は2通りです。LightGBM は各動画を1つの品質プロファイルに要約します。28 計測値それぞれの平均、どれだけ揺れるか、そして検出器のスコアで 57 特徴です。4種類の木モデルの中で検証 AUC が最良でした。',
+        'GRU はフレームの順番を保ったまま、品質の量だけでなく、どう変化するかを読みます。どちらの場合も、検出器そのものには手を加えません。'
+      ]
+    },
+    sources: [paper('Paper §III-C Baseline and fusion models', '論文 §III-C ベースラインと融合モデル')]
   }
 ];

@@ -1271,3 +1271,115 @@ html[lang="ja"] .cp-tag { letter-spacing: 0; }
 .foot-logos .fl-nii { height: 32px; }
 /* the closing slide already shows the large logos: hide the footer copy there */
 .on-closing #footer .foot-logos, .closing .print-footer .foot-logos { visibility: hidden; }
+/* slide 2: headline-only cases */
+.cases.four.brief { gap: 22px; }
+.cases.four.brief .case { grid-template-columns: 200px 1fr; align-items: center; gap: 30px; padding: 26px 30px; }
+.cases.four.brief .case-art { padding-top: 0; }
+.cases.four.brief .case-art svg { width: 200px; }
+.cases.four.brief .case-when { margin-bottom: 8px; }
+.cases.four.brief .case h3 { font-size: 27px; line-height: 1.35; margin-top: 0; }
+/* SV slide: organisation logos on the timeline */
+.sv-yrow { display: flex; align-items: center; gap: 14px; }
+.sv-logo { display: block; height: 30px; width: auto; }
+.sv-logo.ca { height: 24px; }
+/* SV slide: user-guide example replaces the flow */
+.sv-how.guide { gap: 12px; padding: 20px 26px 16px; }
+.sv-desc { margin: 0; font-size: 18px; line-height: 1.45; color: var(--ink-2); }
+.sv-shot { position: relative; margin: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.sv-shot img { display: block; width: 100%; height: auto; }
+.sv-lab { position: absolute; top: 12px; padding: 3px 12px; border-radius: 6px; font-size: 15px; font-weight: 700; color: #fff; }
+.sv-lab.real { left: 12px; background: #2f9e44; }
+.sv-lab.fake { left: calc(50% + 12px); background: var(--accent); }
+.slide.active .sv-lab { animation: pop .4s cubic-bezier(.3, 1.6, .5, 1) both 1s; }
+.slide.active .sv-lab.fake { animation-delay: 1.3s; }
+.sv-how.guide .sv-note { margin: 0; text-align: left; }
+.sv-shot img { max-height: 330px; object-fit: cover; }
+/* SV slide: larger timeline text */
+.sv-time p { font-size: 24px; line-height: 1.42; }
+.sv-y { font-size: 20px; }
+.sv-logo { height: 36px; }
+.sv-logo.ca { height: 28px; }
+.sv-time li::before { top: 9px; width: 18px; height: 18px; left: -27px; }
+.sv-foot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.sv-link { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 99px; background: #fff; border: 1.5px solid var(--accent); color: var(--accent); font-family: var(--mono); font-size: 15px; font-weight: 500; text-decoration: none; }
+.sv-link:hover { background: var(--accent-soft); }
+.sv-foot .sv-note { flex: 1; min-width: 300px; }
+@media print { .sv-link { border-color: var(--accent); } }
+
+/* research questions on their own slide */
+.rq-page { display: flex; flex-direction: column; gap: 20px; max-width: 1240px; }
+.rq-page .rq-start { font-size: 24px; padding: 14px 22px; align-self: flex-start; }
+.rq-page .rq-start span { font-size: 16px; }
+.rq-page .contrib { gap: 22px; }
+.rq-page .contrib.rq li { padding: 28px 34px; gap: 30px; }
+.rq-page .contrib.rq .c { min-width: 76px; font-size: 30px; }
+.rq-page .contrib.rq p { font-size: 30px; line-height: 1.4; }
+/* research gap alone: three cards side by side */
+.gap-grid.solo { grid-template-columns: 1fr; }
+.gap-grid.solo .gap-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+.gap-grid.solo .mini-card { flex-direction: column; align-items: stretch; gap: 18px; padding: 24px 26px 26px; }
+.gap-grid.solo .gap-ill { width: 100%; max-width: 330px; align-self: center; }
+.gap-grid.solo .gap-svg { width: 100%; }
+.gap-grid.solo .mini-card h3 { font-size: 26px; }
+.gap-grid.solo .mini-card p { font-size: 20px; }
+.gap-grid.solo { flex: none; }
+/* slide 4: the pipeline alone, larger */
+.pipeline-mini.anim { padding: 40px 40px 34px; gap: 22px; margin: 0; }
+.pipeline-mini.anim .pm-video { flex-direction: column; gap: 12px; text-align: center; }
+.pipeline-mini.anim .enroll { width: 230px; height: 230px; border-radius: 16px; box-shadow: 0 0 0 4px #2f7d4f; }
+.slide:not([data-step="0"]) .pipeline-mini.anim .enroll { box-shadow: 0 0 0 4px var(--accent); }
+.pipeline-mini.anim .ev-tag { left: 10px; top: 10px; font-size: 16px; padding: 3px 10px; }
+.pipeline-mini.anim .pm-lab br { display: none; }
+.pipeline-mini.anim .pm-node { font-size: 26px; }
+.pipeline-mini.anim .pm-node.box { padding: 20px 26px; }
+.pipeline-mini.anim .pm-node.box em { font-size: 19px; }
+.pipeline-mini.anim .pm-node .q { width: 54px; height: 54px; font-size: 32px; }
+.pipeline-mini.anim .pm-node.score b { font-size: 52px; }
+.pipeline-mini.anim .pm-node.score em { font-size: 17px; }
+.pipeline-mini.anim .decide { font-size: 26px; padding: 14px 22px; min-width: 200px; }
+.pipeline-mini.anim .pm-arrow.pkt::before { width: 52px; height: 52px; top: -26px; }
+.slide .pm-cap { margin-top: 0; font-size: 15px; }
+/* slide 2: BBC screenshot for the Brad Pitt case */
+.cases.four.brief .case.shot { grid-template-columns: 250px 1fr; }
+.case-shot { display: block; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 4px 14px rgba(30, 32, 36, .1); }
+.case-shot img { display: block; width: 100%; height: auto; }
+.case-cite { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.case-cite a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+/* slide 2: taller case cards */
+.cases.four.brief { gap: 26px; }
+.cases.four.brief .case { min-height: 260px; padding: 30px 32px; grid-template-columns: 230px 1fr; }
+.cases.four.brief .case.shot { grid-template-columns: 300px 1fr; }
+.cases.four.brief .case-art svg { width: 230px; }
+/* slide 4: detector box hugs its text */
+.pipeline-mini.anim .pm-node.box { flex: none; white-space: nowrap; }
+.pipeline-mini.anim { gap: 14px; }
+.pipeline-mini.anim .decide { font-size: 24px; padding: 12px 18px; min-width: 180px; }
+.pipeline-mini.anim .pm-arrow { min-width: 24px; }
+/* slide 4: fake-only example ending in the score */
+.enroll.only .ev.fake, .enroll.only .ev-tag.fake { opacity: 1; }
+.pipeline-mini.anim .enroll.only { box-shadow: 0 0 0 4px var(--accent); }
+.pm-arrow.pkt.fake::before { background-image: url("assets/video/fake-faceswap-poster.jpg"); box-shadow: 0 0 0 2.5px var(--accent); }
+.pipeline-mini.anim { justify-content: flex-start; }
+.pipeline-mini.anim .pm-node.score b { font-size: 64px; }
+/* slide 4: larger "but why?" bubble */
+.pipeline-mini.anim .why { font-size: 25px; padding: 10px 20px; border-width: 2px; top: calc(100% + 20px); left: auto; right: 0; }
+.pipeline-mini.anim .why::before { left: 40px; top: -9px; width: 14px; height: 14px; border-width: 2px; }
+.rq-page { max-width: none; width: 100%; }
+/* slide 2: one case first, then all four */
+.case-stage { display: grid; }
+.case-stage > * { grid-area: 1 / 1; }
+.case-hero { display: grid; grid-template-columns: 460px 1fr; gap: 56px; align-items: center; padding: 34px 48px; border: 1px solid var(--line); border-radius: 22px; background: #fff; transition: opacity .45s ease, transform .45s ease; }
+.slide:not([data-step="0"]) .case-hero { opacity: 0; transform: scale(.97); pointer-events: none; }
+.hero-img { margin: 0; }
+.hero-img img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 6px 24px rgba(30, 32, 36, .14); }
+.hero-img figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.hero-text .case-when { font-size: 20px; margin-bottom: 18px; }
+.hero-text .case-tag { font-size: 18px; padding: 4px 14px; }
+.hero-text h3 { font-size: 48px; line-height: 1.25; }
+.hero-text .case-cite { font-size: 17px; margin-top: 20px; }
+.slide.active .case-hero .hero-img { animation: modalIn .6s cubic-bezier(.3, 1.3, .5, 1) both .3s; }
+.slide.active .case-hero .hero-text { animation: fadeIn .6s ease both .7s; }
+.cases.four.brief[data-step] { align-self: center; }
+@media print { .case-hero { display: none; } }
+.reduce-motion .slide:not([data-step="0"]) .case-hero { display: none; }
+.case-stage .cases[data-step]:not(.shown) { pointer-events: none; }
