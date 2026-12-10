@@ -1017,7 +1017,7 @@ export const slides = [
     section: 2,
     minutes: 1.25,
     html: () => `
-      ${head(L('Results · RQ3 Generalization', '結果 · RQ3 汎化'), L('The gain transfers within a family — <span class="accent">an unseen family reverses it</span>', '改善はファミリー内では残る — <span class="accent">未知のファミリーでは逆転</span>'),
+      ${head(L('Results · RQ3 Generalization', '結果 · RQ3 汎化'), L('Still remains challenging against <span class="accent">unseen family datasets</span>', '<span class="accent">未知のファミリーのデータセット</span>には、依然として課題が残る'),
              L('The identity split stops subject leakage, not generator leakage — so generators are held out on purpose.', '人物単位の分割は被写体の漏れは防ぐが、生成手法の漏れは防げない — そこで生成手法を意図的に除外する。'))}
       <div class="shift-grid">
         <div class="shift-col">
@@ -1048,9 +1048,7 @@ export const slides = [
             <p>${L('The gain reverses: macro AUC <b>drops</b>. Avatar fold: AUC only 0.723 → 0.729, though fake recall still 0.269 → 0.422', '改善は逆転し、マクロ AUC は<b>下がる</b>。アバター除外時：AUC は 0.723 → 0.729 のみ、偽物の再現率は 0.269 → 0.422')}</p>
           </div>
         </div>
-      </div>
-      ${takeawayAt(2, L('Not a zero-shot solution: quality evidence helps where family evidence exists. Identity-disjoint testing alone can overstate robustness.',
-                        'ゼロショットではない：効くのはファミリーの根拠がある場合だけ。人物単位のテストだけでは頑健性を過大評価しうる。'))}`,
+      </div>`,
     notes: {
       en: [
         'The identity split stops subject leakage, but not generator leakage — so we held generators out on purpose, in two ways.',
