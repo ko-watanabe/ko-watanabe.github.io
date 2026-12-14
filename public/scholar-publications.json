@@ -7,7 +7,7 @@
     "citations": 40,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:ULOm3_A8WrAC",
     "citationForView": "AluAUmEAAAAJ:ULOm3_A8WrAC",
-    "dateOrder": 48,
+    "dateOrder": 53,
     "bibtex": null
   },
   {
@@ -15,10 +15,10 @@
     "authors": "R Morita, K Watanabe, J Zhou, A Dengel, S Ishimaru",
     "venue": "Proceedings of the Augmented Humans International Conference 2025, 289–301",
     "year": "2025",
-    "citations": 35,
+    "citations": 36,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:j3f4tGmQtD8C",
     "citationForView": "AluAUmEAAAAJ:j3f4tGmQtD8C",
-    "dateOrder": 33,
+    "dateOrder": 38,
     "bibtex": null
   },
   {
@@ -29,7 +29,7 @@
     "citations": 34,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:W7OEmFMy1HYC",
     "citationForView": "AluAUmEAAAAJ:W7OEmFMy1HYC",
-    "dateOrder": 58,
+    "dateOrder": 63,
     "bibtex": null
   },
   {
@@ -37,10 +37,10 @@
     "authors": "D Dembinsky, A Lucieri, S Frolov, H Najjar, K Watanabe, A Dengel",
     "venue": "Transactions on Machine Learning Research",
     "year": "2025",
-    "citations": 24,
+    "citations": 25,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:hMod-77fHWUC",
     "citationForView": "AluAUmEAAAAJ:hMod-77fHWUC",
-    "dateOrder": 27,
+    "dateOrder": 32,
     "bibtex": null
   },
   {
@@ -51,7 +51,7 @@
     "citations": 20,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:qjMakFHDy7sC",
     "citationForView": "AluAUmEAAAAJ:qjMakFHDy7sC",
-    "dateOrder": 61,
+    "dateOrder": 66,
     "bibtex": null
   },
   {
@@ -62,7 +62,18 @@
     "citations": 20,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:2osOgNQ5qMEC",
     "citationForView": "AluAUmEAAAAJ:2osOgNQ5qMEC",
-    "dateOrder": 64,
+    "dateOrder": 69,
+    "bibtex": null
+  },
+  {
+    "title": "PupilSense: A Novel Application for Webcam-Based Pupil Diameter Estimation",
+    "authors": "V Shah, K Watanabe, B Moser, A Dengel",
+    "venue": "Proceedings of the 2025 Symposium on Eye Tracking Research and Applications …",
+    "year": "2025",
+    "citations": 19,
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:JV2RwH3_ST0C",
+    "citationForView": "AluAUmEAAAAJ:JV2RwH3_ST0C",
+    "dateOrder": 37,
     "bibtex": null
   },
   {
@@ -73,18 +84,18 @@
     "citations": 19,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:9yKSN-GCB0IC",
     "citationForView": "AluAUmEAAAAJ:9yKSN-GCB0IC",
-    "dateOrder": 55,
+    "dateOrder": 60,
     "bibtex": null
   },
   {
-    "title": "PupilSense: A Novel Application for Webcam-Based Pupil Diameter Estimation",
-    "authors": "V Shah, K Watanabe, B Moser, A Dengel",
-    "venue": "Proceedings of the 2025 Symposium on Eye Tracking Research and Applications …",
+    "title": "Tkg-dm: Training-free chroma key content generation diffusion model",
+    "authors": "R Morita, S Frolov, BB Moser, T Shirakawa, K Watanabe, A Dengel, ...",
+    "venue": "2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR …",
     "year": "2025",
-    "citations": 17,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:JV2RwH3_ST0C",
-    "citationForView": "AluAUmEAAAAJ:JV2RwH3_ST0C",
-    "dateOrder": 32,
+    "citations": 18,
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:hFOr9nPyWt4C",
+    "citationForView": "AluAUmEAAAAJ:hFOr9nPyWt4C",
+    "dateOrder": 33,
     "bibtex": null
   },
   {
@@ -95,7 +106,7 @@
     "citations": 17,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:MXK_kJrjxJIC",
     "citationForView": "AluAUmEAAAAJ:MXK_kJrjxJIC",
-    "dateOrder": 53,
+    "dateOrder": 58,
     "bibtex": null
   },
   {
@@ -106,18 +117,18 @@
     "citations": 16,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:4DMP91E08xMC",
     "citationForView": "AluAUmEAAAAJ:4DMP91E08xMC",
-    "dateOrder": 44,
+    "dateOrder": 49,
     "bibtex": null
   },
   {
-    "title": "Tkg-dm: Training-free chroma key content generation diffusion model",
-    "authors": "R Morita, S Frolov, BB Moser, T Shirakawa, K Watanabe, A Dengel, ...",
-    "venue": "2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR …",
+    "title": "Comparative performance of large language models in structuring head CT radiology reports: multi-institutional validation study in Japan",
+    "authors": "H Takita, SL Walston, Y Mitsuyama, K Watanabe, S Ishimaru, D Ueda",
+    "venue": "Japanese Journal of Radiology 43 (9), 1445-1455",
     "year": "2025",
-    "citations": 15,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:hFOr9nPyWt4C",
-    "citationForView": "AluAUmEAAAAJ:hFOr9nPyWt4C",
-    "dateOrder": 28,
+    "citations": 14,
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:bEWYMUwI8FkC",
+    "citationForView": "AluAUmEAAAAJ:bEWYMUwI8FkC",
+    "dateOrder": 29,
     "bibtex": null
   },
   {
@@ -128,18 +139,7 @@
     "citations": 14,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:YOwf2qJgpHMC",
     "citationForView": "AluAUmEAAAAJ:YOwf2qJgpHMC",
-    "dateOrder": 46,
-    "bibtex": null
-  },
-  {
-    "title": "Comparative performance of large language models in structuring head CT radiology reports: multi-institutional validation study in Japan",
-    "authors": "H Takita, SL Walston, Y Mitsuyama, K Watanabe, S Ishimaru, D Ueda",
-    "venue": "Japanese Journal of Radiology 43 (9), 1445-1455",
-    "year": "2025",
-    "citations": 13,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:bEWYMUwI8FkC",
-    "citationForView": "AluAUmEAAAAJ:bEWYMUwI8FkC",
-    "dateOrder": 24,
+    "dateOrder": 51,
     "bibtex": null
   },
   {
@@ -150,7 +150,7 @@
     "citations": 11,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:dhFuZR0502QC",
     "citationForView": "AluAUmEAAAAJ:dhFuZR0502QC",
-    "dateOrder": 43,
+    "dateOrder": 48,
     "bibtex": null
   },
   {
@@ -161,7 +161,18 @@
     "citations": 11,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:Wp0gIr-vW9MC",
     "citationForView": "AluAUmEAAAAJ:Wp0gIr-vW9MC",
-    "dateOrder": 45,
+    "dateOrder": 50,
+    "bibtex": null
+  },
+  {
+    "title": "Trackthinkdashboard: Understanding student self-regulated learning in programming study",
+    "authors": "K Watanabe, Y Matsuda, Y Nakamura, Y Arakawa, S Ishimaru",
+    "venue": "International Journal of Activity and Behavior Computing 2025 (1), 1-17",
+    "year": "2025",
+    "citations": 10,
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:iH-uZ7U-co4C",
+    "citationForView": "AluAUmEAAAAJ:iH-uZ7U-co4C",
+    "dateOrder": 31,
     "bibtex": null
   },
   {
@@ -172,7 +183,7 @@
     "citations": 10,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:qUcmZB5y_30C",
     "citationForView": "AluAUmEAAAAJ:qUcmZB5y_30C",
-    "dateOrder": 39,
+    "dateOrder": 44,
     "bibtex": null
   },
   {
@@ -183,18 +194,7 @@
     "citations": 10,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:UeHWp8X0CEIC",
     "citationForView": "AluAUmEAAAAJ:UeHWp8X0CEIC",
-    "dateOrder": 57,
-    "bibtex": null
-  },
-  {
-    "title": "Trackthinkdashboard: Understanding student self-regulated learning in programming study",
-    "authors": "K Watanabe, Y Matsuda, Y Nakamura, Y Arakawa, S Ishimaru",
-    "venue": "International Journal of Activity and Behavior Computing 2025 (1), 1-17",
-    "year": "2025",
-    "citations": 8,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:iH-uZ7U-co4C",
-    "citationForView": "AluAUmEAAAAJ:iH-uZ7U-co4C",
-    "dateOrder": 26,
+    "dateOrder": 62,
     "bibtex": null
   },
   {
@@ -205,7 +205,7 @@
     "citations": 8,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:isC4tDSrTZIC",
     "citationForView": "AluAUmEAAAAJ:isC4tDSrTZIC",
-    "dateOrder": 30,
+    "dateOrder": 35,
     "bibtex": null
   },
   {
@@ -216,7 +216,7 @@
     "citations": 8,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:ZeXyd9-uunAC",
     "citationForView": "AluAUmEAAAAJ:ZeXyd9-uunAC",
-    "dateOrder": 40,
+    "dateOrder": 45,
     "bibtex": null
   },
   {
@@ -227,7 +227,7 @@
     "citations": 7,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:L8Ckcad2t8MC",
     "citationForView": "AluAUmEAAAAJ:L8Ckcad2t8MC",
-    "dateOrder": 42,
+    "dateOrder": 47,
     "bibtex": null
   },
   {
@@ -238,7 +238,7 @@
     "citations": 6,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:R3hNpaxXUhUC",
     "citationForView": "AluAUmEAAAAJ:R3hNpaxXUhUC",
-    "dateOrder": 35,
+    "dateOrder": 40,
     "bibtex": null
   },
   {
@@ -249,7 +249,7 @@
     "citations": 6,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:TQgYirikUcIC",
     "citationForView": "AluAUmEAAAAJ:TQgYirikUcIC",
-    "dateOrder": 36,
+    "dateOrder": 41,
     "bibtex": null
   },
   {
@@ -260,7 +260,7 @@
     "citations": 5,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:r0BpntZqJG4C",
     "citationForView": "AluAUmEAAAAJ:r0BpntZqJG4C",
-    "dateOrder": 9,
+    "dateOrder": 13,
     "bibtex": null
   },
   {
@@ -271,7 +271,7 @@
     "citations": 5,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:3fE2CSJIrl8C",
     "citationForView": "AluAUmEAAAAJ:3fE2CSJIrl8C",
-    "dateOrder": 52,
+    "dateOrder": 57,
     "bibtex": null
   },
   {
@@ -282,7 +282,7 @@
     "citations": 4,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:blknAaTinKkC",
     "citationForView": "AluAUmEAAAAJ:blknAaTinKkC",
-    "dateOrder": 29,
+    "dateOrder": 34,
     "bibtex": null
   },
   {
@@ -293,7 +293,7 @@
     "citations": 4,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:e5wmG9Sq2KIC",
     "citationForView": "AluAUmEAAAAJ:e5wmG9Sq2KIC",
-    "dateOrder": 31,
+    "dateOrder": 36,
     "bibtex": null
   },
   {
@@ -304,7 +304,18 @@
     "citations": 4,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:kNdYIx-mwKoC",
     "citationForView": "AluAUmEAAAAJ:kNdYIx-mwKoC",
-    "dateOrder": 51,
+    "dateOrder": 56,
+    "bibtex": null
+  },
+  {
+    "title": "LGTM: Training-Free Light-Guided Text-to-Image Diffusion Model via Initial Noise Manipulation",
+    "authors": "R Morita, S Frolov, BB Moser, K Watanabe, R Takahashi, A Dengel",
+    "venue": "arXiv preprint arXiv:2603.24086",
+    "year": "2026",
+    "citations": 3,
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:RYcK_YlVTxYC",
+    "citationForView": "AluAUmEAAAAJ:RYcK_YlVTxYC",
+    "dateOrder": 14,
     "bibtex": null
   },
   {
@@ -315,7 +326,7 @@
     "citations": 3,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:4JMBOYKVnBMC",
     "citationForView": "AluAUmEAAAAJ:4JMBOYKVnBMC",
-    "dateOrder": 34,
+    "dateOrder": 39,
     "bibtex": null
   },
   {
@@ -326,7 +337,7 @@
     "citations": 3,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:-f6ydRqryjwC",
     "citationForView": "AluAUmEAAAAJ:-f6ydRqryjwC",
-    "dateOrder": 37,
+    "dateOrder": 42,
     "bibtex": null
   },
   {
@@ -337,18 +348,7 @@
     "citations": 3,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:zYLM7Y9cAGgC",
     "citationForView": "AluAUmEAAAAJ:zYLM7Y9cAGgC",
-    "dateOrder": 54,
-    "bibtex": null
-  },
-  {
-    "title": "LGTM: Training-Free Light-Guided Text-to-Image Diffusion Model via Initial Noise Manipulation",
-    "authors": "R Morita, S Frolov, BB Moser, K Watanabe, R Takahashi, A Dengel",
-    "venue": "arXiv preprint arXiv:2603.24086",
-    "year": "2026",
-    "citations": 2,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:RYcK_YlVTxYC",
-    "citationForView": "AluAUmEAAAAJ:RYcK_YlVTxYC",
-    "dateOrder": 10,
+    "dateOrder": 59,
     "bibtex": null
   },
   {
@@ -359,7 +359,7 @@
     "citations": 2,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:O3NaXMp0MMsC",
     "citationForView": "AluAUmEAAAAJ:O3NaXMp0MMsC",
-    "dateOrder": 19,
+    "dateOrder": 24,
     "bibtex": null
   },
   {
@@ -370,7 +370,7 @@
     "citations": 2,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:hC7cP41nSMkC",
     "citationForView": "AluAUmEAAAAJ:hC7cP41nSMkC",
-    "dateOrder": 38,
+    "dateOrder": 43,
     "bibtex": null
   },
   {
@@ -381,7 +381,7 @@
     "citations": 2,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:IWHjjKOFINEC",
     "citationForView": "AluAUmEAAAAJ:IWHjjKOFINEC",
-    "dateOrder": 41,
+    "dateOrder": 46,
     "bibtex": null
   },
   {
@@ -392,7 +392,18 @@
     "citations": 2,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:M3ejUd6NZC8C",
     "citationForView": "AluAUmEAAAAJ:M3ejUd6NZC8C",
-    "dateOrder": 50,
+    "dateOrder": 55,
+    "bibtex": null
+  },
+  {
+    "title": "Where Did the Light Come From? Diagnosing Cast-Shadow Reasoning in VLMs and Borrowing the Missing Shadow Prior from Image Generation Models",
+    "authors": "R Morita, S Kitada, S Frolov, BB Moser, K Watanabe, R Takahashi, J Zhou, ...",
+    "venue": "arXiv preprint arXiv:2610.30740",
+    "year": "2026",
+    "citations": 1,
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:dfsIfKJdRG4C",
+    "citationForView": "AluAUmEAAAAJ:dfsIfKJdRG4C",
+    "dateOrder": 4,
     "bibtex": null
   },
   {
@@ -403,7 +414,7 @@
     "citations": 1,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:HoB7MX3m0LUC",
     "citationForView": "AluAUmEAAAAJ:HoB7MX3m0LUC",
-    "dateOrder": 11,
+    "dateOrder": 15,
     "bibtex": null
   },
   {
@@ -414,7 +425,7 @@
     "citations": 1,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:J_g5lzvAfSwC",
     "citationForView": "AluAUmEAAAAJ:J_g5lzvAfSwC",
-    "dateOrder": 13,
+    "dateOrder": 17,
     "bibtex": null
   },
   {
@@ -425,7 +436,7 @@
     "citations": 1,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:NaGl4SEjCO4C",
     "citationForView": "AluAUmEAAAAJ:NaGl4SEjCO4C",
-    "dateOrder": 20,
+    "dateOrder": 25,
     "bibtex": null
   },
   {
@@ -436,7 +447,7 @@
     "citations": 1,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:YFjsv_pBGBYC",
     "citationForView": "AluAUmEAAAAJ:YFjsv_pBGBYC",
-    "dateOrder": 22,
+    "dateOrder": 27,
     "bibtex": null
   },
   {
@@ -447,7 +458,7 @@
     "citations": 1,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:BqipwSGYUEgC",
     "citationForView": "AluAUmEAAAAJ:BqipwSGYUEgC",
-    "dateOrder": 23,
+    "dateOrder": 28,
     "bibtex": null
   },
   {
@@ -458,7 +469,7 @@
     "citations": 1,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:NMxIlDl6LWMC",
     "citationForView": "AluAUmEAAAAJ:NMxIlDl6LWMC",
-    "dateOrder": 25,
+    "dateOrder": 30,
     "bibtex": null
   },
   {
@@ -469,29 +480,51 @@
     "citations": 1,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:_kc_bZDykSQC",
     "citationForView": "AluAUmEAAAAJ:_kc_bZDykSQC",
-    "dateOrder": 49,
+    "dateOrder": 54,
     "bibtex": null
   },
   {
-    "title": "PASTA: Prompt-Aware Annealed Diffusion Sampling",
-    "authors": "R Ajiki, R Morita, S Frolov, BB Moser, K Watanabe, R Takahashi, ...",
-    "venue": "arXiv preprint arXiv:2610.32390",
+    "title": "MotionEVA: Real-Time Streaming Text-to-Motion Synthesis with Empirical Variational Autoencoders",
+    "authors": "R Takahashi, R Morita, S Frolov, BB Moser, K Watanabe, A Dengel, ...",
+    "venue": "arXiv preprint arXiv:2612.07664",
     "year": "2026",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:yD5IFk8b50cC",
-    "citationForView": "AluAUmEAAAAJ:yD5IFk8b50cC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:EUQCXRtRnyEC",
+    "citationForView": "AluAUmEAAAAJ:EUQCXRtRnyEC",
     "dateOrder": 0,
     "bibtex": null
   },
   {
-    "title": "Where Did the Light Come From? Diagnosing Cast-Shadow Reasoning in VLMs and Borrowing the Missing Shadow Prior from Image Generation Models",
-    "authors": "R Morita, S Kitada, S Frolov, BB Moser, K Watanabe, R Takahashi, J Zhou, ...",
-    "venue": "arXiv preprint arXiv:2610.30740",
+    "title": "Is Human Review Still All You Need? Measuring Quality Perception in Qualitative Figures",
+    "authors": "R Morita, T Kawada, K Watanabe, R Shimizu, A Dengel",
+    "venue": "NeurIPS 2026 AI for Science Workshop: Verification in the Age of AI Scientists",
     "year": "2026",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:dfsIfKJdRG4C",
-    "citationForView": "AluAUmEAAAAJ:dfsIfKJdRG4C",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:f2IySw72cVMC",
+    "citationForView": "AluAUmEAAAAJ:f2IySw72cVMC",
     "dateOrder": 1,
+    "bibtex": null
+  },
+  {
+    "title": "Code2Figure: Generating Implementation-Faithful and Controllable Method Figures from Research Code",
+    "authors": "T Kawada, R Morita, R Shimizu, K Watanabe, H Iyatomi",
+    "venue": "arXiv preprint arXiv:2611.40508",
+    "year": "2026",
+    "citations": 0,
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:bFI3QPDXJZMC",
+    "citationForView": "AluAUmEAAAAJ:bFI3QPDXJZMC",
+    "dateOrder": 2,
+    "bibtex": null
+  },
+  {
+    "title": "PASTA: Prompt-Aware Shared-Latent Training-Free Annealed Diffusion Sampling",
+    "authors": "R Ajiki, R Morita, S Frolov, BB Moser, K Watanabe, R Takahashi, ...",
+    "venue": "International Conference on Neural Information Processing, 147-159",
+    "year": "2026",
+    "citations": 0,
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:pyW8ca7W8N0C",
+    "citationForView": "AluAUmEAAAAJ:pyW8ca7W8N0C",
+    "dateOrder": 3,
     "bibtex": null
   },
   {
@@ -502,7 +535,18 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:4OULZ7Gr8RgC",
     "citationForView": "AluAUmEAAAAJ:4OULZ7Gr8RgC",
-    "dateOrder": 2,
+    "dateOrder": 5,
+    "bibtex": null
+  },
+  {
+    "title": "Fake Faces, Real Bias: A Multi-Ethnic Benchmark for Deepfake Detection",
+    "authors": "M Schweikert, A Guzhov, K Watanabe, A Dengel, I Echizen, J Yamagishi, ...",
+    "venue": "2026 IEEE International Joint Conference on Biometrics (IJCB), 1-10",
+    "year": "2026",
+    "citations": 0,
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:_xSYboBqXhAC",
+    "citationForView": "AluAUmEAAAAJ:_xSYboBqXhAC",
+    "dateOrder": 6,
     "bibtex": null
   },
   {
@@ -513,7 +557,7 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:cFHS6HbyZ2cC",
     "citationForView": "AluAUmEAAAAJ:cFHS6HbyZ2cC",
-    "dateOrder": 3,
+    "dateOrder": 7,
     "bibtex": null
   },
   {
@@ -524,7 +568,7 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:zA6iFVUQeVQC",
     "citationForView": "AluAUmEAAAAJ:zA6iFVUQeVQC",
-    "dateOrder": 4,
+    "dateOrder": 8,
     "bibtex": null
   },
   {
@@ -535,7 +579,7 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:3s1wT3WcHBgC",
     "citationForView": "AluAUmEAAAAJ:3s1wT3WcHBgC",
-    "dateOrder": 5,
+    "dateOrder": 9,
     "bibtex": null
   },
   {
@@ -546,7 +590,7 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:SeFeTyx0c_EC",
     "citationForView": "AluAUmEAAAAJ:SeFeTyx0c_EC",
-    "dateOrder": 6,
+    "dateOrder": 10,
     "bibtex": null
   },
   {
@@ -557,7 +601,7 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:pqnbT2bcN3wC",
     "citationForView": "AluAUmEAAAAJ:pqnbT2bcN3wC",
-    "dateOrder": 7,
+    "dateOrder": 11,
     "bibtex": null
   },
   {
@@ -568,7 +612,7 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:lSLTfruPkqcC",
     "citationForView": "AluAUmEAAAAJ:lSLTfruPkqcC",
-    "dateOrder": 8,
+    "dateOrder": 12,
     "bibtex": null
   },
   {
@@ -579,7 +623,18 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:g5m5HwL7SMYC",
     "citationForView": "AluAUmEAAAAJ:g5m5HwL7SMYC",
-    "dateOrder": 12,
+    "dateOrder": 16,
+    "bibtex": null
+  },
+  {
+    "title": "A Pilot Study on Using Wearables to Identify Difficulties for Ensemble Musicians",
+    "authors": "C Brinkhaus, T Naka, A Vargo, K Watanabe, K Kise",
+    "venue": "N/A",
+    "year": "2026",
+    "citations": 0,
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:D03iK_w7-QYC",
+    "citationForView": "AluAUmEAAAAJ:D03iK_w7-QYC",
+    "dateOrder": 18,
     "bibtex": null
   },
   {
@@ -590,7 +645,7 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:a0OBvERweLwC",
     "citationForView": "AluAUmEAAAAJ:a0OBvERweLwC",
-    "dateOrder": 14,
+    "dateOrder": 19,
     "bibtex": null
   },
   {
@@ -601,7 +656,7 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:u_35RYKgDlwC",
     "citationForView": "AluAUmEAAAAJ:u_35RYKgDlwC",
-    "dateOrder": 15,
+    "dateOrder": 20,
     "bibtex": null
   },
   {
@@ -612,7 +667,7 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:70eg2SAEIzsC",
     "citationForView": "AluAUmEAAAAJ:70eg2SAEIzsC",
-    "dateOrder": 16,
+    "dateOrder": 21,
     "bibtex": null
   },
   {
@@ -623,7 +678,7 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:35N4QoGY0k4C",
     "citationForView": "AluAUmEAAAAJ:35N4QoGY0k4C",
-    "dateOrder": 17,
+    "dateOrder": 22,
     "bibtex": null
   },
   {
@@ -634,7 +689,7 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:vV6vV6tmYwMC",
     "citationForView": "AluAUmEAAAAJ:vV6vV6tmYwMC",
-    "dateOrder": 18,
+    "dateOrder": 23,
     "bibtex": null
   },
   {
@@ -645,7 +700,7 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:RGFaLdJalmkC",
     "citationForView": "AluAUmEAAAAJ:RGFaLdJalmkC",
-    "dateOrder": 21,
+    "dateOrder": 26,
     "bibtex": null
   },
   {
@@ -656,7 +711,7 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:4TOpqqG69KYC",
     "citationForView": "AluAUmEAAAAJ:4TOpqqG69KYC",
-    "dateOrder": 47,
+    "dateOrder": 52,
     "bibtex": null
   },
   {
@@ -667,7 +722,7 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:5nxA0vEk-isC",
     "citationForView": "AluAUmEAAAAJ:5nxA0vEk-isC",
-    "dateOrder": 56,
+    "dateOrder": 61,
     "bibtex": null
   },
   {
@@ -678,7 +733,7 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:UebtZRa9Y70C",
     "citationForView": "AluAUmEAAAAJ:UebtZRa9Y70C",
-    "dateOrder": 59,
+    "dateOrder": 64,
     "bibtex": null
   },
   {
@@ -689,7 +744,7 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:Zph67rFs4hoC",
     "citationForView": "AluAUmEAAAAJ:Zph67rFs4hoC",
-    "dateOrder": 60,
+    "dateOrder": 65,
     "bibtex": null
   },
   {
@@ -700,7 +755,7 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:hqOjcs7Dif8C",
     "citationForView": "AluAUmEAAAAJ:hqOjcs7Dif8C",
-    "dateOrder": 62,
+    "dateOrder": 67,
     "bibtex": null
   },
   {
@@ -711,7 +766,7 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:0EnyYjriUFMC",
     "citationForView": "AluAUmEAAAAJ:0EnyYjriUFMC",
-    "dateOrder": 63,
+    "dateOrder": 68,
     "bibtex": null
   },
   {
@@ -722,7 +777,7 @@
     "citations": 0,
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:fPk4N6BV_jEC",
     "citationForView": "AluAUmEAAAAJ:fPk4N6BV_jEC",
-    "dateOrder": 65,
+    "dateOrder": 70,
     "bibtex": null
   }
 ]

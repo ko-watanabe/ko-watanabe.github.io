@@ -91,16 +91,48 @@ function filterNewsItems(items: NewsItem[], year: string, month: string) {
 
 const newsItemsJa = [
   {
-    date: "2026年12月",
-    title: "AHs 2027 Full Paper Review - 1 paper",
+    date: "2026年12月10日",
+    title: "WIFS 2026で研究を発表",
+    location: "Sendai, Japan 🇯🇵",
+    links: [
+      {
+        text: "スライド",
+        url: "https://ko-watanabe.github.io/slides/2026.12.10_wifs_2026/index.html",
+      },
+    ],
   },
   {
-    date: "2026年12月",
-    title: "ETRA 2027 Review - 3 papers",
+    date: "2026年12月4日",
+    title: "公立はこだて未来大学で招待講演",
+    location: "Hakodate, Japan 🇯🇵",
+    links: [
+      {
+        text: "スライド",
+        url: "https://ko-watanabe.github.io/slides/2026.12.04_future_hakodate_university_invited_lecture/index.html",
+      },
+    ],
   },
   {
-    date: "2026年12月",
-    title: "IMWUT (November Round) Review - 2 papers",
+    date: "2026年11月",
+    title: "Slush 2026に参加",
+    location: "Helsinki, Finland 🇫🇮",
+    links: [
+      {
+        text: "ホームページ",
+        url: "https://slush.org/",
+      },
+    ],
+  },
+  {
+    date: "2026年11月",
+    title: "Falling Walls Science Summitに参加",
+    location: "Berlin, Germany 🇩🇪",
+    links: [
+      {
+        text: "ホームページ",
+        url: "https://falling-walls.com/",
+      },
+    ],
   },
   {
     date: "2026年10月",
@@ -336,18 +368,6 @@ const newsItemsJa = [
     ],
   },
   {
-    date: "2025年12月",
-    title: "AHs Full Paper Review - 4 papers",
-  },
-  {
-    date: "2025年12月",
-    title: "IMWUT (November Round) Review - 1 paper",
-  },
-  {
-    date: "2025年11月",
-    title: "IUI Full-Paper Review - 4 papers",
-  },
-  {
     date: "2025年10月",
     title: "UbiComp-ISWC 2025で2本の論文を発表",
     location: "Espoo, Finland 🇫🇮",
@@ -361,10 +381,6 @@ const newsItemsJa = [
         url: "https://arxiv.org/abs/2507.08659",
       },
     ],
-  },
-  {
-    date: "2025年10月",
-    title: "CHI Full-Paper Review - 5 papers 🇪🇸",
   },
   {
     date: "2025年9月",
@@ -717,16 +733,48 @@ const newsItemsJa = [
 
 const newsItemsEn = [
   {
-    date: "December 2026",
-    title: "AHs 2027 Full Paper Review - 1 paper",
+    date: "December 10, 2026",
+    title: "Presented our work at WIFS 2026",
+    location: "Sendai, Japan 🇯🇵",
+    links: [
+      {
+        text: "Slides",
+        url: "https://ko-watanabe.github.io/slides/2026.12.10_wifs_2026/index.html",
+      },
+    ],
   },
   {
-    date: "December 2026",
-    title: "ETRA 2027 Review - 3 papers",
+    date: "December 4, 2026",
+    title: "Invited Talk at Future University Hakodate",
+    location: "Hakodate, Japan 🇯🇵",
+    links: [
+      {
+        text: "Slides",
+        url: "https://ko-watanabe.github.io/slides/2026.12.04_future_hakodate_university_invited_lecture/index.html",
+      },
+    ],
   },
   {
-    date: "December 2026",
-    title: "IMWUT (November Round) Review - 2 papers",
+    date: "November 2026",
+    title: "Attend Slush 2026",
+    location: "Helsinki, Finland 🇫🇮",
+    links: [
+      {
+        text: "Homepage",
+        url: "https://slush.org/",
+      },
+    ],
+  },
+  {
+    date: "November 2026",
+    title: "Attend Falling Walls Science Summit",
+    location: "Berlin, Germany 🇩🇪",
+    links: [
+      {
+        text: "Homepage",
+        url: "https://falling-walls.com/",
+      },
+    ],
   },
   {
     date: "October 2026",
@@ -961,18 +1009,6 @@ const newsItemsEn = [
     ],
   },
   {
-    date: "December 2025",
-    title: "AHs Full Paper Review - 4 papers",
-  },
-  {
-    date: "December 2025",
-    title: "IMWUT (November Round) Review - 1 paper",
-  },
-  {
-    date: "November 2025",
-    title: "IUI Full-Paper Review - 4 papers",
-  },
-  {
     date: "October 2025",
     title: "Presenting two papers at UbiComp-ISWC 2025",
     location: "Espoo, Finland 🇫🇮",
@@ -986,10 +1022,6 @@ const newsItemsEn = [
         url: "https://arxiv.org/abs/2507.08659",
       },
     ],
-  },
-  {
-    date: "October 2025",
-    title: "CHI Full-Paper Review - 5 papers 🇪🇸",
   },
   {
     date: "September 2025",
