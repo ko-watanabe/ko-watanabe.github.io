@@ -91,6 +91,18 @@ function filterNewsItems(items: NewsItem[], year: string, month: string) {
 
 const newsItemsJa = [
   {
+    date: "2026年12月",
+    title: "AHs 2027 Full Paper Review - 1 paper",
+  },
+  {
+    date: "2026年12月",
+    title: "ETRA 2027 Review - 3 papers",
+  },
+  {
+    date: "2026年12月",
+    title: "IMWUT (November Round) Review - 2 papers",
+  },
+  {
     date: "2026年10月",
     title: "高麗大学で招待講演",
     location: "Online",
@@ -704,6 +716,18 @@ const newsItemsJa = [
 ]
 
 const newsItemsEn = [
+  {
+    date: "December 2026",
+    title: "AHs 2027 Full Paper Review - 1 paper",
+  },
+  {
+    date: "December 2026",
+    title: "ETRA 2027 Review - 3 papers",
+  },
+  {
+    date: "December 2026",
+    title: "IMWUT (November Round) Review - 2 papers",
+  },
   {
     date: "October 2026",
     title: "Invited Lecture at Korea University",

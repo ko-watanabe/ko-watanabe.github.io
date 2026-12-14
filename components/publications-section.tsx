@@ -173,6 +173,18 @@ const committees = [
 
 const reviews = [
   {
+    name: "AHs'27 (Full Paper)",
+    count: 1,
+    url: "https://augmented-humans.org/",
+    type: "conference",
+  },
+  {
+    name: "ETRA'27",
+    count: 3,
+    url: "https://etra.acm.org/2027/",
+    type: "conference",
+  },
+  {
     name: "ICASSP'27",
     count: 4,
     url: "https://2027.ieeeicassp.org/",
@@ -240,7 +252,7 @@ const reviews = [
   },
   {
     name: "IMWUT",
-    count: 1,
+    count: 3,
     url: "https://dl.acm.org/journal/imwut",
     type: "journal",
   },
