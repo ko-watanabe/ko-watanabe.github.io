@@ -36,7 +36,9 @@ function parseNewsDate(date: string): { year: number; month: number } | null {
     return { year: Number(jaMatch[1]), month: Number(jaMatch[2]) }
   }
 
-  const enMatch = date.match(/^([A-Za-z]+)\s+(?:\d{1,2},\s+)?(\d{4})$/)
+  const enMatch = date.match(
+    /^([A-Za-z]+)\s+(?:\d{1,2}(?:\s*[-–]\s*\d{1,2})?,\s+)?(\d{4})$/,
+  )
   if (enMatch) {
     const month = ENGLISH_MONTHS[enMatch[1].toLowerCase()]
     if (month) {
@@ -91,6 +93,17 @@ function filterNewsItems(items: NewsItem[], year: string, month: string) {
 
 const newsItemsJa = [
   {
+    date: "2026年12月13-14日",
+    title: "ウルム大学（Prof. Dr. Dr.-Ing. Wolfgang Minker 研究室）を訪問",
+    location: "Ulm, Germany 🇩🇪",
+    links: [
+      {
+        text: "ホームページ",
+        url: "https://www.uni-ulm.de/en/nt/research/dialogue-systems/",
+      },
+    ],
+  },
+  {
     date: "2026年12月10日",
     title: "WIFS 2026で研究を発表",
     location: "Sendai, Japan 🇯🇵",
@@ -109,6 +122,17 @@ const newsItemsJa = [
       {
         text: "スライド",
         url: "https://ko-watanabe.github.io/slides/2026.12.04_future_hakodate_university_invited_lecture/index.html",
+      },
+    ],
+  },
+  {
+    date: "2026年11月25-27日",
+    title: "筑波大学の BOOST/SPRING 採択者向けに招待講演",
+    location: "Bochum, Germany 🇩🇪",
+    links: [
+      {
+        text: "スライド",
+        url: "https://ko-watanabe.github.io/slides/2026.11.26_career_talk_tsukuba/index.html",
       },
     ],
   },
@@ -733,6 +757,17 @@ const newsItemsJa = [
 
 const newsItemsEn = [
   {
+    date: "December 13-14, 2026",
+    title: "Visited Ulm University (Prof. Dr. Dr.-Ing. Wolfgang Minker lab)",
+    location: "Ulm, Germany 🇩🇪",
+    links: [
+      {
+        text: "Homepage",
+        url: "https://www.uni-ulm.de/en/nt/research/dialogue-systems/",
+      },
+    ],
+  },
+  {
     date: "December 10, 2026",
     title: "Presented our work at WIFS 2026",
     location: "Sendai, Japan 🇯🇵",
@@ -751,6 +786,17 @@ const newsItemsEn = [
       {
         text: "Slides",
         url: "https://ko-watanabe.github.io/slides/2026.12.04_future_hakodate_university_invited_lecture/index.html",
+      },
+    ],
+  },
+  {
+    date: "November 25-27, 2026",
+    title: "Invited Talk for University of Tsukuba BOOST/SPRING Awardees",
+    location: "Bochum, Germany 🇩🇪",
+    links: [
+      {
+        text: "Slides",
+        url: "https://ko-watanabe.github.io/slides/2026.11.26_career_talk_tsukuba/index.html",
       },
     ],
   },
