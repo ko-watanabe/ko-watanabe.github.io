@@ -173,8 +173,14 @@ const committees = [
 
 const reviews = [
   {
-    name: "AHs'27 (Full Paper)",
-    count: 1,
+    name: "ABC'27",
+    count: 4,
+    url: "https://autocare.ai/abc2027",
+    type: "conference",
+  },
+  {
+    name: "AHs'27",
+    count: 3,
     url: "https://augmented-humans.org/",
     type: "conference",
   },
@@ -227,26 +233,29 @@ const reviews = [
     type: "conference",
   },
   {
-    name: "CHI'26 (Poster Paper AC + R3)",
+    name: "CHI'26",
     count: 11,
+    format: "short" as const,
     url: "https://chi2026.acm.org/",
     type: "conference",
   },
   {
-    name: "ETRA'26 (Short Paper)",
+    name: "ETRA'26",
     count: 4,
+    format: "short" as const,
     url: "https://chi2026.acm.org/",
     type: "conference",
   },
   {
-    name: "AHs'26 (Full Paper)",
+    name: "AHs'26",
     count: 4,
     url: "https://www.augmented-humans.org",
     type: "conference",
   },
   {
-    name: "AHs'26 (Poster & Demo)",
+    name: "AHs'26",
     count: 58,
+    format: "short" as const,
     url: "https://www.augmented-humans.org",
     type: "conference",
   },
@@ -269,13 +278,21 @@ const reviews = [
     type: "conference",
   },
   {
+    name: "GenAI4HS'26",
+    count: 1,
+    format: "short" as const,
+    url: "https://genai4hs.github.io/2026/",
+    type: "conference",
+  },
+  {
     name: "IWRM'26",
     count: 1,
+    format: "short" as const,
     url: "https://reality-mediation.github.io/2026/",
     type: "conference",
   },
   {
-    name: "CHI'26 (Full Paper)",
+    name: "CHI'26",
     count: 5,
     url: "https://chi2026.acm.org/",
     type: "conference",
@@ -452,6 +469,8 @@ const content = {
     committeesTitle: "学会運営・委員会",
     reviewsTitle: "査読リスト",
     conferenceTitle: "国際会議",
+    fullPaperTitle: "フルペーパー",
+    shortPaperTitle: "ショート / ポスター / デモ / ワークショップ",
     journalTitle: "学術誌",
     view: "詳細",
     awardDetail: "受賞詳細",
@@ -465,6 +484,8 @@ const content = {
     committeesTitle: "Committee Activities",
     reviewsTitle: "Reviews",
     conferenceTitle: "Conference",
+    fullPaperTitle: "Full Paper",
+    shortPaperTitle: "Short / Poster / Demo / Workshop",
     journalTitle: "Journal",
     view: "View",
     awardDetail: "Award Detail",
@@ -533,33 +554,42 @@ export function PublicationsSection() {
   }
 
   // ConferenceとJournalに分けてソート
-  const { sortedConferences, sortedJournals } = useMemo(() => {
+  const { sortedFullPapers, sortedShortPapers, sortedJournals } = useMemo(() => {
     const conferences = reviews.filter(r => r.type === 'conference')
     const journals = reviews.filter(r => r.type === 'journal')
+    const isShortPosterOrDemo = (review: (typeof reviews)[number]) =>
+      ("format" in review && review.format === "short")
+      || /workshop/i.test(review.name)
+      || review.name.startsWith("ISWC'")
 
-    // Conference: 年+アルファベット順（年は降順、同じ年ならアルファベット順）
-    const sortedConferences = conferences.sort((a, b) => {
-      // 年を抽出（'26, '25, '24, '23など、または' 24, ' 23など）
-      const yearMatchA = a.name.match(/'\s*(\d{2})/)?.[1]
-      const yearMatchB = b.name.match(/'\s*(\d{2})/)?.[1]
-      const yearA = yearMatchA || '00'
-      const yearB = yearMatchB || '00'
+    const sortConferences = (items: typeof conferences) =>
+      [...items].sort((a, b) => {
+        // 年を抽出（'26, '25, '24, '23など、または' 24, ' 23など）
+        const yearMatchA = a.name.match(/'\s*(\d{2})/)?.[1]
+        const yearMatchB = b.name.match(/'\s*(\d{2})/)?.[1]
+        const yearA = yearMatchA || '00'
+        const yearB = yearMatchB || '00'
 
-      // 年で降順ソート
-      if (yearA !== yearB) {
-        return yearB.localeCompare(yearA)
-      }
+        // 年で降順ソート
+        if (yearA !== yearB) {
+          return yearB.localeCompare(yearA)
+        }
 
-      // 同じ年ならアルファベット順
-      return a.name.localeCompare(b.name)
-    })
+        // 同じ年ならアルファベット順
+        return a.name.localeCompare(b.name)
+      })
+
+    const sortedFullPapers = sortConferences(
+      conferences.filter(review => !isShortPosterOrDemo(review)),
+    )
+    const sortedShortPapers = sortConferences(
+      conferences.filter(review => isShortPosterOrDemo(review)),
+    )
 
     // Journal: アルファベット順
-    const sortedJournals = journals.sort((a, b) => {
-      return a.name.localeCompare(b.name)
-    })
+    const sortedJournals = [...journals].sort((a, b) => a.name.localeCompare(b.name))
 
-    return { sortedConferences, sortedJournals }
+    return { sortedFullPapers, sortedShortPapers, sortedJournals }
   }, [])
 
   return (
@@ -805,31 +835,43 @@ export function PublicationsSection() {
               <div className="space-y-6 min-w-0 w-full">
                 {/* Conference */}
                 <div className="min-w-0 w-full">
-                  <h4 className="mb-3 text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+                  <h4 className="mb-4 text-sm font-semibold text-muted-foreground uppercase tracking-wide">
                     {texts.conferenceTitle}
                   </h4>
-                  <div className="flex flex-wrap gap-2 w-full">
-                    {sortedConferences.map((review, index) => {
-                      const displayText = review.count !== null ? `${review.name} (${review.count})` : review.name
-                      return review.url ? (
-                        <a
-                          key={index}
-                          href={review.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center rounded-md border border-border bg-background px-3 py-1.5 text-sm hover:bg-accent hover:text-accent-foreground transition-colors whitespace-nowrap max-w-full"
-                        >
-                          <span className="truncate">{displayText}</span>
-                        </a>
-                      ) : (
-                        <span
-                          key={index}
-                          className="inline-flex items-center rounded-md border border-border bg-background px-3 py-1.5 text-sm whitespace-nowrap max-w-full"
-                        >
-                          <span className="truncate">{displayText}</span>
-                        </span>
-                      )
-                    })}
+                  <div className="space-y-4">
+                    {[
+                      { title: texts.fullPaperTitle, items: sortedFullPapers },
+                      { title: texts.shortPaperTitle, items: sortedShortPapers },
+                    ].map((group) => (
+                      <div key={group.title} className="min-w-0 w-full">
+                        <h5 className="mb-2 text-xs font-semibold tracking-wide">
+                          {group.title}
+                        </h5>
+                        <div className="flex flex-wrap gap-2 w-full">
+                          {group.items.map((review) => {
+                            const displayText = review.count !== null ? `${review.name} (${review.count})` : review.name
+                            return review.url ? (
+                              <a
+                                key={review.name}
+                                href={review.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center rounded-md border border-border bg-background px-3 py-1.5 text-sm hover:bg-accent hover:text-accent-foreground transition-colors whitespace-nowrap max-w-full"
+                              >
+                                <span className="truncate">{displayText}</span>
+                              </a>
+                            ) : (
+                              <span
+                                key={review.name}
+                                className="inline-flex items-center rounded-md border border-border bg-background px-3 py-1.5 text-sm whitespace-nowrap max-w-full"
+                              >
+                                <span className="truncate">{displayText}</span>
+                              </span>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
