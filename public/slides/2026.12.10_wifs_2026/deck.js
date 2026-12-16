@@ -1,4 +1,5 @@
-import { slides, sectionNames, setLang } from './slides.js';
+(() => {
+const { slides, sectionNames, setLang } = window.WIFS;
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -10,7 +11,7 @@ const notes = $('#notes-dialog');
 const params = new URLSearchParams(location.search);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const motionRequestedOff = params.get('motion') === 'off';
-const presenterMode = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) || params.get('presenter') === '1';
+const presenterMode = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) || params.get('presenter') === '1';
 const TALK_SECONDS = Math.round(slides.reduce((sum, s) => sum + s.minutes, 0) * 60);
 let motionDisabled = reducedMotion.matches || motionRequestedOff;
 document.documentElement.classList.toggle('reduce-motion', motionDisabled);
@@ -451,3 +452,4 @@ reducedMotion.addEventListener('change', () => {
 
 buildDeck();
 goTo(readHash(), false);
+})();

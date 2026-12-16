@@ -7,8 +7,8 @@
 // `html` is a function, re-run by deck.js whenever the language is switched (button / L key / ?lang=ja).
 
 let lang = 'en';
-export const setLang = (value) => { lang = value === 'ja' ? 'ja' : 'en'; };
-export const getLang = () => lang;
+const setLang = (value) => { lang = value === 'ja' ? 'ja' : 'en'; };
+const getLang = () => lang;
 const L = (en, ja) => (lang === 'ja' ? ja : en);
 
 const asset = (name) => `assets/${name}`;
@@ -400,7 +400,7 @@ const modelViz = () => `
 
 /* ── Authors (cover + closing slide) ────────────────────────────────── */
 // Photos go in assets/authors/. A missing photo falls back to initials (see deck.js).
-export const authors = [
+const authors = [
   { name: 'Tenzin Tridhe Naga', short: 'TN', aff: [1], org: 'RPTU', photo: 'authors/tenzin.jpg' },
   { name: 'Andrey Guzhov', short: 'AG', aff: [2], org: 'DFKI', photo: 'authors/guzhov.jpg' },
   { name: 'Ko Watanabe', nameJa: '渡邉 洸', short: 'KW', aff: [2], org: 'DFKI', photo: 'authors/watanabe.jpg', presenter: true },
@@ -434,9 +434,9 @@ const badge = `<div class="badge" aria-label="WIFS 2026">
 </div>`;
 
 /* ── Section map for the footer progress bar ────────────────────────── */
-export const sectionNames = () => L(['Motivation', 'Method', 'Results', 'Discussion'], ['背景', '手法', '結果', '考察']);
+const sectionNames = () => L(['Motivation', 'Method', 'Results', 'Discussion'], ['背景', '手法', '結果', '考察']);
 
-export const slides = [
+const slides = [
   // 1 ─────────────────────────────────────────────
   {
     title: ['Title', '表紙'],
@@ -1280,3 +1280,5 @@ export const slides = [
     sources: [paper('Paper §V Discussion, §VI Conclusion', '論文 §V 考察、§VI 結論')]
   }
 ];
+
+window.WIFS = { slides, sectionNames, setLang, getLang, authors };

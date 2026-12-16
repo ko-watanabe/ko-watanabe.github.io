@@ -36,6 +36,12 @@ export const slidesJa: SlideItem[] = [
     location: "東北大学片平キャンパス さくらホール（仙台）",
     url: "/slides/2026.12.10_wifs_2026/index.html",
   },
+  {
+    title: "Pupil-Based Comfort Prediction Across Human-Human and Human-Robot Interaction: Data Fusion, Transfer, and Feature Dependence",
+    event: "ABC 2027（第9回 Activity and Behavior Computing 国際会議）",
+    date: "2027-01-19",
+    location: "シドニー、オーストラリア（ハイブリッド）",
+  },
 ]
 
 export const slidesEn: SlideItem[] = [
@@ -66,6 +72,12 @@ export const slidesEn: SlideItem[] = [
     date: "2026-12-10",
     location: "Sakura Hall, Katahira Campus, Tohoku University, Sendai, Japan",
     url: "/slides/2026.12.10_wifs_2026/index.html",
+  },
+  {
+    title: "Pupil-Based Comfort Prediction Across Human-Human and Human-Robot Interaction: Data Fusion, Transfer, and Feature Dependence",
+    event: "ABC 2027 (9th International Conference on Activity and Behavior Computing)",
+    date: "2027-01-19",
+    location: "Sydney, Australia (Hybrid)",
   },
 ]
 
