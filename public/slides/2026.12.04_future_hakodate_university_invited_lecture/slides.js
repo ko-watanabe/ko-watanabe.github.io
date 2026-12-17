@@ -520,7 +520,7 @@ export const slides = [
     minutes: 5,
     html: `
       ${kicker('12', '博士の研究 ①', '2023 – 2024')}
-      <h2 class="title reveal">表情から「集中度」を測り、会議に返す</h2>
+      <h2 class="title reveal">表情から「エンゲージメント」を測り、会議に返す</h2>
       <div class="evo">
         <section class="evo-step reveal">
           <p class="step-no">STEP 1 · 測る</p>
