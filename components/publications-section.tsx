@@ -180,7 +180,7 @@ const reviews = [
   },
   {
     name: "AHs'27",
-    count: 3,
+    count: 5,
     url: "https://augmented-humans.org/",
     type: "conference",
   },
