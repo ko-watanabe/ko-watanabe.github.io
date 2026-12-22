@@ -215,6 +215,12 @@ const reviews = [
     type: "conference",
   },
   {
+    name: "CVPR'27",
+    count: 3,
+    url: "https://cvpr.thecvf.com/Conferences/2027",
+    type: "conference",
+  },
+  {
     name: "IUI'27",
     count: 4,
     url: "https://iui.acm.org/2027/",
