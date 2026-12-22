@@ -1,11 +1,11 @@
 [
   {
-    "title": "Engauge: Engagement gauge of meeting participants estimated by facial expression and deep neural network",
+    "title": "EnGauge: Engagement Gauge of Meeting Participants Estimated by Facial Expression and Deep Neural Network",
     "authors": "K Watanabe, T Sathyanarayana, A Dengel, S Ishimaru",
     "venue": "IEEE Access 11, 52886-52898",
     "year": "2023",
     "citations": 40,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:ULOm3_A8WrAC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:ULOm3_A8WrAC",
     "citationForView": "AluAUmEAAAAJ:ULOm3_A8WrAC",
     "dateOrder": 53,
     "bibtex": null
@@ -15,32 +15,43 @@
     "authors": "R Morita, K Watanabe, J Zhou, A Dengel, S Ishimaru",
     "venue": "Proceedings of the Augmented Humans International Conference 2025, 289–301",
     "year": "2025",
-    "citations": 36,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:j3f4tGmQtD8C",
+    "citations": 38,
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:j3f4tGmQtD8C",
     "citationForView": "AluAUmEAAAAJ:j3f4tGmQtD8C",
     "dateOrder": 38,
     "bibtex": null
   },
   {
-    "title": "Discaas: Micro behavior analysis on discussion by camera as a sensor",
+    "title": "DisCaaS: Micro Behavior Analysis on Discussion by Camera as a Sensor",
     "authors": "K Watanabe, Y Soneda, Y Matsuda, Y Nakamura, Y Arakawa, A Dengel, ...",
     "venue": "Sensors 21 (17), 5719",
     "year": "2021",
     "citations": 34,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:W7OEmFMy1HYC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:W7OEmFMy1HYC",
     "citationForView": "AluAUmEAAAAJ:W7OEmFMy1HYC",
     "dateOrder": 63,
     "bibtex": null
   },
   {
-    "title": "Unifying VXAI: a systematic review and framework for the evaluation of explainable AI",
+    "title": "Unifying VXAI: A Systematic Review and Framework for the Evaluation of Explainable AI",
     "authors": "D Dembinsky, A Lucieri, S Frolov, H Najjar, K Watanabe, A Dengel",
     "venue": "Transactions on Machine Learning Research",
     "year": "2025",
-    "citations": 25,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:hMod-77fHWUC",
+    "citations": 26,
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:hMod-77fHWUC",
     "citationForView": "AluAUmEAAAAJ:hMod-77fHWUC",
     "dateOrder": 32,
+    "bibtex": null
+  },
+  {
+    "title": "PupilSense: A Novel Application for Webcam-Based Pupil Diameter Estimation",
+    "authors": "V Shah, K Watanabe, B Moser, A Dengel",
+    "venue": "Proceedings of the 2025 Symposium on Eye Tracking Research and Applications …",
+    "year": "2025",
+    "citations": 21,
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:JV2RwH3_ST0C",
+    "citationForView": "AluAUmEAAAAJ:JV2RwH3_ST0C",
+    "dateOrder": 37,
     "bibtex": null
   },
   {
@@ -49,7 +60,7 @@
     "venue": "Proceedings of the 2018 ACM International Joint Conference and 2018 …",
     "year": "2018",
     "citations": 20,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:qjMakFHDy7sC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:qjMakFHDy7sC",
     "citationForView": "AluAUmEAAAAJ:qjMakFHDy7sC",
     "dateOrder": 66,
     "bibtex": null
@@ -60,42 +71,31 @@
     "venue": "Proceedings of the 2017 ACM International Joint Conference on Pervasive and …",
     "year": "2017",
     "citations": 20,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:2osOgNQ5qMEC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:2osOgNQ5qMEC",
     "citationForView": "AluAUmEAAAAJ:2osOgNQ5qMEC",
     "dateOrder": 69,
     "bibtex": null
   },
   {
-    "title": "PupilSense: A Novel Application for Webcam-Based Pupil Diameter Estimation",
-    "authors": "V Shah, K Watanabe, B Moser, A Dengel",
-    "venue": "Proceedings of the 2025 Symposium on Eye Tracking Research and Applications …",
+    "title": "TKG-DM: Training-free Chroma Key Content Generation Diffusion Model",
+    "authors": "R Morita, S Frolov, BB Moser, T Shirakawa, K Watanabe, A Dengel, ...",
+    "venue": "2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR …",
     "year": "2025",
     "citations": 19,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:JV2RwH3_ST0C",
-    "citationForView": "AluAUmEAAAAJ:JV2RwH3_ST0C",
-    "dateOrder": 37,
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:hFOr9nPyWt4C",
+    "citationForView": "AluAUmEAAAAJ:hFOr9nPyWt4C",
+    "dateOrder": 33,
     "bibtex": null
   },
   {
-    "title": "Quantitative evaluation system for online meetings based on multimodal microbehavior analysis",
+    "title": "Quantitative Evaluation System for Online Meetings Based on Multimodal Microbehavior Analysis",
     "authors": "C Chen, Y Arakawa, K Watanabe, S Ishimaru",
     "venue": "Sensors and Materials 34 (8), 3017",
     "year": "2022",
     "citations": 19,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:9yKSN-GCB0IC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:9yKSN-GCB0IC",
     "citationForView": "AluAUmEAAAAJ:9yKSN-GCB0IC",
     "dateOrder": 60,
-    "bibtex": null
-  },
-  {
-    "title": "Tkg-dm: Training-free chroma key content generation diffusion model",
-    "authors": "R Morita, S Frolov, BB Moser, T Shirakawa, K Watanabe, A Dengel, ...",
-    "venue": "2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR …",
-    "year": "2025",
-    "citations": 18,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:hFOr9nPyWt4C",
-    "citationForView": "AluAUmEAAAAJ:hFOr9nPyWt4C",
-    "dateOrder": 33,
     "bibtex": null
   },
   {
@@ -104,18 +104,18 @@
     "venue": "ACM International Joint Conference on Pervasive and Ubiquitous Computing …",
     "year": "2022",
     "citations": 17,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:MXK_kJrjxJIC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:MXK_kJrjxJIC",
     "citationForView": "AluAUmEAAAAJ:MXK_kJrjxJIC",
     "dateOrder": 58,
     "bibtex": null
   },
   {
-    "title": "Metacognition-EnGauge: Real-time augmentation of self-and-group engagement levels understanding by gauge interface in online meetings",
+    "title": "Metacognition-EnGauge: Real-time Augmentation of Self-and-Group Engagement Levels Understanding by Gauge Interface in Online Meetings",
     "authors": "K Watanabe, A Dengel, S Ishimaru",
     "venue": "Proceedings of the Augmented Humans International Conference 2024, 301-303",
     "year": "2024",
     "citations": 16,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:4DMP91E08xMC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:4DMP91E08xMC",
     "citationForView": "AluAUmEAAAAJ:4DMP91E08xMC",
     "dateOrder": 49,
     "bibtex": null
@@ -126,7 +126,7 @@
     "venue": "Japanese Journal of Radiology 43 (9), 1445-1455",
     "year": "2025",
     "citations": 14,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:bEWYMUwI8FkC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:bEWYMUwI8FkC",
     "citationForView": "AluAUmEAAAAJ:bEWYMUwI8FkC",
     "dateOrder": 29,
     "bibtex": null
@@ -137,18 +137,18 @@
     "venue": "International Journal of Activity and Behavior Computing, 1-15",
     "year": "2024",
     "citations": 14,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:YOwf2qJgpHMC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:YOwf2qJgpHMC",
     "citationForView": "AluAUmEAAAAJ:YOwf2qJgpHMC",
     "dateOrder": 51,
     "bibtex": null
   },
   {
-    "title": "Gaze generation for avatars using gans",
+    "title": "Gaze Generation for Avatars Using GANs",
     "authors": "D Dembinsky, K Watanabe, A Dengel, S Ishimaru",
     "venue": "IEEE Access 12, 101536-101548",
     "year": "2024",
     "citations": 11,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:dhFuZR0502QC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:dhFuZR0502QC",
     "citationForView": "AluAUmEAAAAJ:dhFuZR0502QC",
     "dateOrder": 48,
     "bibtex": null
@@ -159,18 +159,18 @@
     "venue": "Proceedings of the 2024 Symposium on Eye Tracking Research and Applications 10",
     "year": "2024",
     "citations": 11,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:Wp0gIr-vW9MC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:Wp0gIr-vW9MC",
     "citationForView": "AluAUmEAAAAJ:Wp0gIr-vW9MC",
     "dateOrder": 50,
     "bibtex": null
   },
   {
-    "title": "Trackthinkdashboard: Understanding student self-regulated learning in programming study",
+    "title": "TrackThinkDashboard: Understanding Student Self-Regulated Learning in Programming Study",
     "authors": "K Watanabe, Y Matsuda, Y Nakamura, Y Arakawa, S Ishimaru",
     "venue": "International Journal of Activity and Behavior Computing 2025 (1), 1-17",
     "year": "2025",
     "citations": 10,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:iH-uZ7U-co4C",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:iH-uZ7U-co4C",
     "citationForView": "AluAUmEAAAAJ:iH-uZ7U-co4C",
     "dateOrder": 31,
     "bibtex": null
@@ -181,7 +181,7 @@
     "venue": "Companion of the 2024 on ACM International Joint Conference on Pervasive and …",
     "year": "2024",
     "citations": 10,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:qUcmZB5y_30C",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:qUcmZB5y_30C",
     "citationForView": "AluAUmEAAAAJ:qUcmZB5y_30C",
     "dateOrder": 44,
     "bibtex": null
@@ -192,7 +192,7 @@
     "venue": "International Conference on Mobile and Ubiquitous Systems: Computing …",
     "year": "2021",
     "citations": 10,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:UeHWp8X0CEIC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:UeHWp8X0CEIC",
     "citationForView": "AluAUmEAAAAJ:UeHWp8X0CEIC",
     "dateOrder": 62,
     "bibtex": null
@@ -203,7 +203,7 @@
     "venue": "International Conference on Human-Computer Interaction, 169-186",
     "year": "2025",
     "citations": 8,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:isC4tDSrTZIC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:isC4tDSrTZIC",
     "citationForView": "AluAUmEAAAAJ:isC4tDSrTZIC",
     "dateOrder": 35,
     "bibtex": null
@@ -214,7 +214,7 @@
     "venue": "IEEE Access 12, 140223-140234",
     "year": "2024",
     "citations": 8,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:ZeXyd9-uunAC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:ZeXyd9-uunAC",
     "citationForView": "AluAUmEAAAAJ:ZeXyd9-uunAC",
     "dateOrder": 45,
     "bibtex": null
@@ -224,8 +224,8 @@
     "authors": "V Shah, BB Moser, K Watanabe, A Dengel",
     "venue": "In Proceedings of the 17th International Conference on Agents and Artificial …",
     "year": "2024",
-    "citations": 7,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:L8Ckcad2t8MC",
+    "citations": 8,
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:L8Ckcad2t8MC",
     "citationForView": "AluAUmEAAAAJ:L8Ckcad2t8MC",
     "dateOrder": 47,
     "bibtex": null
@@ -236,7 +236,7 @@
     "venue": "IEEE Access 13, 20456-20471",
     "year": "2025",
     "citations": 6,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:R3hNpaxXUhUC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:R3hNpaxXUhUC",
     "citationForView": "AluAUmEAAAAJ:R3hNpaxXUhUC",
     "dateOrder": 40,
     "bibtex": null
@@ -247,7 +247,7 @@
     "venue": "IEEE Access 12, 192219-192229",
     "year": "2024",
     "citations": 6,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:TQgYirikUcIC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:TQgYirikUcIC",
     "citationForView": "AluAUmEAAAAJ:TQgYirikUcIC",
     "dateOrder": 41,
     "bibtex": null
@@ -258,7 +258,7 @@
     "venue": "European Radiology 36 (4), 2576-2590",
     "year": "2026",
     "citations": 5,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:r0BpntZqJG4C",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:r0BpntZqJG4C",
     "citationForView": "AluAUmEAAAAJ:r0BpntZqJG4C",
     "dateOrder": 13,
     "bibtex": null
@@ -269,7 +269,7 @@
     "venue": "Adjunct Proceedings of the 2022 ACM International Joint Conference on …",
     "year": "2022",
     "citations": 5,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:3fE2CSJIrl8C",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:3fE2CSJIrl8C",
     "citationForView": "AluAUmEAAAAJ:3fE2CSJIrl8C",
     "dateOrder": 57,
     "bibtex": null
@@ -280,7 +280,7 @@
     "venue": "IEEE Access 13, 102220-102233",
     "year": "2025",
     "citations": 4,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:blknAaTinKkC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:blknAaTinKkC",
     "citationForView": "AluAUmEAAAAJ:blknAaTinKkC",
     "dateOrder": 34,
     "bibtex": null
@@ -291,7 +291,7 @@
     "venue": "International Conference on Human-Computer Interaction, 257–270",
     "year": "2025",
     "citations": 4,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:e5wmG9Sq2KIC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:e5wmG9Sq2KIC",
     "citationForView": "AluAUmEAAAAJ:e5wmG9Sq2KIC",
     "dateOrder": 36,
     "bibtex": null
@@ -302,7 +302,7 @@
     "venue": "Adjunct Proceedings of the 2022 ACM International Joint Conference on …",
     "year": "2022",
     "citations": 4,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:kNdYIx-mwKoC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:kNdYIx-mwKoC",
     "citationForView": "AluAUmEAAAAJ:kNdYIx-mwKoC",
     "dateOrder": 56,
     "bibtex": null
@@ -313,7 +313,7 @@
     "venue": "arXiv preprint arXiv:2603.24086",
     "year": "2026",
     "citations": 3,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:RYcK_YlVTxYC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:RYcK_YlVTxYC",
     "citationForView": "AluAUmEAAAAJ:RYcK_YlVTxYC",
     "dateOrder": 14,
     "bibtex": null
@@ -324,7 +324,7 @@
     "venue": "Proceedings of the Augmented Humans International Conference 2025, 487–490",
     "year": "2025",
     "citations": 3,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:4JMBOYKVnBMC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:4JMBOYKVnBMC",
     "citationForView": "AluAUmEAAAAJ:4JMBOYKVnBMC",
     "dateOrder": 39,
     "bibtex": null
@@ -335,7 +335,7 @@
     "venue": "Asian Conference on Computer Vision, 88-103",
     "year": "2024",
     "citations": 3,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:-f6ydRqryjwC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:-f6ydRqryjwC",
     "citationForView": "AluAUmEAAAAJ:-f6ydRqryjwC",
     "dateOrder": 42,
     "bibtex": null
@@ -346,18 +346,18 @@
     "venue": "2022 IEEE International Conferences on Internet of Things (iThings) and IEEE …",
     "year": "2022",
     "citations": 3,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:zYLM7Y9cAGgC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:zYLM7Y9cAGgC",
     "citationForView": "AluAUmEAAAAJ:zYLM7Y9cAGgC",
     "dateOrder": 59,
     "bibtex": null
   },
   {
-    "title": "Towards facilitated fairness assessment of ai-based skin lesion classifiers through genai-based image synthesis",
+    "title": "Towards Facilitated Fairness Assessment of AI-based Skin Lesion Classifiers Through GenAI-based Image Synthesis",
     "authors": "K Watanabe, S Frolov, A Hassan, D Dembinsky, A Lucieri, A Dengel",
     "venue": "Proceedings of the IEEE/CVF Winter Conference on Applications of Computer …",
     "year": "2026",
     "citations": 2,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:O3NaXMp0MMsC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:O3NaXMp0MMsC",
     "citationForView": "AluAUmEAAAAJ:O3NaXMp0MMsC",
     "dateOrder": 24,
     "bibtex": null
@@ -368,7 +368,7 @@
     "venue": "Companion of the 2024 on ACM International Joint Conference on Pervasive and …",
     "year": "2024",
     "citations": 2,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:hC7cP41nSMkC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:hC7cP41nSMkC",
     "citationForView": "AluAUmEAAAAJ:hC7cP41nSMkC",
     "dateOrder": 43,
     "bibtex": null
@@ -379,7 +379,7 @@
     "venue": "2024 32nd European Signal Processing Conference (EUSIPCO), 606-610",
     "year": "2024",
     "citations": 2,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:IWHjjKOFINEC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:IWHjjKOFINEC",
     "citationForView": "AluAUmEAAAAJ:IWHjjKOFINEC",
     "dateOrder": 46,
     "bibtex": null
@@ -390,9 +390,20 @@
     "venue": "AIED' 23 Workshop: Automated Assessment and Guidance of Project Work",
     "year": "2023",
     "citations": 2,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:M3ejUd6NZC8C",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:M3ejUd6NZC8C",
     "citationForView": "AluAUmEAAAAJ:M3ejUd6NZC8C",
     "dateOrder": 55,
+    "bibtex": null
+  },
+  {
+    "title": "MotionEVA: Real-Time Streaming Text-to-Motion Synthesis with Empirical Variational Autoencoders",
+    "authors": "R Takahashi, R Morita, S Frolov, BB Moser, K Watanabe, A Dengel, ...",
+    "venue": "arXiv preprint arXiv:2612.07664",
+    "year": "2026",
+    "citations": 1,
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:EUQCXRtRnyEC",
+    "citationForView": "AluAUmEAAAAJ:EUQCXRtRnyEC",
+    "dateOrder": 0,
     "bibtex": null
   },
   {
@@ -401,7 +412,7 @@
     "venue": "arXiv preprint arXiv:2610.30740",
     "year": "2026",
     "citations": 1,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:dfsIfKJdRG4C",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:dfsIfKJdRG4C",
     "citationForView": "AluAUmEAAAAJ:dfsIfKJdRG4C",
     "dateOrder": 4,
     "bibtex": null
@@ -412,7 +423,7 @@
     "venue": "Proceedings of the Augmented Humans International Conference 2026, 386-398",
     "year": "2026",
     "citations": 1,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:HoB7MX3m0LUC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:HoB7MX3m0LUC",
     "citationForView": "AluAUmEAAAAJ:HoB7MX3m0LUC",
     "dateOrder": 15,
     "bibtex": null
@@ -423,7 +434,7 @@
     "venue": "The Future of Education with AI: Communications of NII Shonan Meetings, 51-86",
     "year": "2026",
     "citations": 1,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:J_g5lzvAfSwC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:J_g5lzvAfSwC",
     "citationForView": "AluAUmEAAAAJ:J_g5lzvAfSwC",
     "dateOrder": 17,
     "bibtex": null
@@ -434,7 +445,7 @@
     "venue": "arXiv preprint arXiv:2512.08518",
     "year": "2025",
     "citations": 1,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:NaGl4SEjCO4C",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:NaGl4SEjCO4C",
     "citationForView": "AluAUmEAAAAJ:NaGl4SEjCO4C",
     "dateOrder": 25,
     "bibtex": null
@@ -445,7 +456,7 @@
     "venue": "Companion of the 2025 ACM International Joint Conference on Pervasive and …",
     "year": "2025",
     "citations": 1,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:YFjsv_pBGBYC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:YFjsv_pBGBYC",
     "citationForView": "AluAUmEAAAAJ:YFjsv_pBGBYC",
     "dateOrder": 27,
     "bibtex": null
@@ -456,7 +467,7 @@
     "venue": "Proceedings of the 2025 ACM International Symposium on Wearable Computers, 76-82",
     "year": "2025",
     "citations": 1,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:BqipwSGYUEgC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:BqipwSGYUEgC",
     "citationForView": "AluAUmEAAAAJ:BqipwSGYUEgC",
     "dateOrder": 28,
     "bibtex": null
@@ -467,7 +478,7 @@
     "venue": "International Journal of Activity and Behavior Computing 2025 (1), 1-24",
     "year": "2025",
     "citations": 1,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:NMxIlDl6LWMC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:NMxIlDl6LWMC",
     "citationForView": "AluAUmEAAAAJ:NMxIlDl6LWMC",
     "dateOrder": 30,
     "bibtex": null
@@ -478,20 +489,9 @@
     "venue": "Proceedings of the Asian HCI Symposium 2023, 22–27",
     "year": "2023",
     "citations": 1,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:_kc_bZDykSQC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:_kc_bZDykSQC",
     "citationForView": "AluAUmEAAAAJ:_kc_bZDykSQC",
     "dateOrder": 54,
-    "bibtex": null
-  },
-  {
-    "title": "MotionEVA: Real-Time Streaming Text-to-Motion Synthesis with Empirical Variational Autoencoders",
-    "authors": "R Takahashi, R Morita, S Frolov, BB Moser, K Watanabe, A Dengel, ...",
-    "venue": "arXiv preprint arXiv:2612.07664",
-    "year": "2026",
-    "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:EUQCXRtRnyEC",
-    "citationForView": "AluAUmEAAAAJ:EUQCXRtRnyEC",
-    "dateOrder": 0,
     "bibtex": null
   },
   {
@@ -500,7 +500,7 @@
     "venue": "NeurIPS 2026 AI for Science Workshop: Verification in the Age of AI Scientists",
     "year": "2026",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:f2IySw72cVMC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:f2IySw72cVMC",
     "citationForView": "AluAUmEAAAAJ:f2IySw72cVMC",
     "dateOrder": 1,
     "bibtex": null
@@ -511,7 +511,7 @@
     "venue": "arXiv preprint arXiv:2611.40508",
     "year": "2026",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:bFI3QPDXJZMC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:bFI3QPDXJZMC",
     "citationForView": "AluAUmEAAAAJ:bFI3QPDXJZMC",
     "dateOrder": 2,
     "bibtex": null
@@ -522,7 +522,7 @@
     "venue": "International Conference on Neural Information Processing, 147-159",
     "year": "2026",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:pyW8ca7W8N0C",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:pyW8ca7W8N0C",
     "citationForView": "AluAUmEAAAAJ:pyW8ca7W8N0C",
     "dateOrder": 3,
     "bibtex": null
@@ -533,7 +533,7 @@
     "venue": "JMIR AI 5, e102713",
     "year": "2026",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:4OULZ7Gr8RgC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:4OULZ7Gr8RgC",
     "citationForView": "AluAUmEAAAAJ:4OULZ7Gr8RgC",
     "dateOrder": 5,
     "bibtex": null
@@ -544,7 +544,7 @@
     "venue": "2026 IEEE International Joint Conference on Biometrics (IJCB), 1-10",
     "year": "2026",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:_xSYboBqXhAC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:_xSYboBqXhAC",
     "citationForView": "AluAUmEAAAAJ:_xSYboBqXhAC",
     "dateOrder": 6,
     "bibtex": null
@@ -555,7 +555,7 @@
     "venue": "2026 International Joint Conference on Neural Networks (IJCNN), 1-6",
     "year": "2026",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:cFHS6HbyZ2cC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:cFHS6HbyZ2cC",
     "citationForView": "AluAUmEAAAAJ:cFHS6HbyZ2cC",
     "dateOrder": 7,
     "bibtex": null
@@ -566,7 +566,7 @@
     "venue": "Proceedings of the 2026 Symposium on Eye Tracking Research and Applications, 1-6",
     "year": "2026",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:zA6iFVUQeVQC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:zA6iFVUQeVQC",
     "citationForView": "AluAUmEAAAAJ:zA6iFVUQeVQC",
     "dateOrder": 8,
     "bibtex": null
@@ -577,7 +577,7 @@
     "venue": "arXiv preprint arXiv:2605.22971",
     "year": "2026",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:3s1wT3WcHBgC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:3s1wT3WcHBgC",
     "citationForView": "AluAUmEAAAAJ:3s1wT3WcHBgC",
     "dateOrder": 9,
     "bibtex": null
@@ -588,7 +588,7 @@
     "venue": "arXiv preprint arXiv:2605.10319",
     "year": "2026",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:SeFeTyx0c_EC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:SeFeTyx0c_EC",
     "citationForView": "AluAUmEAAAAJ:SeFeTyx0c_EC",
     "dateOrder": 10,
     "bibtex": null
@@ -599,7 +599,7 @@
     "venue": "arXiv preprint arXiv:2604.23562",
     "year": "2026",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:pqnbT2bcN3wC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:pqnbT2bcN3wC",
     "citationForView": "AluAUmEAAAAJ:pqnbT2bcN3wC",
     "dateOrder": 11,
     "bibtex": null
@@ -610,7 +610,7 @@
     "venue": "Electronics 15 (7), 1480",
     "year": "2026",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:lSLTfruPkqcC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:lSLTfruPkqcC",
     "citationForView": "AluAUmEAAAAJ:lSLTfruPkqcC",
     "dateOrder": 12,
     "bibtex": null
@@ -621,7 +621,7 @@
     "venue": "Proceedings of the Augmented Humans International Conference 2026, 910-918",
     "year": "2026",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:g5m5HwL7SMYC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:g5m5HwL7SMYC",
     "citationForView": "AluAUmEAAAAJ:g5m5HwL7SMYC",
     "dateOrder": 16,
     "bibtex": null
@@ -632,7 +632,7 @@
     "venue": "N/A",
     "year": "2026",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:D03iK_w7-QYC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:D03iK_w7-QYC",
     "citationForView": "AluAUmEAAAAJ:D03iK_w7-QYC",
     "dateOrder": 18,
     "bibtex": null
@@ -643,7 +643,7 @@
     "venue": "N/A",
     "year": "2026",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:a0OBvERweLwC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:a0OBvERweLwC",
     "citationForView": "AluAUmEAAAAJ:a0OBvERweLwC",
     "dateOrder": 19,
     "bibtex": null
@@ -654,7 +654,7 @@
     "venue": "N/A",
     "year": "2026",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:u_35RYKgDlwC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:u_35RYKgDlwC",
     "citationForView": "AluAUmEAAAAJ:u_35RYKgDlwC",
     "dateOrder": 20,
     "bibtex": null
@@ -665,7 +665,7 @@
     "venue": "International Journal of Activity and Behavior Computing 2026 (1), 1-19",
     "year": "2026",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:70eg2SAEIzsC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:70eg2SAEIzsC",
     "citationForView": "AluAUmEAAAAJ:70eg2SAEIzsC",
     "dateOrder": 21,
     "bibtex": null
@@ -676,7 +676,7 @@
     "venue": "International Journal of Activity and Behavior Computing 2026 (1), 1-18",
     "year": "2026",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:35N4QoGY0k4C",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:35N4QoGY0k4C",
     "citationForView": "AluAUmEAAAAJ:35N4QoGY0k4C",
     "dateOrder": 22,
     "bibtex": null
@@ -687,7 +687,7 @@
     "venue": "International Journal of Activity and Behavior Computing 2026 (1), 1-20",
     "year": "2026",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:vV6vV6tmYwMC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:vV6vV6tmYwMC",
     "citationForView": "AluAUmEAAAAJ:vV6vV6tmYwMC",
     "dateOrder": 23,
     "bibtex": null
@@ -698,7 +698,7 @@
     "venue": "arXiv preprint arXiv:2511.22337",
     "year": "2025",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:RGFaLdJalmkC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:RGFaLdJalmkC",
     "citationForView": "AluAUmEAAAAJ:RGFaLdJalmkC",
     "dateOrder": 26,
     "bibtex": null
@@ -709,7 +709,7 @@
     "venue": "ACM International Joint Conference on Pervasive and Ubiquitous Computing …",
     "year": "2023",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:4TOpqqG69KYC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:4TOpqqG69KYC",
     "citationForView": "AluAUmEAAAAJ:4TOpqqG69KYC",
     "dateOrder": 52,
     "bibtex": null
@@ -720,7 +720,7 @@
     "venue": "人工知能学会全国大会論文集 第 36 回 (2022), 3H3OS12a03-3H3OS12a03",
     "year": "2022",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:5nxA0vEk-isC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:5nxA0vEk-isC",
     "citationForView": "AluAUmEAAAAJ:5nxA0vEk-isC",
     "dateOrder": 61,
     "bibtex": null
@@ -731,7 +731,7 @@
     "venue": "奈良先端科学技術大学院大学",
     "year": "2019",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:UebtZRa9Y70C",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:UebtZRa9Y70C",
     "citationForView": "AluAUmEAAAAJ:UebtZRa9Y70C",
     "dateOrder": 64,
     "bibtex": null
@@ -742,7 +742,7 @@
     "venue": "インタラクション 2019, 3B-20",
     "year": "2019",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:Zph67rFs4hoC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:Zph67rFs4hoC",
     "citationForView": "AluAUmEAAAAJ:Zph67rFs4hoC",
     "dateOrder": 65,
     "bibtex": null
@@ -753,7 +753,7 @@
     "venue": "マルチメディア, 分散協調とモバイルシンポジウム 2018 論文集 2018, 620-626",
     "year": "2018",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:hqOjcs7Dif8C",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:hqOjcs7Dif8C",
     "citationForView": "AluAUmEAAAAJ:hqOjcs7Dif8C",
     "dateOrder": 67,
     "bibtex": null
@@ -764,7 +764,7 @@
     "venue": "2017 年度 情報処理学会関西支部 支部大会 講演論文集 2017",
     "year": "2017",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:0EnyYjriUFMC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:0EnyYjriUFMC",
     "citationForView": "AluAUmEAAAAJ:0EnyYjriUFMC",
     "dateOrder": 68,
     "bibtex": null
@@ -775,7 +775,7 @@
     "venue": "N/A",
     "year": "N/A",
     "citations": 0,
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&citation_for_view=AluAUmEAAAAJ:fPk4N6BV_jEC",
+    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=ja&user=AluAUmEAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=AluAUmEAAAAJ:fPk4N6BV_jEC",
     "citationForView": "AluAUmEAAAAJ:fPk4N6BV_jEC",
     "dateOrder": 70,
     "bibtex": null

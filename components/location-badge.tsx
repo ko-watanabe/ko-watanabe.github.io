@@ -12,7 +12,7 @@ export function LocationBadge() {
   const location = defaultLocations[language]
 
   return (
-    <div className="mb-8 flex flex-col items-center gap-3">
+    <div className="mb-phi-21 flex">
       <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground">
         <span className="relative flex h-2 w-2">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-secondary opacity-75"></span>

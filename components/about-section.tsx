@@ -20,22 +20,22 @@ export function AboutSection() {
   const texts = content[language]
 
   return (
-    <section className="px-4 py-20" id="about">
-      <div className="container mx-auto max-w-4xl">
-        <h2 className="mb-12 text-balance text-center font-serif text-4xl font-bold tracking-tight md:text-5xl">
+    <section className="px-4 py-phi-55 md:py-phi-89" id="about">
+      <div className="container mx-auto max-w-phi">
+        <h2 className="mb-phi-34 text-balance md:mb-phi-55 text-center font-serif text-phi-3xl font-bold tracking-tight md:text-phi-4xl">
           {texts.title}
         </h2>
 
-        <div className="space-y-6 text-lg leading-relaxed text-muted-foreground">
+        <div className="grid gap-phi-34 leading-phi text-muted-foreground lg:grid-cols-[minmax(0,1.618fr)_minmax(0,1fr)] lg:items-start">
           <p>{texts.paragraph1}</p>
 
-          <div className="mt-8 rounded-lg border border-border bg-card p-6">
-            <h3 className="mb-4 text-xl font-semibold text-foreground">{texts.dfkiTitle}</h3>
+          <div className="rounded-lg border border-border bg-card p-phi-21 md:px-phi-34">
+            <h3 className="mb-phi-13 text-phi-lg font-semibold text-foreground">{texts.dfkiTitle}</h3>
             <a
               href="https://www.dfki.de/en/web/about-us/employee/person/kowa01"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-secondary hover:underline"
+              className="break-all text-secondary hover:underline"
             >
               https://www.dfki.de/en/web/about-us/employee/person/kowa01
             </a>

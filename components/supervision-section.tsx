@@ -171,8 +171,8 @@ const supervisees: Supervisee[] = [
   { name: "Ryugo Morita", roles: ["master"], category: "internship", url: "https://ryugo417.github.io/" },
 ]
 
-const INITIAL_DISPLAY_COUNT = 3
-const LOAD_MORE_COUNT = 3
+const INITIAL_DISPLAY_COUNT = 4
+const LOAD_MORE_COUNT = 4
 
 const content = {
   ja: {
@@ -272,13 +272,13 @@ export function SupervisionSection() {
   }
 
   return (
-    <section className="bg-muted/30 px-4 py-20" id="supervision">
-      <div className="container mx-auto max-w-5xl">
-        <div className="mb-12 flex flex-col items-center gap-4">
+    <section className="bg-muted/30 px-4 py-phi-55 md:py-phi-89" id="supervision">
+      <div className="container mx-auto max-w-phi">
+        <div className="mb-phi-34 flex flex-col items-center gap-phi-13 md:mb-phi-55">
           <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
             <Users className="h-6 w-6" />
           </div>
-          <h2 className="text-balance text-center font-serif text-4xl font-bold tracking-tight md:text-5xl">
+          <h2 className="text-balance text-center font-serif text-phi-3xl font-bold tracking-tight md:text-phi-4xl">
             {texts.title}
           </h2>
           <div className="flex flex-wrap justify-center gap-2">
@@ -299,14 +299,14 @@ export function SupervisionSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-phi-21 md:grid-cols-2">
           {displayedSupervisees.map((supervisee) => (
             <Card
               key={`${supervisee.name}-${supervisee.roles.join("-")}-${supervisee.date ?? activeCategory}`}
-              className="aspect-square gap-0 py-0 transition-shadow hover:shadow-md"
+              className="aspect-[1.618] w-full transition-shadow hover:shadow-md"
             >
               {activeCategory === "internship" ? (
-                <CardContent className="flex h-full flex-col items-center justify-center p-4 text-center md:p-5">
+                <CardContent className="flex flex-1 flex-col items-center justify-center text-center">
                   <h3 className="mb-4 text-base font-semibold leading-snug md:text-lg">
                     {supervisee.url ? (
                       <a
@@ -326,8 +326,8 @@ export function SupervisionSection() {
                   </Badge>
                 </CardContent>
               ) : (
-                <CardContent className="flex h-full flex-col p-4 md:p-5">
-                  <div className="mb-3 flex items-start justify-between gap-2">
+                <CardContent className="flex flex-1 flex-col">
+                  <div className="mb-phi-13 flex items-start justify-between gap-2">
                     <h3 className="line-clamp-2 text-base font-semibold leading-snug text-foreground">
                       {supervisee.name}
                     </h3>
@@ -336,7 +336,7 @@ export function SupervisionSection() {
                     </Badge>
                   </div>
 
-                  <dl className="flex min-h-0 flex-1 flex-col gap-2.5 text-xs md:text-sm">
+                  <dl className="flex flex-1 flex-col gap-phi-8 text-xs md:text-sm">
                     {supervisee.date && (
                       <div>
                         <dt className="font-medium text-muted-foreground">{texts.date}</dt>
@@ -365,7 +365,7 @@ export function SupervisionSection() {
                       </div>
                     )}
                     {supervisee.thesisTitle && (
-                      <div className="min-h-0 flex-1">
+                      <div className="flex-1">
                         <dt className="font-medium text-muted-foreground">{texts.thesis}</dt>
                         <dd className="mt-0.5 line-clamp-4 leading-relaxed text-foreground">
                           {supervisee.thesisTitle}
@@ -380,7 +380,7 @@ export function SupervisionSection() {
         </div>
 
         {(hasMore || canShowLess) && (
-          <div className="mt-8 flex justify-center gap-2">
+          <div className="mt-phi-34 flex justify-center gap-2">
             {hasMore && (
               <Button variant="outline" size="lg" onClick={handleLoadMore} className="gap-2">
                 {texts.showMore}

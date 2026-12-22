@@ -521,21 +521,21 @@ export function ExperienceSection() {
   }
 
   return (
-    <section className="px-4 py-20" id="experience">
-      <div className="container mx-auto max-w-5xl">
-        <h2 className="mb-16 text-balance text-center font-serif text-4xl font-bold tracking-tight md:text-5xl">
+    <section className="px-4 py-phi-55 md:py-phi-89" id="experience">
+      <div className="container mx-auto max-w-phi">
+        <h2 className="mb-phi-34 text-balance md:mb-phi-55 text-center font-serif text-phi-3xl font-bold tracking-tight md:text-phi-4xl">
           {texts.title}
         </h2>
 
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
+        <div className="grid gap-phi-55 lg:grid-cols-2 lg:items-start">
           <div>
-            <div className="mb-6 flex items-center gap-3">
+            <div className="mb-phi-21 flex items-center gap-phi-13">
               <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
                 <GraduationCap className="h-6 w-6" />
               </div>
-              <h3 className="text-2xl font-bold">{texts.educationTitle}</h3>
+              <h3 className="text-phi-xl font-bold">{texts.educationTitle}</h3>
             </div>
-            <div className="space-y-4">
+            <div className="space-y-phi-13">
               {displayedEducation.map((edu, index) => (
                 edu.url ? (
                   <a
@@ -546,9 +546,9 @@ export function ExperienceSection() {
                     className="block"
                   >
                     <Card className="cursor-pointer">
-                      <CardContent className="relative p-6">
+                      <CardContent className="relative">
                         {edu.country && (
-                          <div className="absolute right-4 top-4 z-10">
+                          <div className="absolute right-phi-21 top-phi-21 md:right-phi-34 z-10">
                             <Badge variant="outline" className="text-xs">
                               {getCountryFlag(edu.country)} {getCountryDisplayName(edu.country, language)}
                             </Badge>
@@ -562,9 +562,9 @@ export function ExperienceSection() {
                   </a>
                 ) : (
                   <Card key={index}>
-                    <CardContent className="relative p-6">
+                    <CardContent className="relative">
                       {edu.country && (
-                        <div className="absolute right-4 top-4 z-10">
+                        <div className="absolute right-phi-21 top-phi-21 md:right-phi-34 z-10">
                           <Badge variant="outline" className="text-xs">
                             {getCountryFlag(edu.country)} {getCountryDisplayName(edu.country, language)}
                           </Badge>
@@ -603,13 +603,13 @@ export function ExperienceSection() {
           </div>
 
           <div>
-            <div className="mb-6 flex items-center gap-3">
+            <div className="mb-phi-21 flex items-center gap-phi-13">
               <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
                 <Briefcase className="h-6 w-6" />
               </div>
-              <h3 className="text-2xl font-bold">{texts.workTitle}</h3>
+              <h3 className="text-phi-xl font-bold">{texts.workTitle}</h3>
             </div>
-            <div className="space-y-4">
+            <div className="space-y-phi-13">
               {displayedWorkExperience.map((work, index) => (
                 work.url ? (
                   <a
@@ -620,7 +620,7 @@ export function ExperienceSection() {
                     className="block"
                   >
                     <Card className="cursor-pointer">
-                      <CardContent className="p-6">
+                      <CardContent>
                         <div className="mb-2 flex items-start justify-between gap-2">
                           <h4 className="font-semibold text-foreground underline underline-offset-4">
                             {work.company}
@@ -634,7 +634,7 @@ export function ExperienceSection() {
                   </a>
                 ) : (
                   <Card key={index}>
-                    <CardContent className="p-6">
+                    <CardContent>
                       <div className="mb-2 flex items-start justify-between gap-2">
                         <h4 className="font-semibold text-foreground">{work.company}</h4>
                         <Badge variant="secondary" className="shrink-0">{work.type}</Badge>

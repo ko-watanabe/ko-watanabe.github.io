@@ -53,12 +53,12 @@ function SlideList({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-phi-13">
       {slides.map((slide, index) => (
         <Card key={`${slide.date}-${slide.title}-${index}`} className="transition-shadow hover:shadow-md">
-          <CardContent className="p-5">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-              <div className="min-w-0 flex-1">
+          <CardContent>
+            <div className="grid gap-phi-13 md:grid-cols-[minmax(0,1.618fr)_minmax(0,1fr)] md:items-start md:gap-phi-34">
+              <div className="min-w-0">
                 <h2 className="text-lg font-semibold text-foreground">
                   {slide.url ? (
                     <a
@@ -77,8 +77,9 @@ function SlideList({
                   {slide.event}
                   {slide.location ? ` · ${slide.location}` : ""}
                 </p>
-                <p className="mt-1 text-xs text-muted-foreground">{slide.date}</p>
               </div>
+              <div className="flex items-center justify-between gap-phi-13 md:justify-end">
+                <p className="text-sm text-muted-foreground">{slide.date}</p>
               {slide.url && (
                 <Button variant="outline" size="sm" asChild className="shrink-0 gap-2">
                   <a href={slide.url} target="_blank" rel="noopener noreferrer">
@@ -87,6 +88,7 @@ function SlideList({
                   </a>
                 </Button>
               )}
+              </div>
             </div>
           </CardContent>
         </Card>
@@ -115,24 +117,24 @@ export function SlidesPage() {
   const emptyMessage = activeTab === "upcoming" ? texts.emptyUpcoming : texts.emptyPast
 
   return (
-    <main className="relative min-h-screen bg-gradient-to-br from-background via-background to-secondary/5 px-4 py-20">
+    <main className="relative min-h-screen bg-gradient-to-br from-background via-background to-secondary/5 px-4 py-phi-55 md:py-phi-89">
       <LanguageSwitcher />
 
-      <div className="container mx-auto max-w-3xl">
-        <Button variant="ghost" asChild className="mb-8 gap-2 px-0 hover:bg-transparent">
+      <div className="container mx-auto max-w-phi">
+        <Button variant="ghost" asChild className="mb-[2.125rem] gap-2 px-0 hover:bg-transparent">
           <Link href="/">
             <ArrowLeft className="h-4 w-4" />
             {texts.back}
           </Link>
         </Button>
 
-        <div className="mb-10 flex flex-col items-start gap-4">
-          <div className="flex items-center gap-3">
+        <div className="mb-phi-34 flex flex-col items-start gap-phi-21">
+          <div className="flex items-center gap-phi-13">
             <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
               <Presentation className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="font-serif text-4xl font-bold tracking-tight md:text-5xl">
+              <h1 className="font-serif text-phi-3xl font-bold tracking-tight md:text-phi-4xl">
                 {texts.title}
               </h1>
               <p className="mt-2 text-muted-foreground">{texts.description}</p>

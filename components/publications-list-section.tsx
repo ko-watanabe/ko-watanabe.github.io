@@ -115,9 +115,9 @@ export function PublicationsListSection() {
     : 'https://scholar.google.com/citations?user=AluAUmEAAAAJ&hl=en'
 
   return (
-    <section className="py-20 overflow-x-hidden" id="publications-list">
-      <div className="container mx-auto max-w-5xl px-4 md:px-6 overflow-hidden">
-        <h2 className="mb-12 text-balance text-center font-serif text-4xl font-bold tracking-tight md:text-5xl">
+    <section className="px-4 py-phi-55 md:py-phi-89 overflow-x-hidden" id="publications-list">
+      <div className="container mx-auto max-w-phi">
+        <h2 className="mb-phi-34 text-balance md:mb-phi-55 text-center font-serif text-phi-3xl font-bold tracking-tight md:text-phi-4xl">
           {texts.title}
         </h2>
 
@@ -146,16 +146,16 @@ export function PublicationsListSection() {
           </div>
         ) : (
           <>
-            <div className="grid gap-6 grid-cols-1 md:grid-cols-2 w-full min-w-0">
+            <div className="grid gap-phi-34 grid-cols-1 md:grid-cols-2 w-full min-w-0">
               {/* 左カラム: 引用数上位 */}
               <div className="flex flex-col w-full min-w-0">
-                <h3 className="mb-4 text-xl font-semibold text-foreground">
+                <h3 className="mb-phi-21 text-phi-lg font-semibold text-foreground">
                   {texts.mostCited}
                 </h3>
-                <div className="space-y-4 w-full min-w-0">
+                <div className="space-y-phi-13 w-full min-w-0">
                   {mostCitedPublications.map((pub, index) => (
                     <Card key={`cited-${index}`} className="transition-shadow hover:shadow-md w-full max-w-full overflow-hidden min-w-0">
-                      <CardContent className="p-4 flex flex-col min-h-[180px]">
+                      <CardContent className="flex flex-1 flex-col">
                         <h4 className="mb-2 text-base font-semibold text-foreground line-clamp-3 min-h-[4.5rem] break-words overflow-wrap-anywhere">
                           {pub.url ? (
                             <a
@@ -205,13 +205,13 @@ export function PublicationsListSection() {
 
               {/* 右カラム: 最新論文 */}
               <div className="flex flex-col w-full min-w-0">
-                <h3 className="mb-4 text-xl font-semibold text-foreground">
+                <h3 className="mb-phi-21 text-phi-lg font-semibold text-foreground">
                   {texts.latest}
                 </h3>
-                <div className="space-y-4 w-full min-w-0">
+                <div className="space-y-phi-13 w-full min-w-0">
                   {latestPublications.map((pub, index) => (
                     <Card key={`latest-${index}`} className="transition-shadow hover:shadow-md w-full max-w-full overflow-hidden min-w-0">
-                      <CardContent className="p-4 flex flex-col min-h-[180px]">
+                      <CardContent className="flex flex-1 flex-col">
                         <h4 className="mb-2 text-base font-semibold text-foreground line-clamp-3 min-h-[4.5rem] break-words overflow-wrap-anywhere">
                           {pub.url ? (
                             <a
@@ -258,7 +258,7 @@ export function PublicationsListSection() {
             </div>
 
             {hasMore && (
-              <div className="mt-8 text-center">
+              <div className="mt-phi-34 text-center">
                 <Button
                   variant="outline"
                   size="lg"

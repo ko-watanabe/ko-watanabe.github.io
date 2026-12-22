@@ -599,25 +599,25 @@ export function PublicationsSection() {
   }, [])
 
   return (
-    <section className="bg-muted/30 py-20 overflow-x-hidden" id="publications">
-      <div className="container mx-auto max-w-4xl w-full px-4 md:px-6 overflow-hidden">
-        <h2 className="mb-16 text-balance text-center font-serif text-4xl font-bold tracking-tight md:text-5xl">
+    <section className="bg-muted/30 px-4 py-phi-55 md:py-phi-89 overflow-x-hidden" id="publications">
+      <div className="container mx-auto max-w-phi w-full">
+        <h2 className="mb-phi-34 text-balance md:mb-phi-55 text-center font-serif text-phi-3xl font-bold tracking-tight md:text-phi-4xl">
           {texts.title}
         </h2>
 
-        <div className="space-y-8 w-full min-w-0">
-          <div className="grid gap-6 md:gap-12 md:grid-cols-2 md:items-start w-full min-w-0 grid-cols-1">
+        <div className="space-y-phi-34 w-full min-w-0">
+          <div className="grid gap-phi-34 md:grid-cols-2 md:items-start lg:gap-phi-55 w-full min-w-0 grid-cols-1">
             <div className="w-full min-w-0">
-              <div className="mb-6 flex items-center gap-3">
+              <div className="mb-phi-21 flex items-center gap-phi-13">
                 <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
                   <Award className="h-6 w-6" />
                 </div>
-                <h3 className="text-2xl font-bold">{texts.awardsTitle}</h3>
+                <h3 className="text-phi-xl font-bold">{texts.awardsTitle}</h3>
               </div>
-              <div className="space-y-4 w-full min-w-0">
+              <div className="space-y-phi-13 w-full min-w-0">
                 {displayedAwards.map((award, index) => (
                   <Card key={index} className="w-full max-w-full overflow-hidden box-border min-w-0">
-                    <CardContent className="p-4 md:p-6">
+                    <CardContent>
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex-1 min-w-0 overflow-hidden">
                           <p className="font-semibold text-foreground break-words overflow-wrap-anywhere">
@@ -704,16 +704,16 @@ export function PublicationsSection() {
             </div>
 
             <div className="w-full min-w-0">
-              <div className="mb-6 flex items-center gap-3">
+              <div className="mb-phi-21 flex items-center gap-phi-13">
                 <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
                   <FileText className="h-6 w-6" />
                 </div>
-                <h3 className="text-2xl font-bold">{texts.fundingTitle}</h3>
+                <h3 className="text-phi-xl font-bold">{texts.fundingTitle}</h3>
               </div>
-              <div className="space-y-4 w-full min-w-0">
+              <div className="space-y-phi-13 w-full min-w-0">
                 {displayedFunding.map((fund, index) => (
                   <Card key={index} className="w-full max-w-full overflow-hidden box-border min-w-0">
-                    <CardContent className="p-4 md:p-6">
+                    <CardContent>
                       <div className="flex items-start justify-between gap-2 flex-wrap">
                         <p className="font-semibold text-foreground flex-1 min-w-0 break-words overflow-wrap-anywhere">{fund.title}</p>
                         <span className="shrink-0 text-sm font-bold text-secondary whitespace-nowrap">{fund.amount}</span>
@@ -749,12 +749,12 @@ export function PublicationsSection() {
           </div>
 
           <Card className="w-full max-w-full overflow-hidden box-border min-w-0">
-            <CardContent className="p-4 md:p-6">
-              <div className="mb-4 flex items-center gap-3">
+            <CardContent>
+              <div className="mb-phi-21 flex items-center gap-phi-13">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
                   <Users className="h-5 w-5" />
                 </div>
-                <h3 className="text-xl font-bold">{texts.committeesTitle}</h3>
+                <h3 className="text-phi-lg font-bold">{texts.committeesTitle}</h3>
               </div>
               <div className="grid gap-2 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 w-full min-w-0">
                 {displayedCommittees.map((committee, index) => (
@@ -830,21 +830,21 @@ export function PublicationsSection() {
           </Card>
 
           <Card className="w-full max-w-full overflow-hidden box-border min-w-0">
-            <CardContent className="p-4 md:p-6">
-              <div className="mb-4 flex items-center gap-3">
+            <CardContent>
+              <div className="mb-phi-21 flex items-center gap-phi-13">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
                   <CheckCircle className="h-5 w-5" />
                 </div>
-                <h3 className="text-xl font-bold">{texts.reviewsTitle}</h3>
+                <h3 className="text-phi-lg font-bold">{texts.reviewsTitle}</h3>
               </div>
 
-              <div className="space-y-6 min-w-0 w-full">
+              <div className="space-y-phi-34 min-w-0 w-full">
                 {/* Conference */}
                 <div className="min-w-0 w-full">
                   <h4 className="mb-4 text-sm font-semibold text-muted-foreground uppercase tracking-wide">
                     {texts.conferenceTitle}
                   </h4>
-                  <div className="space-y-4">
+                  <div className="space-y-phi-21">
                     {[
                       { title: texts.fullPaperTitle, items: sortedFullPapers },
                       { title: texts.shortPaperTitle, items: sortedShortPapers },

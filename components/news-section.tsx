@@ -1519,10 +1519,10 @@ export function NewsSection() {
   const activeFilterLabel = texts.activeFilter(filterYear, filterMonth)
 
   return (
-    <section className="bg-muted/30 px-4 py-20" id="news">
-      <div className="container mx-auto max-w-5xl">
-        <div className="mb-8 flex items-center justify-center gap-3">
-          <h2 className="text-balance text-center font-serif text-4xl font-bold tracking-tight md:text-5xl">
+    <section className="bg-muted/30 px-4 py-phi-55 md:py-phi-89" id="news">
+      <div className="container mx-auto max-w-phi">
+        <div className="mb-phi-34 flex items-center justify-center gap-phi-13 md:mb-phi-55">
+          <h2 className="text-balance text-center font-serif text-phi-3xl font-bold tracking-tight md:text-phi-4xl">
             News
           </h2>
           <button
@@ -1630,10 +1630,10 @@ export function NewsSection() {
           </div>
         )}
 
-        <div className="space-y-4">
+        <div className="space-y-phi-13">
           {displayedItems.length === 0 ? (
             <Card>
-              <CardContent className="p-6 text-center text-muted-foreground">
+              <CardContent className="text-center text-muted-foreground">
                 {texts.noResults}
               </CardContent>
             </Card>
@@ -1643,20 +1643,20 @@ export function NewsSection() {
                 key={`${item.date}-${item.title}`}
                 className="transition-shadow hover:shadow-md"
               >
-                <CardContent className="relative p-6">
-                  {(item as { location?: string }).location && (
-                    <div className="absolute right-4 top-4 z-10">
-                      <Badge variant="outline" className="text-xs">
-                        {(item as { location?: string }).location}
+                <CardContent>
+                  <div className="grid gap-phi-13 md:grid-cols-[11rem_minmax(0,1fr)_auto] md:items-start md:gap-phi-34">
+                    <div className="flex flex-wrap items-center gap-phi-8 md:contents">
+                      <Badge variant="secondary" className="w-fit shrink-0">
+                        {item.date}
                       </Badge>
+                      {(item as { location?: string }).location && (
+                        <Badge variant="outline" className="ml-auto text-xs md:order-last">
+                          {(item as { location?: string }).location}
+                        </Badge>
+                      )}
                     </div>
-                  )}
-                  <div className="flex flex-col gap-4 md:flex-row md:items-start">
-                    <Badge variant="secondary" className="w-fit shrink-0">
-                      {item.date}
-                    </Badge>
-                    <div className="flex-1 pr-20">
-                      <p className="mb-2 text-base leading-relaxed text-foreground">{item.title}</p>
+                    <div className="min-w-0">
+                      <p className="mb-phi-8 text-base leading-phi text-foreground">{item.title}</p>
                       {item.links && (
                         <ul className="space-y-1">
                           {item.links.map((link, linkIndex) => (
@@ -1686,7 +1686,7 @@ export function NewsSection() {
         </div>
 
         {(hasMore || canShowLess) && (
-          <div className="mt-8 flex justify-center gap-2">
+          <div className="mt-phi-34 flex justify-center gap-2">
             {hasMore && (
               <Button
                 variant="outline"

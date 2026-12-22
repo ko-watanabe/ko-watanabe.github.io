@@ -19,16 +19,16 @@ export function ContactSection() {
   const texts = content[language]
 
   return (
-    <section className="px-4 py-20" id="contact">
-      <div className="container mx-auto max-w-3xl text-center">
-        <h2 className="mb-6 text-balance font-serif text-4xl font-bold tracking-tight md:text-5xl">{texts.title}</h2>
+    <section className="px-4 py-phi-55 md:py-phi-89" id="contact">
+      <div className="container mx-auto max-w-phi-major text-center">
+        <h2 className="mb-phi-21 text-balance font-serif text-phi-3xl font-bold tracking-tight md:text-phi-4xl">{texts.title}</h2>
 
-        <p className="mb-12 text-pretty text-lg text-muted-foreground">
+        <p className="mb-phi-34 text-pretty leading-phi text-muted-foreground">
           {texts.description}
         </p>
 
-        <div className="mb-8 flex flex-col items-center gap-6 sm:flex-row sm:justify-center">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-col items-center gap-phi-21 sm:flex-row sm:justify-center sm:gap-phi-34">
+          <div className="flex items-center gap-phi-13">
             <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
               <MapPin className="h-5 w-5" />
             </div>
@@ -38,7 +38,7 @@ export function ContactSection() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-phi-13">
             <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
               <Mail className="h-5 w-5" />
             </div>
@@ -52,7 +52,7 @@ export function ContactSection() {
         </div>
       </div>
 
-      <footer className="mt-20 border-t border-border pt-8 text-center">
+      <footer className="mt-phi-55 border-t border-border pt-phi-34 md:mt-phi-89 text-center">
         <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Ko Watanabe. All rights reserved.</p>
       </footer>
     </section>

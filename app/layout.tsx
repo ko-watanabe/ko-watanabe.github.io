@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "next-themes"
 import { LanguageProvider } from "@/contexts/language-context"
+import { PaletteProvider } from "@/contexts/palette-context"
 import "./globals.css"
 
 const _geist = Geist({ subsets: ["latin"] })
@@ -51,12 +52,19 @@ export default function RootLayout({
         <meta httpEquiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
         <meta httpEquiv="Pragma" content="no-cache" />
         <meta httpEquiv="Expires" content="0" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var p=localStorage.getItem("palette");var ok=["next-pass","korea-outdoor","askey","brewmont","videonex"];if(ok.indexOf(p)!==-1)document.documentElement.setAttribute("data-palette",p)}catch(e){}})();`,
+          }}
+        />
       </head>
       <body className={`font-sans antialiased`} suppressHydrationWarning>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
-          <LanguageProvider>
-            {children}
-          </LanguageProvider>
+          <PaletteProvider>
+            <LanguageProvider>
+              {children}
+            </LanguageProvider>
+          </PaletteProvider>
         </ThemeProvider>
         <Analytics />
       </body>
